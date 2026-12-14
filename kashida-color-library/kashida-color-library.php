@@ -2588,7 +2588,7 @@ function kashida_colors_showcase_save_group_data($post_id){
         add_action('save_post_kashida_color_group','kashida_colors_showcase_save_group_data',10,1);
     }
 }
-add_action('save_post_kashida_color_group','kashida_colors_showcase_save_group_data',10,1);
+
 
 
 /** Render links to available translated group pages without changing their color data. */
