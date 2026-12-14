@@ -1767,7 +1767,9 @@ function kashida_colors_showcase_xlsx_first_sheet_path($z){
         if((string)$key==='id'){$relationship_id=(string)$value;break;}
     }
     if($relationship_id==='') return false;
-    foreach($rels->children() as $relationship){
+    $relationships=$rels->xpath('//*[local-name()="Relationship"]');
+    if(!$relationships) return false;
+    foreach($relationships as $relationship){
         $attributes=$relationship->attributes();
         if((string)($attributes['Id']??'')!==$relationship_id) continue;
         if(strtolower((string)($attributes['TargetMode']??''))==='external') return false;
