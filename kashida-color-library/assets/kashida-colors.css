@@ -195,3 +195,343 @@ kcs-collections{width:100%}.kcs-collections-grid{display:grid;grid-template-colu
   .kcs-color-shape-circle .kcs-copy-btn,
   .kcs-color-shape-circle .kcs-select-btn{transition:none;}
 }
+
+
+/* v2.6.10: stack Select and Copy controls vertically in compact color cards. */
+.kcs-color-shape-compact .kcs-copy-btn,
+.kcs-color-shape-compact .kcs-select-btn{
+  left:50% !important;
+  right:auto !important;
+  bottom:auto !important;
+  transform:translateX(-50%);
+  opacity:0;
+  z-index:5;
+  max-width:calc(100% - 8px);
+  box-shadow:0 2px 7px rgba(15,23,42,.2);
+  border:1px solid rgba(15,23,42,.12);
+  background:rgba(255,255,255,.96);
+  color:#111827;
+}
+.kcs-color-shape-compact .kcs-select-btn{
+  top:calc(50% - 19px) !important;
+  padding:5px 7px;
+  font-size:.65rem;
+  line-height:1.2;
+  white-space:nowrap;
+}
+.kcs-color-shape-compact .kcs-copy-btn{
+  top:calc(50% + 19px) !important;
+  width:28px;
+  min-width:28px;
+  height:28px;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.kcs-color-shape-compact .kcs-color-card:hover .kcs-copy-btn,
+.kcs-color-shape-compact .kcs-color-card:hover .kcs-select-btn,
+.kcs-color-shape-compact .kcs-color-card:focus-within .kcs-copy-btn,
+.kcs-color-shape-compact .kcs-color-card:focus-within .kcs-select-btn,
+.kcs-color-shape-compact .kcs-color-card.is-selected .kcs-select-btn{
+  opacity:1;
+}
+.kcs-color-shape-compact .kcs-select-btn.is-active{background:#111827;color:#fff;}
+@media (hover:none), (pointer:coarse){
+  .kcs-color-shape-compact .kcs-copy-btn,
+  .kcs-color-shape-compact .kcs-select-btn{opacity:1;}
+}
+@media (prefers-reduced-motion:reduce){
+  .kcs-color-shape-compact .kcs-copy-btn,
+  .kcs-color-shape-compact .kcs-select-btn{transition:none;}
+}
+
+
+/* RTL presentation for Arabic and other right-to-left site languages */
+body.rtl .kcs-colors-showcase,
+body.rtl .kcs-color-group,
+body.rtl .kcs-collections,
+html[dir="rtl"] .kcs-colors-showcase,
+html[dir="rtl"] .kcs-color-group,
+html[dir="rtl"] .kcs-collections{direction:rtl;text-align:right}
+body.rtl .kcs-color-search,
+body.rtl .kcs-color-toolbar,
+html[dir="rtl"] .kcs-color-search,
+html[dir="rtl"] .kcs-color-toolbar{direction:rtl}
+body.rtl .kcs-color-search input,
+html[dir="rtl"] .kcs-color-search input{direction:rtl;text-align:right}
+body.rtl .kcs-color-hex,
+body.rtl .kcs-color-code,
+body.rtl .kcs-color-rgb,
+body.rtl .kcs-color-hsl,
+html[dir="rtl"] .kcs-color-hex,
+html[dir="rtl"] .kcs-color-code,
+html[dir="rtl"] .kcs-color-rgb,
+html[dir="rtl"] .kcs-color-hsl{direction:ltr;unicode-bidi:embed;text-align:left}
+
+
+/* Group translation navigation */
+.kcs-group-language-switcher{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:12px 14px;border:1px solid #e5e7eb;border-radius:10px;background:#fff}
+.kcs-group-language-switcher .kcs-group-language-current{font-size:12px;font-weight:700;color:#475569;margin-inline-end:4px}
+.kcs-group-language-switcher .kcs-group-language-link{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:4px 10px;border:1px solid #e2e8f0;border-radius:7px;color:inherit;text-decoration:none;font-size:12px;line-height:1.4}
+.kcs-group-language-switcher .kcs-group-language-link:hover{border-color:var(--kcs-primary,#64748b);color:var(--kcs-primary,#334155)}
+
+
+/* UI refinement: scoped design tokens and theme-resistant component styling.
+   Inspired by Unslop's quiet-chrome, product-first approach.
+   Original skill: Damir Sokolovsky (@heydamir), https://github.com/heydamir/unslop
+   License: CC BY 4.0. */
+.kcs-group-wrap,
+.kcs-collections {
+  --kcs-ui-text: #252a31;
+  --kcs-ui-muted: #687382;
+  --kcs-ui-border: #e2e6eb;
+  --kcs-ui-surface: #ffffff;
+  --kcs-ui-subtle: #f6f7f8;
+  --kcs-ui-accent: #f15d41;
+  --kcs-ui-accent-hover: #dc4d33;
+  --kcs-ui-dark: #343638;
+  color: var(--kcs-ui-text);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.kcs-group-wrap *,
+.kcs-collections * { box-sizing: border-box; }
+
+.kcs-group-wrap :is(h1,h2,h3,h4,p,span,label,small,strong),
+.kcs-collections :is(h1,h2,h3,h4,p,span,label,small,strong) {
+  font-family: inherit;
+}
+.kcs-group-wrap .kcs-group-title {font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.35;font-weight:700;letter-spacing:0;color:var(--kcs-ui-text);}
+.kcs-group-wrap .kcs-group-desc {font-size:.9rem;line-height:1.7;color:var(--kcs-ui-muted);}
+.kcs-group-wrap .kcs-color-name {font-size:.88rem;line-height:1.4;font-weight:650;color:var(--kcs-ui-text);}
+.kcs-group-wrap .kcs-color-code {font-size:.75rem;line-height:1.45;color:var(--kcs-ui-muted);}
+.kcs-group-wrap .kcs-color-group-label {font-size:.72rem;line-height:1.4;font-weight:600;color:var(--kcs-ui-muted);}
+.kcs-group-wrap .kcs-finish-tag {font-size:.68rem;line-height:1.4;font-weight:500;color:#596474;background:#f0f2f4;padding:3px 8px;}
+.kcs-group-wrap .kcs-selection-count {font-size:.88rem;line-height:1.5;font-weight:500;color:var(--kcs-ui-text);}
+.kcs-group-wrap .kcs-value-copy span {font-size:.76rem;line-height:1.4;font-weight:500;color:#303944;font-variant-numeric:tabular-nums;}
+.kcs-group-wrap .kcs-value-copy b {font-size:.66rem;line-height:1.4;font-weight:700;color:#697586;letter-spacing:.025em;}
+.kcs-group-wrap .kcs-collection-info h3,
+.kcs-collections .kcs-collection-info h3 {font-size:.98rem;line-height:1.4;font-weight:650;color:var(--kcs-ui-text);}
+.kcs-group-wrap .kcs-collection-info p,
+.kcs-collections .kcs-collection-info p {font-size:.82rem;line-height:1.65;color:var(--kcs-ui-muted);}
+
+/* Reset theme-wide button paint only inside plugin components, then style each variant. */
+.kcs-group-wrap :is(button,.button),
+.kcs-collections :is(button,.button) {
+  appearance:none;
+  -webkit-appearance:none;
+  font-family:inherit;
+  letter-spacing:normal;
+  text-transform:none;
+  text-shadow:none;
+  box-shadow:none;
+  background-image:none;
+  min-height:0;
+  line-height:1.35;
+  font-weight:600;
+  cursor:pointer;
+}
+.kcs-group-wrap .kcs-open-selection,
+.kcs-group-wrap .kcs-action-btn {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:40px;padding:9px 16px;
+  border:1px solid var(--kcs-ui-dark);
+  border-radius:8px;
+  background:var(--kcs-ui-dark);
+  color:#fff;
+  font-size:.84rem;font-weight:600;
+  transition:background-color .16s ease,border-color .16s ease,transform .16s ease;
+}
+.kcs-group-wrap .kcs-open-selection:hover,
+.kcs-group-wrap .kcs-action-btn:hover {
+  background:#202224;border-color:#202224;color:#fff;
+}
+.kcs-group-wrap .kcs-wheel-toggle {
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;padding:8px 14px;
+  border:1px solid var(--kcs-ui-border);border-radius:8px;
+  background:#fff;color:#3d4651;font-size:.84rem;font-weight:600;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease;
+}
+.kcs-group-wrap .kcs-wheel-toggle:hover,
+.kcs-group-wrap .kcs-wheel-toggle[aria-expanded="true"] {
+  background:#f5f6f7;border-color:#cbd2da;color:#20262d;
+}
+.kcs-group-wrap .kcs-value-copy {
+  appearance:none;-webkit-appearance:none;
+  display:flex;align-items:center;gap:8px;width:100%;
+  min-height:30px;padding:5px 8px;
+  border:1px solid #edf0f2;border-radius:6px;
+  background:#f7f8f9;color:#303944;
+  font-family:inherit;font-size:.76rem;font-weight:500;
+  line-height:1.4;text-align:start;text-decoration:none;
+  box-shadow:none;text-shadow:none;
+  transition:background-color .15s ease,border-color .15s ease;
+}
+.kcs-group-wrap .kcs-value-copy:hover {
+  background:#eef1f3;border-color:#dce1e6;color:#20262d;
+}
+.kcs-group-wrap .kcs-value-copy:active {background:#e8ecef;}
+.kcs-group-wrap .kcs-value-copy:focus-visible,
+.kcs-group-wrap :is(.kcs-open-selection,.kcs-action-btn,.kcs-wheel-toggle,.kcs-wheel-clear,.kcs-similar-btn,.kcs-copy-btn,.kcs-select-btn):focus-visible,
+.kcs-collections .kcs-collection-link:focus-visible {
+  outline:2px solid var(--kcs-ui-accent);outline-offset:3px;
+}
+.kcs-group-wrap .kcs-similar-btn {
+  display:inline-flex;align-items:center;justify-content:flex-start;
+  min-height:30px;padding:5px 0;border:0;border-radius:0;
+  background:transparent;color:#465d78;
+  font-size:.76rem;font-weight:600;text-decoration:none;
+}
+.kcs-group-wrap .kcs-similar-btn:hover {background:transparent;color:var(--kcs-ui-accent);text-decoration:underline;text-underline-offset:3px;}
+.kcs-group-wrap .kcs-wheel-clear {
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:38px;padding:8px 13px;border:1px solid var(--kcs-ui-border);
+  border-radius:8px;background:#fff;color:#46505c;font-size:.82rem;font-weight:600;
+}
+.kcs-group-wrap .kcs-wheel-clear:hover {background:#f5f6f7;border-color:#cbd2da;color:#252a31;}
+.kcs-group-wrap .kcs-copy-btn,
+.kcs-group-wrap .kcs-select-btn {
+  font-family:inherit;font-size:.75rem;font-weight:600;
+  text-shadow:none;box-shadow:0 2px 7px rgba(20,28,38,.12);
+}
+.kcs-group-wrap .kcs-select-btn.is-active {
+  background:var(--kcs-ui-accent);border-color:var(--kcs-ui-accent);color:#fff;
+}
+.kcs-group-wrap .kcs-select-btn.is-active:hover {background:var(--kcs-ui-accent-hover);border-color:var(--kcs-ui-accent-hover);color:#fff;}
+.kcs-group-wrap .kcs-search {
+  min-height:42px;border:1px solid var(--kcs-ui-border);background:#fff;
+  border-radius:9px;transition:border-color .15s ease,box-shadow .15s ease;
+}
+.kcs-group-wrap .kcs-search:focus-within {
+  border-color:#aeb8c4;box-shadow:0 0 0 3px rgba(100,116,139,.10);
+}
+.kcs-group-wrap .kcs-search input {
+  min-height:40px;color:var(--kcs-ui-text);font-family:inherit;font-size:.9rem;
+}
+.kcs-group-wrap .kcs-search input::placeholder {color:#929ba6;opacity:1;}
+.kcs-group-wrap .kcs-toolbar select {
+  min-height:42px;padding:8px 34px 8px 12px;
+  border:1px solid var(--kcs-ui-border);border-radius:9px;
+  background-color:#fff;color:#3d4651;font-family:inherit;font-size:.84rem;font-weight:500;
+}
+.kcs-group-wrap .kcs-toolbar select:focus-visible {outline:2px solid var(--kcs-ui-accent);outline-offset:2px;}
+.kcs-group-wrap .kcs-selection-bar {
+  min-height:54px;padding:10px 14px;background:#f8f9fa;
+  border:1px solid var(--kcs-ui-border);border-radius:10px;
+}
+.kcs-group-wrap .kcs-color-card {
+  border:1px solid rgba(30,41,59,.06);
+  box-shadow:0 1px 3px rgba(15,23,42,.045),0 5px 16px rgba(15,23,42,.035);
+}
+.kcs-group-wrap .kcs-color-card:hover {
+  box-shadow:0 5px 18px rgba(15,23,42,.09);
+}
+.kcs-group-wrap .kcs-color-card.is-selected {
+  outline:2px solid var(--kcs-ui-accent);outline-offset:2px;
+}
+.kcs-group-wrap .kcs-modal-title {font-size:1.05rem;line-height:1.4;font-weight:700;color:var(--kcs-ui-text);}
+.kcs-group-wrap .kcs-modal-close,
+.kcs-group-wrap .kcs-similar-head button {
+  display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;border:1px solid transparent;border-radius:8px;
+  background:transparent;color:#56616e;font-size:24px;line-height:1;
+}
+.kcs-group-wrap .kcs-modal-close:hover,
+.kcs-group-wrap .kcs-similar-head button:hover {background:#f1f3f5;color:#20262d;}
+.kcs-group-wrap .kcs-toast {font-family:inherit;font-size:.84rem;font-weight:500;}
+
+/* RTL: preserve natural Arabic text while keeping color values LTR and readable. */
+html[dir="rtl"] .kcs-group-wrap,
+body.rtl .kcs-group-wrap {direction:rtl;text-align:right;}
+html[dir="rtl"] .kcs-group-wrap .kcs-value-copy,
+body.rtl .kcs-group-wrap .kcs-value-copy {text-align:right;}
+html[dir="rtl"] .kcs-group-wrap .kcs-value-copy span,
+body.rtl .kcs-group-wrap .kcs-value-copy span {direction:ltr;unicode-bidi:isolate;text-align:left;}
+html[dir="rtl"] .kcs-group-wrap .kcs-toolbar,
+body.rtl .kcs-group-wrap .kcs-toolbar {direction:rtl;}
+html[dir="rtl"] .kcs-group-wrap .kcs-similar-btn,
+body.rtl .kcs-group-wrap .kcs-similar-btn {text-align:right;}
+@media(max-width:640px){
+  .kcs-group-wrap {font-size:14px;}
+  .kcs-group-wrap .kcs-open-selection,.kcs-group-wrap .kcs-action-btn,
+  .kcs-group-wrap .kcs-wheel-toggle {min-height:40px;font-size:.82rem;}
+  .kcs-group-wrap .kcs-value-copy {min-height:29px;padding:4px 6px;}
+  .kcs-group-wrap .kcs-value-copy span {font-size:.7rem;}
+}
+@media(prefers-reduced-motion:reduce){
+  .kcs-group-wrap *, .kcs-collections * {scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;}
+}
+
+
+/* v2.8.0 UI follow-up: circle-card breathing room and consistent copy icon alignment. */
+.kcs-group-wrap.kcs-color-shape-circle .kcs-colors-grid {
+  width:100%;
+  min-width:0;
+  gap:18px;
+  padding:4px 3px 8px;
+  align-items:stretch;
+}
+.kcs-group-wrap.kcs-color-shape-circle .kcs-color-card {
+  min-width:0;
+  width:100%;
+  padding:8px 10px 12px;
+  overflow:visible;
+}
+.kcs-group-wrap.kcs-color-shape-circle .kcs-swatch {
+  width:min(100%,160px);
+  max-width:calc(100% - 8px);
+  margin:0 auto;
+}
+.kcs-group-wrap.kcs-color-shape-circle .kcs-color-info {
+  width:100%;
+  min-width:0;
+  padding:12px 8px 8px;
+  gap:6px;
+  align-items:center;
+}
+.kcs-group-wrap.kcs-color-shape-circle .kcs-color-name {
+  display:block;
+  width:100%;
+  max-width:100%;
+  padding-inline:4px;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+.kcs-group-wrap.kcs-color-shape-circle .kcs-value-copy {
+  width:100%;
+  max-width:100%;
+  padding:6px 10px;
+  justify-content:center;
+  gap:10px;
+}
+.kcs-group-wrap.kcs-color-shape-circle .kcs-similar-btn {
+  justify-content:center;
+  width:100%;
+  min-height:32px;
+  padding:6px 8px;
+}
+.kcs-group-wrap .kcs-copy-btn {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  vertical-align:middle;
+  padding:0!important;
+  line-height:1!important;
+  font-size:15px!important;
+}
+.kcs-group-wrap .kcs-copy-btn::first-letter {
+  line-height:1;
+}
+@media(max-width:640px) {
+  .kcs-group-wrap.kcs-color-shape-circle .kcs-colors-grid {gap:12px;padding-inline:2px;}
+  .kcs-group-wrap.kcs-color-shape-circle .kcs-color-card {padding:7px 7px 10px;}
+  .kcs-group-wrap.kcs-color-shape-circle .kcs-swatch {width:min(100%,140px);}
+  .kcs-group-wrap.kcs-color-shape-circle .kcs-color-info {padding:10px 5px 6px;}
+  .kcs-group-wrap.kcs-color-shape-circle .kcs-value-copy {padding:5px 6px;gap:7px;}
+}
