@@ -1752,6 +1752,41 @@ function kashida_colors_showcase_safe_xml_load($xml){
     return simplexml_load_string($xml,'SimpleXMLElement',LIBXML_NONET|LIBXML_COMPACT);
 }
 
+function kashida_colors_showcase_xlsx_first_sheet_path($z){
+    $workbook_data=$z->getFromName('xl/workbook.xml');
+    $rels_data=$z->getFromName('xl/_rels/workbook.xml.rels');
+    if($workbook_data===false || $rels_data===false) return false;
+    if(strlen($workbook_data)>KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_ZIP_UNCOMPRESSED || strlen($rels_data)>KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_ZIP_UNCOMPRESSED) return false;
+    $workbook=kashida_colors_showcase_safe_xml_load($workbook_data);
+    $rels=kashida_colors_showcase_safe_xml_load($rels_data);
+    if($workbook===false || $rels===false) return false;
+    $sheets=$workbook->xpath('//*[local-name()="sheet"]');
+    if(!$sheets || !isset($sheets[0])) return false;
+    $relationship_id='';
+    foreach($sheets[0]->attributes('http://schemas.openxmlformats.org/officeDocument/2006/relationships') as $key=>$value){
+        if((string)$key==='id'){$relationship_id=(string)$value;break;}
+    }
+    if($relationship_id==='') return false;
+    $relationships=$rels->xpath('//*[local-name()="Relationship"]');
+    if(!$relationships) return false;
+    foreach($relationships as $relationship){
+        $attributes=$relationship->attributes();
+        if((string)($attributes['Id']??'')!==$relationship_id) continue;
+        if(strtolower((string)($attributes['TargetMode']??''))==='external') return false;
+        $target=(string)($attributes['Target']??'');
+        if($target==='') return false;
+        $target=str_replace('\\','/',$target);
+        if(strpos($target,'/')===0) $path=ltrim($target,'/');
+        else $path='xl/'.$target;
+        $segments=explode('/',$path);
+        foreach($segments as $segment){
+            if($segment==='' || $segment==='.' || $segment==='..') return false;
+        }
+        return $path;
+    }
+    return false;
+}
+
 function kashida_colors_showcase_parse_xlsx($path){
     $z=kashida_colors_showcase_safe_zip_open($path,KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_XLSX_BYTES);
     if(is_wp_error($z)) return $z;
@@ -1769,7 +1804,9 @@ function kashida_colors_showcase_parse_xlsx($path){
             $shared[]=$txt;
         }
     }
-    $sheet=$z->getFromName('xl/worksheets/sheet1.xml');
+    $sheet_path=kashida_colors_showcase_xlsx_first_sheet_path($z);
+    if($sheet_path===false){$z->close();return kashida_colors_showcase_import_error('sheet',kashida_colors_showcase_t('security_xlsx_sheet','The first worksheet could not be found.'));}
+    $sheet=$z->getFromName($sheet_path);
     if($sheet===false){$z->close();return kashida_colors_showcase_import_error('sheet',kashida_colors_showcase_t('security_xlsx_sheet','The first worksheet could not be found.'));}
     if(strlen($sheet)>KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_ZIP_UNCOMPRESSED){$z->close();return kashida_colors_showcase_import_error('xlsx_sheet_size',kashida_colors_showcase_t('security_xlsx_size','The XLSX worksheet exceeds the allowed size.'));}
     $x=kashida_colors_showcase_safe_xml_load($sheet);
