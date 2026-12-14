@@ -878,8 +878,12 @@ add_action('init','kashida_colors_showcase_register_polylang_strings',5);
  * The source string is provided by the canonical translation catalog.
  */
 function kashida_colors_showcase_gettext_string($key, $source) {
-    // Translate the catalog value directly instead of maintaining a second,
-    // 300+ case switch that duplicates the translation catalog.
+    // Preserve the contextual translation used for the WordPress menu label.
+    if ($key === 'menu_name') {
+        return _x('Color Library', 'kcs_menu_name', 'kashida-color-library');
+    }
+
+    // Translate catalog values directly without maintaining a duplicate switch.
     return __($source, 'kashida-color-library');
 }
 
