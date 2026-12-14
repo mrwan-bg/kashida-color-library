@@ -1687,20 +1687,37 @@ function kashida_colors_showcase_parse_csv($path){
     if(!$filesystem || !$filesystem->exists($path) || !$filesystem->is_readable($path)) return kashida_colors_showcase_import_error('csv',kashida_colors_showcase_t('security_open_csv','Unable to open CSV.'));
     $contents=$filesystem->get_contents($path);
     if($contents===false) return kashida_colors_showcase_import_error('csv',kashida_colors_showcase_t('security_open_csv','Unable to open CSV.'));
-    $rows=[];$row_count=0;$column_count=0;
-    foreach(preg_split("/\r\n|\r|\n/",$contents) as $line){
-        if($line==='' && $row_count===0) continue;
-        $r=str_getcsv($line,',');
-        $row_count++;
-        if($row_count>KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_ROWS) return kashida_colors_showcase_import_error('rows',kashida_colors_showcase_t('security_rows','The number of rows exceeds the allowed limit.'));
-        if(count($r)>KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_COLUMNS) return kashida_colors_showcase_import_error('columns',kashida_colors_showcase_t('security_columns','The number of columns exceeds the allowed limit.'));
-        foreach($r as $cell){if(strlen((string)$cell)>KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_CELL_BYTES) return kashida_colors_showcase_import_error('cell',kashida_colors_showcase_t('security_cell','A cell is larger than the allowed size.'));}
-        $column_count=max($column_count,count($r));
-        $rows[]=$r;
-    }
-    return $rows;
-}
 
+    // Parse complete CSV records so quoted fields may safely contain line breaks.
+    $stream=fopen('php://temp','r+');
+    if(!$stream || fwrite($stream,$contents)!==strlen($contents)){
+        if(is_resource($stream)) fclose($stream);
+        return kashida_colors_showcase_import_error('csv',kashida_colors_showcase_t('security_open_csv','Unable to open CSV.'));
+    }
+    rewind($stream);
+    $rows=[];$row_count=0;$error=null;
+    while(($row=fgetcsv($stream,0,',','"','\\'))!==false){
+        if($row===[null] && $row_count===0) continue;
+        $row_count++;
+        if($row_count>KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_ROWS){
+            $error=kashida_colors_showcase_import_error('rows',kashida_colors_showcase_t('security_rows','The number of rows exceeds the allowed limit.'));
+            break;
+        }
+        if(count($row)>KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_COLUMNS){
+            $error=kashida_colors_showcase_import_error('columns',kashida_colors_showcase_t('security_columns','The number of columns exceeds the allowed limit.'));
+            break;
+        }
+        foreach($row as $cell){
+            if(strlen((string)$cell)>KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_CELL_BYTES){
+                $error=kashida_colors_showcase_import_error('cell',kashida_colors_showcase_t('security_cell','A cell is larger than the allowed size.'));
+                break 2;
+            }
+        }
+        $rows[]=$row;
+    }
+    fclose($stream);
+    return $error ?: $rows;
+}
 function kashida_colors_showcase_safe_zip_open($path,$max_bytes,$max_uncompressed=KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_ZIP_UNCOMPRESSED,$max_files=KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_ZIP_FILES){
     if(!class_exists('ZipArchive')) return kashida_colors_showcase_import_error('zip',kashida_colors_showcase_t('security_zip_unavailable','ZipArchive is not available on the server.'));
     if(!is_readable($path) || filesize($path)>$max_bytes) return kashida_colors_showcase_import_error('zip_size',kashida_colors_showcase_t('security_file_size','The import file exceeds the allowed size.'));
@@ -1827,7 +1844,7 @@ add_action('wp_ajax_kashida_colors_showcase_preview_import',function(){
     check_ajax_referer('kashida_colors_showcase_ajax_import','nonce');$post_id=absint(wp_unslash($_POST['post_id']??0));if(!$post_id||get_post_type($post_id)!=='kashida_color_group'||!current_user_can('edit_post',$post_id))wp_send_json_error(kashida_colors_showcase_t('security_group','You are not allowed to edit this group.'));if(empty($_FILES['kcs_excel_file']))wp_send_json_error(kashida_colors_showcase_t('security_no_file','No file was selected.'));
     // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- File upload metadata is validated by kashida_colors_showcase_validate_import_upload().
     $file=$_FILES['kcs_excel_file'];$validated=kashida_colors_showcase_validate_import_upload($file);if(is_wp_error($validated))wp_send_json_error($validated->get_error_message());$ext=$validated['ext'];$rows=null;$tmp='';$cleanup=[];$filesystem=false;
-    if($ext==='csv')$rows=kashida_colors_showcase_parse_csv($file['tmp_name']);elseif($ext==='xlsx')$rows=kashida_colors_showcase_parse_xlsx($file['tmp_name']);else{$tmp=wp_tempnam($validated['name']);if(!$tmp || !($filesystem=kashida_colors_showcase_filesystem()) || !$filesystem->move($file['tmp_name'],$tmp,true)){if($tmp)wp_delete_file($tmp);wp_send_json_error(kashida_colors_showcase_t('security_temp','The ZIP file could not be safely prepared.'));}$cleanup[]=$tmp;$z=kashida_colors_showcase_safe_zip_open($tmp,KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_ZIP_BYTES);if(is_wp_error($z)){foreach($cleanup as $f)wp_delete_file($f);wp_send_json_error($z->get_error_message());}$csv=$xlsx=null;for($i=0;$i<$z->numFiles;$i++){$n=$z->getNameIndex($i);if(!$n||strpos($n,'/')!==false)continue;$e=strtolower(pathinfo($n,PATHINFO_EXTENSION));if($e==='xlsx'&&!$xlsx)$xlsx=$n;elseif($e==='csv'&&!$csv)$csv=$n;}if(!$csv&&!$xlsx){$z->close();foreach($cleanup as $f)wp_delete_file($f);wp_send_json_error(kashida_colors_showcase_t('security_zip_data','No safe CSV or XLSX file was found inside the ZIP.'));}$inner=$xlsx?:$csv;$data=$z->getFromName($inner);$z->close();$tmp2=wp_tempnam($inner);if(!$tmp2 || !($filesystem=kashida_colors_showcase_filesystem()) || $data===false || !$filesystem->put_contents($tmp2,$data,FS_CHMOD_FILE)){if($tmp2)wp_delete_file($tmp2);foreach($cleanup as $f)wp_delete_file($f);wp_send_json_error(kashida_colors_showcase_t('security_extract','The data file could not be safely extracted.'));}$cleanup[]=$tmp2;$rows=$xlsx?kashida_colors_showcase_parse_xlsx($tmp2):kashida_colors_showcase_parse_csv($tmp2);foreach($cleanup as $f)wp_delete_file($f);}
+    if($ext==='csv')$rows=kashida_colors_showcase_parse_csv($file['tmp_name']);elseif($ext==='xlsx')$rows=kashida_colors_showcase_parse_xlsx($file['tmp_name']);else{$tmp=wp_tempnam($validated['name']);if(!$tmp || !($filesystem=kashida_colors_showcase_filesystem()) || !$filesystem->move($file['tmp_name'],$tmp,true)){if($tmp)wp_delete_file($tmp);wp_send_json_error(kashida_colors_showcase_t('security_temp','The ZIP file could not be safely prepared.'));}$cleanup[]=$tmp;$z=kashida_colors_showcase_safe_zip_open($tmp,KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_ZIP_BYTES);if(is_wp_error($z)){foreach($cleanup as $f)wp_delete_file($f);wp_send_json_error($z->get_error_message());}$csv=$xlsx=null;for($i=0;$i<$z->numFiles;$i++){$n=$z->getNameIndex($i);if(!$n||strpos($n,'/')!==false)continue;$e=strtolower(pathinfo($n,PATHINFO_EXTENSION));if($e==='xlsx'&&!$xlsx)$xlsx=$n;elseif($e==='csv'&&!$csv)$csv=$n;}if(!$csv&&!$xlsx){$z->close();foreach($cleanup as $f)wp_delete_file($f);wp_send_json_error(kashida_colors_showcase_t('security_zip_data','No safe CSV or XLSX file was found inside the ZIP.'));}$inner=$xlsx?:$csv;$data=$z->getFromName($inner);$z->close();$inner_limit=$xlsx?KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_XLSX_BYTES:KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_CSV_BYTES;if($data===false||strlen($data)>$inner_limit){foreach($cleanup as $f)wp_delete_file($f);wp_send_json_error(kashida_colors_showcase_t('security_data_size','The data file inside the ZIP exceeds the allowed size.'));}$tmp2=wp_tempnam($inner);if(!$tmp2 || !($filesystem=kashida_colors_showcase_filesystem()) || $data===false || !$filesystem->put_contents($tmp2,$data,FS_CHMOD_FILE)){if($tmp2)wp_delete_file($tmp2);foreach($cleanup as $f)wp_delete_file($f);wp_send_json_error(kashida_colors_showcase_t('security_extract','The data file could not be safely extracted.'));}$cleanup[]=$tmp2;$rows=$xlsx?kashida_colors_showcase_parse_xlsx($tmp2):kashida_colors_showcase_parse_csv($tmp2);foreach($cleanup as $f)wp_delete_file($f);}
     $normalized=is_wp_error($rows)?$rows:kashida_colors_showcase_normalize_rows($rows);if(is_wp_error($normalized))wp_send_json_error($normalized->get_error_message());$colors=$normalized['colors'];$raw_duplicates=kashida_colors_showcase_raw_duplicate_count($rows);$existing=get_post_meta($post_id,'_kashida_colors_showcase_colors',true);if(!is_array($existing))$existing=[];$existing_codes=[];foreach($existing as $c){$code=strtolower(trim((string)($c['code']??'')));if($code!=='')$existing_codes[$code]=1;}$seen=[];$duplicates=0;$existing_count=0;foreach($colors as $c){$code=strtolower(trim((string)($c['code']??'')));if($code!==''&&isset($seen[$code]))$duplicates++;if($code!=='')$seen[$code]=1;if($code!==''&&isset($existing_codes[$code]))$existing_count++;}wp_send_json_success(['count'=>count($colors),'duplicates'=>max($duplicates,$raw_duplicates),'existing'=>$existing_count,'attribute_label'=>$normalized['attribute_label']??'']);
 });
 
