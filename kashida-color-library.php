@@ -275,7 +275,7 @@ function kashida_colors_showcase_script_kashida_admin_menu(){
 
     // Fallback: identify Video Embed by its visible menu label if its URL differs.
     var videoHeading = Array.prototype.find.call(menu.querySelectorAll('a'), function (link) {
-        return link.textContent.replace(/\\s+/g, ' ').trim().toLowerCase() === 'kashida video embed';
+        return link.textContent.replace(/\s+/g, ' ').trim().toLowerCase() === 'kashida video embed';
     });
     if (videoHeading && headings.indexOf(videoHeading) === -1) headings.push(videoHeading);
 
