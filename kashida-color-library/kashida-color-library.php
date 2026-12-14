@@ -1,19 +1,389 @@
 <?php
 /*
  * Plugin Name: Kashida Color Library
- * Description: A lightweight WordPress plugin for creating, organizing, importing, and displaying responsive color collections with custom attributes and color tools.
- * Version: 2.6.14
+ * Description: A lightweight WordPress plugin to organize, display, and manage color collections.
+ * Version: 2.8.0
  * Author: Kashida Media Services
  * Author URI: https://kashida.ly/
  * License: GPL-2.0-or-later
  * Text Domain: kashida-color-library
+ * Requires at least: 5.8
+ * Requires PHP: 8.0
  */
 if (!defined('ABSPATH')) exit;
 
-define('KASHIDA_COLORS_SHOWCASE_VERSION','2.6.14');
+/**
+ * Register handles for context-specific inline admin assets.
+ */
+function kashida_colors_showcase_register_admin_inline_assets() {
+    wp_register_script('kcs-admin-inline', false, array(), KASHIDA_COLORS_SHOWCASE_VERSION, true);
+    wp_enqueue_script('kcs-admin-inline');
+}
+add_action('admin_enqueue_scripts', 'kashida_colors_showcase_register_admin_inline_assets', 1);
+
+define('KASHIDA_COLORS_SHOWCASE_VERSION','2.8.0');
 define('KASHIDA_COLORS_SHOWCASE_DIR',plugin_dir_path(__FILE__));
 define('KASHIDA_COLORS_SHOWCASE_URL',plugin_dir_url(__FILE__));
 
+
+function kashida_colors_showcase_register_kashida_parent_menu(){
+    global $admin_page_hooks;
+    if (isset($admin_page_hooks['kashida-dashboard'])) return;
+    add_menu_page(
+        __('Kashida','kashida-color-library'),
+        __('Kashida','kashida-color-library'),
+        'edit_posts',
+        'kashida-dashboard',
+        function(){},
+        'none',
+        58
+    );
+}
+add_action('admin_menu','kashida_colors_showcase_register_kashida_parent_menu',5);
+
+function kashida_colors_showcase_kashida_dashboard_page(){
+    if(!current_user_can('edit_posts')) return;
+    echo '<div class="wrap"><h1>'.esc_html__('Kashida','kashida-color-library').'</h1><p>'.esc_html__('Access your installed Kashida plugins from the menu.','kashida-color-library').'</p></div>';
+}
+
+function kashida_colors_showcase_style_kashida_admin_menu(){
+        $menu_icon_url = esc_url( KASHIDA_COLORS_SHOWCASE_URL . 'assets/kashida-menu-icon.svg' );
+    ?>
+    <style>
+
+
+
+/* Render the Kashida mark in exactly one layer: the WordPress menu pseudo-element. */
+#adminmenu #toplevel_page_kashida-dashboard > a.menu-top .wp-menu-image {
+    position: relative !important;
+    display: inline-block !important;
+    box-sizing: border-box !important;
+    width: 36px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    vertical-align: top !important;
+}
+#adminmenu #toplevel_page_kashida-dashboard > a.menu-top .wp-menu-image:before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: 7px !important;
+    left: 8px !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: url("<?php echo esc_url( $menu_icon_url ); ?>") center center / 20px 20px no-repeat !important;
+    color: transparent !important;
+    font-size: 0 !important;
+    line-height: 20px !important;
+}
+body.rtl #adminmenu #toplevel_page_kashida-dashboard > a.menu-top .wp-menu-image:before {
+    left: auto !important;
+    right: 8px !important;
+}
+
+/* Plugin headings: compact, readable, and icon-aligned. */
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu {
+    box-sizing: border-box !important;
+}
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading {
+    position: relative !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading > a.kashida-plugin-group-link {
+    display: block !important;
+    box-sizing: border-box !important;
+    min-height: 32px !important;
+    margin: 0 !important;
+    padding: 7px 34px 7px 12px !important;
+    border: 0 !important;
+    font-size: 13px !important;
+    line-height: 18px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+}
+
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading > a.kashida-plugin-group-link.current,
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading.current > a.kashida-plugin-group-link {
+    background: transparent !important;
+    color: #f0f0f1 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    font-weight: 600 !important;
+}
+
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading > a.kashida-plugin-group-link:before {
+    display: inline-block !important;
+    box-sizing: border-box !important;
+    width: 18px !important;
+    height: 18px !important;
+    margin: 0 8px 0 0 !important;
+    padding: 0 !important;
+    vertical-align: -4px !important;
+    background: none !important;
+    font: normal 18px/18px dashicons !important;
+    color: #c3c4c7 !important;
+    text-align: center !important;
+}
+#adminmenu li.kashida-icon-branch > a.kashida-plugin-group-link:before { content: "\f230" !important; }
+#adminmenu li.kashida-icon-colors > a.kashida-plugin-group-link:before { content: "\f309" !important; }
+#adminmenu li.kashida-icon-images > a.kashida-plugin-group-link:before { content: "\f128" !important; }
+#adminmenu li.kashida-icon-video > a.kashida-plugin-group-link:before { content: "\f234" !important; }
+#adminmenu li.kashida-icon-paint > a.kashida-plugin-group-link:before { content: "\f309" !important; }
+#adminmenu li.kashida-icon-coming > a.kashida-plugin-group-link:before { content: "\f469" !important; }
+#adminmenu li.kashida-icon-hide > a.kashida-plugin-group-link:before { content: "\f530" !important; }
+
+/* Minimal chevron button: no browser button chrome or focus rectangle at rest. */
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading > button.kashida-plugin-group-toggle {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    position: absolute !important;
+    z-index: 3 !important;
+    top: 50% !important;
+    right: 6px !important;
+    transform: translateY(-50%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: 24px !important;
+    min-width: 24px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #a7aaad !important;
+    cursor: pointer !important;
+}
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading > button.kashida-plugin-group-toggle:before {
+    content: "" !important;
+    display: block !important;
+    width: 6px !important;
+    height: 6px !important;
+    border-right: 1.5px solid currentColor !important;
+    border-bottom: 1.5px solid currentColor !important;
+    transform: rotate(45deg) !important;
+}
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading.is-expanded > button.kashida-plugin-group-toggle:before {
+    transform: rotate(225deg) !important;
+}
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading > button.kashida-plugin-group-toggle:focus-visible {
+    outline: 1px solid #72aee6 !important;
+    outline-offset: -2px !important;
+}
+
+/* Child links retain the compact spacing from the better previous version. */
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-child > a {
+    box-sizing: border-box !important;
+    min-height: 27px !important;
+    margin: 0 !important;
+    padding: 5px 12px 5px 38px !important;
+    border: 0 !important;
+    font-size: 13px !important;
+    line-height: 17px !important;
+    white-space: nowrap !important;
+}
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-child[hidden] {
+    display: none !important;
+}
+
+/* Give the folded flyout enough width for full plugin names on one line. */
+body.folded #adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu {
+    width: 238px !important;
+    min-width: 238px !important;
+}
+body.folded #adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li > a {
+    white-space: nowrap !important;
+}
+body.rtl #adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading > a.kashida-plugin-group-link {
+    padding: 7px 12px 7px 34px !important;
+}
+body.rtl #adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading > a.kashida-plugin-group-link:before {
+    margin: 0 0 0 8px !important;
+}
+body.rtl #adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading > button.kashida-plugin-group-toggle {
+    right: auto !important;
+    left: 6px !important;
+}
+body.rtl #adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-child > a {
+    padding: 5px 38px 5px 12px !important;
+}
+
+        
+/* Main WordPress sidebar: allow long top-level Kashida plugin names to wrap naturally. */
+#adminmenu > li[id^="toplevel_page_kashida-"]:not(#toplevel_page_kashida-dashboard) > a .wp-menu-name {
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    line-height: 18px !important;
+}
+
+</style>
+    <?php
+}
+function kashida_colors_showcase_script_kashida_admin_menu(){
+    ?>
+    <script>
+(function () {
+    'use strict';
+
+    var menu = document.querySelector('#toplevel_page_kashida-dashboard > ul.wp-submenu');
+    if (!menu || menu.dataset.kashidaMenuReady === '1') return;
+    menu.dataset.kashidaMenuReady = '1';
+
+    var parentLink = document.querySelector('#toplevel_page_kashida-dashboard > a.menu-top');
+    if (parentLink) {
+        parentLink.setAttribute('href', '#kashida-menu');
+        parentLink.setAttribute('aria-haspopup', 'true');
+        parentLink.addEventListener('click', function (event) {
+            // In the expanded sidebar, Kashida is a container, not a destination.
+            // Keep WordPress' native folded/mobile menu click behavior intact.
+            if (!document.body.classList.contains('folded')) event.preventDefault();
+        });
+    }
+
+    var headingSelectors = [
+        'a[href$="page=kashida-branch-locator"]',
+        'a[href*="edit.php?post_type=kashida_color_group"]',
+        'a[href*="page=kashida-hide-my-theme"]',
+        'a[href*="kashida-video-embed"]',
+        'a[href*="page=kashida-image-optimizer"]',
+        'a[href*="page=kcsmm"]'
+    ];
+    var headings = headingSelectors.map(function (selector) {
+        return menu.querySelector(selector);
+    }).filter(Boolean);
+
+    // Fallback: identify Video Embed by its visible menu label if its URL differs.
+    var videoHeading = Array.prototype.find.call(menu.querySelectorAll('a'), function (link) {
+        return link.textContent.replace(/\\s+/g, ' ').trim().toLowerCase() === 'kashida video embed';
+    });
+    if (videoHeading && headings.indexOf(videoHeading) === -1) headings.push(videoHeading);
+
+    // Keep the shared menu heading concise while preserving the plugin's official name elsewhere.
+    headings.forEach(function (link) {
+        var href = link.getAttribute('href') || '';
+        if (href.indexOf('page=kcsmm') !== -1) {
+            link.textContent = 'Coming Soon';
+        } else if (href.indexOf('page=kashida-image-optimizer') !== -1) {
+            link.textContent = 'Image Optimizer';
+        } else if (href.indexOf('kashida-video-embed') !== -1 || link.textContent.replace(/\s+/g, ' ').trim().toLowerCase() === 'kashida video embed') {
+            link.textContent = 'Video Embed';
+        }
+    });
+
+    if (!headings.length) return;
+
+    var headingItems = headings.map(function (link) { return link.closest('li'); });
+    var groups = headings.map(function (link, index) {
+        var item = headingItems[index];
+        var children = [];
+        var next = item ? item.nextElementSibling : null;
+
+        while (next && headingItems.indexOf(next) === -1) {
+            children.push(next);
+            next = next.nextElementSibling;
+        }
+
+        var id = 'kashida-plugin-group-' + index;
+        item.classList.add('kashida-plugin-group-heading');
+        link.classList.add('kashida-plugin-group-link');
+
+        var headingText = link.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+        var headingHref = link.getAttribute('href') || '';
+        if (headingHref.indexOf('kashida-branch-locator') !== -1 || headingText.indexOf('branch locator') !== -1) {
+            item.classList.add('kashida-icon-branch');
+        } else if (headingHref.indexOf('kashida_color_group') !== -1 || headingText.indexOf('color library') !== -1) {
+            item.classList.add('kashida-icon-colors');
+        } else if (headingHref.indexOf('kashida-image-optimizer') !== -1 || headingText.indexOf('image optimizer') !== -1) {
+            item.classList.add('kashida-icon-images');
+        } else if (headingText.indexOf('video embed') !== -1) {
+            item.classList.add('kashida-icon-video');
+        } else if (headingText.indexOf('paint visualizer') !== -1) {
+            item.classList.add('kashida-icon-paint');
+        } else if (headingText.indexOf('coming soon') !== -1 || headingText.indexOf('maintenance') !== -1) {
+            item.classList.add('kashida-icon-coming');
+        } else if (headingText.indexOf('hide my theme') !== -1) {
+            item.classList.add('kashida-icon-hide');
+        }
+
+        link.setAttribute('aria-describedby', id + '-description');
+
+        var toggle = null;
+        if (children.length) {
+            toggle = document.createElement('button');
+            toggle.type = 'button';
+            toggle.className = 'kashida-plugin-group-toggle';
+            toggle.setAttribute('aria-controls', id);
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-label', 'Toggle ' + link.textContent.trim() + ' submenu');
+            item.appendChild(toggle);
+        }
+
+        children.forEach(function (child) {
+            child.classList.add('kashida-plugin-group-child');
+            child.setAttribute('data-kashida-group', id);
+        });
+
+        return { link: link, item: item, toggle: toggle, children: children, id: id };
+    });
+
+    function setExpanded(group, expanded) {
+        if (group.toggle) group.toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        group.item.classList.toggle('is-expanded', expanded);
+        group.children.forEach(function (child) { child.hidden = !expanded; });
+    }
+
+    var active = groups.find(function (group) {
+        return group.item.classList.contains('current') ||
+            group.link.classList.contains('current') ||
+            group.children.some(function (child) {
+                return child.classList.contains('current') ||
+                    child.querySelector('.current, [aria-current="page"]') !== null;
+            });
+    });
+
+    groups.forEach(function (group) { setExpanded(group, group === active); });
+
+    groups.forEach(function (group) {
+        if (group.toggle) {
+            group.toggle.addEventListener('click', function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                var expand = group.toggle.getAttribute('aria-expanded') !== 'true';
+                groups.forEach(function (other) { setExpanded(other, other === group && expand); });
+            });
+        }
+    });
+})();
+    </script>
+    <?php
+}
+
+add_action('admin_head','kashida_colors_showcase_style_kashida_admin_menu');
+add_action('admin_footer','kashida_colors_showcase_script_kashida_admin_menu');
+
+
+/** Make the color-group post type available for translation in Polylang. */
+add_filter('pll_get_post_types', function($post_types, $is_settings = false) {
+    $post_types['kashida_color_group'] = true;
+    return $post_types;
+}, 10, 2);
 
 function kashida_colors_showcase_register_color_group_post_type(){
     register_post_type('kashida_color_group',[
@@ -27,14 +397,14 @@ function kashida_colors_showcase_register_color_group_post_type(){
             'view_item'=>kashida_colors_showcase_t('view_item','View Group'),
             'search_items'=>kashida_colors_showcase_t('search_items','Search Groups'),
             'not_found'=>kashida_colors_showcase_t('not_found','No groups found'),
-            'menu_name'=>kashida_colors_showcase_t('menu_name','Kashida Color Library')
+            'menu_name'=>kashida_colors_showcase_t('menu_name','Color Library')
         ],
         'public'=>true,
         'publicly_queryable'=>true,
         'has_archive'=>false,
         'query_var'=>true,
         'menu_icon'=>'dashicons-art',
-        'menu_position'=>25,
+        'show_in_menu'=>false,
         'supports'=>['title','editor','thumbnail','excerpt'],
         'rewrite'=>['slug'=>'kashida-color-groups','with_front'=>false,'feeds'=>false],
         'show_in_rest'=>false
@@ -70,7 +440,6 @@ function kashida_colors_showcase_migrate_legacy_schema(){
         'fields' => 'ids',
         'orderby' => 'ID',
         'order' => 'ASC',
-        'suppress_filters' => true,
     ));
     $failed = false;
 
@@ -170,7 +539,7 @@ function kashida_colors_showcase_translation_strings(){
         'view_item'=>'View Group',
         'search_items'=>'Search Groups',
         'not_found'=>'No groups found',
-        'menu_name'=>'Kashida Color Library',
+        'menu_name'=>'Color Library',
         'group_code_column'=>'Group Code',
         'shortcode_column'=>'Shortcode',
         'view_column'=>'View',
@@ -487,19 +856,701 @@ function kashida_colors_showcase_translation_strings(){
     return $strings;
 }
 function kashida_colors_showcase_register_polylang_strings(){
-    if(!function_exists('pll_register_string')) return;
-    foreach(kashida_colors_showcase_translation_strings() as $key=>$default){ pll_register_string('kashida_colors_showcase_'.$key,$default,'Kashida Color Library',false); }
+    foreach (kashida_colors_showcase_translation_strings() as $key => $default) {
+        if (function_exists('pll_register_string')) {
+            pll_register_string('kashida_colors_showcase_' . $key, $default, 'Kashida Color Library', false);
+        }
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External WPML API hook; its name must remain unchanged for compatibility.
+        if (has_action('wpml_register_single_string')) {
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External WPML API hook; its name must remain unchanged for compatibility.
+            do_action('wpml_register_single_string', 'Kashida Color Library', 'kashida_colors_showcase_' . $key, $default);
+        }
+    }
 }
 add_action('init','kashida_colors_showcase_register_polylang_strings',5);
+/**
+ * Translate a catalog entry using literal strings so WordPress can extract it.
+ *
+ * Keep this switch synchronized with kashida_colors_showcase_translation_strings().
+ */
+function kashida_colors_showcase_gettext_string($key, $source) {
+    switch ($key) {
+        case 'groups_name':
+            return __('Color Groups', 'kashida-color-library');
+        case 'group_singular':
+            return __('Color Group', 'kashida-color-library');
+        case 'add_new':
+            return __('Add Group', 'kashida-color-library');
+        case 'add_new_item':
+            return __('Add New Group', 'kashida-color-library');
+        case 'edit_item':
+            return __('Edit Group', 'kashida-color-library');
+        case 'new_item':
+            return __('New Group', 'kashida-color-library');
+        case 'view_item':
+            return __('View Group', 'kashida-color-library');
+        case 'search_items':
+            return __('Search Groups', 'kashida-color-library');
+        case 'not_found':
+            return __('No groups found', 'kashida-color-library');
+        case 'menu_name':
+            return __('Color Library', 'kashida-color-library');
+        case 'group_code_column':
+            return __('Group Code', 'kashida-color-library');
+        case 'shortcode_column':
+            return __('Shortcode', 'kashida-color-library');
+        case 'view_column':
+            return __('View', 'kashida-color-library');
+        case 'copy':
+            return __('Copy', 'kashida-color-library');
+        case 'copied':
+            return __('Copied', 'kashida-color-library');
+        case 'view_group':
+            return __('View Group', 'kashida-color-library');
+        case 'preview_page_title':
+            return __('Color Group Preview', 'kashida-color-library');
+        case 'preview_menu':
+            return __('Color Group Preview', 'kashida-color-library');
+        case 'not_allowed':
+            return __('You are not allowed to view this page.', 'kashida-color-library');
+        case 'group_not_found':
+            return __('Group not found.', 'kashida-color-library');
+        case 'not_allowed_group':
+            return __('You are not allowed to view this group.', 'kashida-color-library');
+        case 'preview_group_label':
+            return __('View Group: ', 'kashida-color-library');
+        case 'preview_description':
+            return __('Preview the colors as they will appear on the website.', 'kashida-color-library');
+        case 'edit_group':
+            return __('Edit Group', 'kashida-color-library');
+        case 'help':
+            return __('Help', 'kashida-color-library');
+        case 'shortcode_label':
+            return __('Shortcode', 'kashida-color-library');
+        case 'no_colors_group':
+            return __('There are no colors in this group yet.', 'kashida-color-library');
+        case 'settings':
+            return __('Settings', 'kashida-color-library');
+        case 'settings_title':
+            return __('Kashida Color Library — Settings', 'kashida-color-library');
+        case 'settings_intro':
+            return __('No operational settings are currently required. Use the Help page to manage color groups, imports, and the Shortcode.', 'kashida-color-library');
+        case 'settings_help':
+            return __('Open Help', 'kashida-color-library');
+        case 'plugin_info':
+            return __('Plugin Information', 'kashida-color-library');
+        case 'plugin_name':
+            return __('Kashida Color Library', 'kashida-color-library');
+        case 'plugin_name_label':
+            return __('Plugin Name', 'kashida-color-library');
+        case 'version':
+            return __('Version', 'kashida-color-library');
+        case 'author':
+            return __('Author', 'kashida-color-library');
+        case 'website':
+            return __('Website', 'kashida-color-library');
+        case 'help_title':
+            return __('Kashida Color Library Help', 'kashida-color-library');
+        case 'help_intro':
+            return __('Guide to managing color groups, entering and importing color data, defining a custom attribute for each group, preparing the color table, and using the Shortcode to display colors on your website.', 'kashida-color-library');
+        case 'help_create_group':
+            return __('1. Create a Group', 'kashida-color-library');
+        case 'help_create_1':
+            return __('Open Kashida Color Library → Add Group.', 'kashida-color-library');
+        case 'help_create_2':
+            return __('Enter the group name and optionally add a description and featured image.', 'kashida-color-library');
+        case 'help_create_3':
+            return __('Save the group; a fixed code such as KCS-0001 will be generated automatically.', 'kashida-color-library');
+        case 'help_code_note':
+            return __('The group code does not depend on the group name and does not change when the name changes. It is used in the Shortcode and URL.', 'kashida-color-library');
+        case 'help_manual_colors':
+            return __('2. Add Colors Manually', 'kashida-color-library');
+        case 'help_manual_1':
+            return __('Open the required group.', 'kashida-color-library');
+        case 'help_manual_2':
+            return __('In the Color Group box, click Add New Color.', 'kashida-color-library');
+        case 'help_manual_3':
+            return __('Enter the color name, code, HEX value, optional attribute value, and sample image if needed.', 'kashida-color-library');
+        case 'help_manual_4':
+            return __('Save the group.', 'kashida-color-library');
+        case 'help_import':
+            return __('3. Import Colors and Supporting Files', 'kashida-color-library');
+        case 'help_import_intro':
+            return __('Colors can be imported from CSV or XLSX, and ZIP can be used when sample images need to be included with the data file.', 'kashida-color-library');
+        case 'column':
+            return __('Column', 'kashida-color-library');
+        case 'type':
+            return __('Type', 'kashida-color-library');
+        case 'description':
+            return __('Description', 'kashida-color-library');
+        case 'example':
+            return __('Example', 'kashida-color-library');
+        case 'attribute_values':
+            return __('Attribute values', 'kashida-color-library');
+        case 'help_import_zip':
+            return __('When using ZIP, place a CSV or XLSX file inside the archive. PNG/JPG/WebP/GIF images can be placed at the same level. The plugin matches image names to the color name or color code.', 'kashida-color-library');
+        case 'download_csv':
+            return __('Download CSV Template', 'kashida-color-library');
+        case 'download_xlsx':
+            return __('Download XLSX Template', 'kashida-color-library');
+        case 'download_zip':
+            return __('Download ZIP Template with Images', 'kashida-color-library');
+        case 'help_table':
+            return __('4. Prepare the Color Table', 'kashida-color-library');
+        case 'help_table_intro':
+            return __('The first row must contain column headers, and each following row represents one color. Do not merge cells or add extra headings above the first row.', 'kashida-color-library');
+        case 'help_table_note':
+            return __('In CSV, use commas as the column separator. In XLSX, the first worksheet is used. HEX values must be valid, and sample_image may be left empty when no image is available.', 'kashida-color-library');
+        case 'help_shortcode':
+            return __('5. Shortcode', 'kashida-color-library');
+        case 'help_shortcode_intro':
+            return __('Copy the Shortcode from the Shortcode column in the groups table or from the group settings, then paste it into a page or post.', 'kashida-color-library');
+        case 'help_shortcode_options':
+            return __('Shortcode Options', 'kashida-color-library');
+        case 'attribute':
+            return __('Attribute', 'kashida-color-library');
+        case 'default_value':
+            return __('Default Value', 'kashida-color-library');
+        case 'function':
+            return __('Function', 'kashida-color-library');
+        case 'help_color_search':
+            return __('6. Find a Nearby Color', 'kashida-color-library');
+        case 'help_color_search_intro':
+            return __('When search is enabled, the color wheel is displayed. Choose a color from the wheel and click Find Nearest. The plugin displays the nearest colors in the same color family, ordered by proximity.', 'kashida-color-library');
+        case 'help_color_search_note':
+            return __('The color-wheel search is independent of text search. Clear the selected color to return to all results.', 'kashida-color-library');
+        case 'help_front_features':
+            return __('7. Display Features', 'kashida-color-library');
+        case 'help_feature_1':
+            return __('Search by name, code, or HEX.', 'kashida-color-library');
+        case 'help_feature_2':
+            return __('Filter by the group attribute when an attribute is configured.', 'kashida-color-library');
+        case 'help_feature_3':
+            return __('Similar colors.', 'kashida-color-library');
+        case 'help_feature_4':
+            return __('Select multiple colors, then copy, print, or share them.', 'kashida-color-library');
+        case 'help_translation':
+            return __('8. Translation with Polylang', 'kashida-color-library');
+        case 'help_translation_intro':
+            return __('All interface strings are prepared for translation with Polylang. You can translate each label, button, field, and message from Languages → String translations.', 'kashida-color-library');
+        case 'help_errors':
+            return __('9. Common Errors', 'kashida-color-library');
+        case 'help_error_1':
+            return __('Group not found: make sure you are using the correct group code, such as KCS-0001.', 'kashida-color-library');
+        case 'help_error_2':
+            return __('The import contains no valid colors: check name and hex in the file.', 'kashida-color-library');
+        case 'help_error_3':
+            return __('ZIP images do not appear: make sure the image filename matches the color name or code and uses a supported extension.', 'kashida-color-library');
+        case 'help_error_4':
+            return __('Do not use the group name in the Shortcode; use the group code.', 'kashida-color-library');
+        case 'activate_group':
+            return __('Activate Group', 'kashida-color-library');
+        case 'group_code':
+            return __('Group Code', 'kashida-color-library');
+        case 'group_code_fixed':
+            return __('This code is fixed and does not change when the group name changes.', 'kashida-color-library');
+        case 'import_formats':
+            return __('CSV or XLSX. Columns: name, code, hex, attribute, attribute_label, sample_image.', 'kashida-color-library');
+        case 'sample_image_hint':
+            return __('sample_image: optional image URL. A filename can also be matched when importing ZIP.', 'kashida-color-library');
+        case 'choose_import_file':
+            return __('Choose CSV, XLSX, or ZIP', 'kashida-color-library');
+        case 'import_colors':
+            return __('Import Colors', 'kashida-color-library');
+        case 'importing':
+            return __('Importing…', 'kashida-color-library');
+        case 'import_success':
+            return __('Imported', 'kashida-color-library');
+        case 'colors_word':
+            return __('colors. The page will refresh…', 'kashida-color-library');
+        case 'import_failed':
+            return __('Import failed', 'kashida-color-library');
+        case 'color':
+            return __('Color', 'kashida-color-library');
+        case 'color_name':
+            return __('Color Name', 'kashida-color-library');
+        case 'color_code':
+            return __('Color Code', 'kashida-color-library');
+        case 'attribute_label':
+            return __('Attribute', 'kashida-color-library');
+        case 'attribute_name_label':
+            return __('Attribute Name', 'kashida-color-library');
+        case 'attribute_options':
+            return __('Attribute Options', 'kashida-color-library');
+        case 'attribute_options_help':
+            return __('Define the values you want to offer when entering colors. You can add or remove options at any time.', 'kashida-color-library');
+        case 'help_attribute_examples':
+            return __('For example, use Surface with Gloss, Satin, and Matte; Material with Cotton, Linen, and Silk; or Texture with Smooth and Brushed. The feature is not limited to paint or finishing types.', 'kashida-color-library');
+        case 'attribute_none':
+            return __('No Attribute', 'kashida-color-library');
+        case 'add_option':
+            return __('Add Option', 'kashida-color-library');
+        case 'remove_option':
+            return __('Remove', 'kashida-color-library');
+        case 'attribute_placeholder':
+            return __('e.g. Surface, Material, Texture', 'kashida-color-library');
+        case 'attribute_value_placeholder':
+            return __('e.g. Matte, Gloss, Cotton', 'kashida-color-library');
+        case 'attribute':
+            return __('Attribute', 'kashida-color-library');
+        case 'attribute_label_text':
+            return __('Attribute Label', 'kashida-color-library');
+        case 'delete':
+            return __('Delete', 'kashida-color-library');
+        case 'upload_sample':
+            return __('Upload Sample Image', 'kashida-color-library');
+        case 'remove_image':
+            return __('Remove Image', 'kashida-color-library');
+        case 'choose_sample':
+            return __('Choose Sample Image', 'kashida-color-library');
+        case 'select':
+            return __('Select', 'kashida-color-library');
+        case 'add_color':
+            return __('Add New Color', 'kashida-color-library');
+        case 'colors_group_box':
+            return __('Color Group Colors', 'kashida-color-library');
+        case 'group_settings_box':
+            return __('Group Settings', 'kashida-color-library');
+        case 'import_colors_box':
+            return __('Import Colors', 'kashida-color-library');
+        case 'security_help':
+            return __('10. Security and Import Limits', 'kashida-color-library');
+        case 'security_help_intro':
+            return __('Imports are secured with permission and file validation. Current limits: CSV up to 5MB, XLSX up to 10MB, ZIP up to 25MB, up to 10,000 colors, image validation, unsafe ZIP path protection, and abnormal compression-ratio protection.', 'kashida-color-library');
+        case 'security_b1':
+            return __('Import requires permission to edit the group itself.', 'kashida-color-library');
+        case 'security_b2':
+            return __('Unsupported extensions and files whose content does not match their extension are rejected.', 'kashida-color-library');
+        case 'security_b3':
+            return __('ZIP files are checked for unsafe paths, oversized files, and abnormal compression ratios.', 'kashida-color-library');
+        case 'security_b4':
+            return __('Image files are validated to ensure they are real supported images.', 'kashida-color-library');
+        case 'security_b5':
+            return __('Color data is sanitized and validated before saving.', 'kashida-color-library');
+        case 'security_not_allowed':
+            return __('You are not allowed to perform this import.', 'kashida-color-library');
+        case 'security_group':
+            return __('You are not allowed to edit this group.', 'kashida-color-library');
+        case 'security_no_file':
+            return __('No file was selected.', 'kashida-color-library');
+        case 'security_bad_upload':
+            return __('The import file is invalid.', 'kashida-color-library');
+        case 'security_upload_failed':
+            return __('The import file upload failed.', 'kashida-color-library');
+        case 'security_upload_source':
+            return __('The import file source is invalid.', 'kashida-color-library');
+        case 'security_file_type':
+            return __('Only CSV, XLSX, or ZIP files are supported.', 'kashida-color-library');
+        case 'security_file_size':
+            return __('The import file exceeds the allowed size.', 'kashida-color-library');
+        case 'security_file_mime':
+            return __('The file type does not match its extension.', 'kashida-color-library');
+        case 'security_zip_unavailable':
+            return __('ZipArchive is not available on the server.', 'kashida-color-library');
+        case 'security_zip_open':
+            return __('The ZIP file could not be opened.', 'kashida-color-library');
+        case 'security_zip_path':
+            return __('The ZIP contains an unsafe file path.', 'kashida-color-library');
+        case 'security_zip_bomb':
+            return __('The uncompressed ZIP size exceeds the allowed limit.', 'kashida-color-library');
+        case 'security_zip_ratio':
+            return __('The ZIP was rejected because of an abnormal compression ratio.', 'kashida-color-library');
+        case 'security_zip_files':
+            return __('The number of files inside the ZIP exceeds the allowed limit.', 'kashida-color-library');
+        case 'security_zip_entry_size':
+            return __('A file inside the ZIP exceeds the allowed size.', 'kashida-color-library');
+        case 'security_headers':
+            return __('The table must contain at least the name and hex columns.', 'kashida-color-library');
+        case 'security_rows':
+            return __('The number of rows exceeds the allowed limit.', 'kashida-color-library');
+        case 'security_columns':
+            return __('The number of columns exceeds the allowed limit.', 'kashida-color-library');
+        case 'security_cell':
+            return __('A cell is larger than the allowed size.', 'kashida-color-library');
+        case 'security_colors_limit':
+            return __('The number of colors exceeds the allowed limit.', 'kashida-color-library');
+        case 'security_images_limit':
+            return __('The number of images inside the ZIP exceeds the allowed limit.', 'kashida-color-library');
+        case 'security_image_type':
+            return __('A file inside the ZIP is not a supported image.', 'kashida-color-library');
+        case 'security_image_size':
+            return __('An image inside the ZIP exceeds the allowed size.', 'kashida-color-library');
+        case 'security_image_read':
+            return __('A ZIP image could not be read.', 'kashida-color-library');
+        case 'security_image_check':
+            return __('The image type could not be verified.', 'kashida-color-library');
+        case 'security_xlsx_sheet':
+            return __('The first worksheet could not be found.', 'kashida-color-library');
+        case 'security_xlsx_size':
+            return __('The XLSX worksheet exceeds the allowed size.', 'kashida-color-library');
+        case 'security_xlsx_strings':
+            return __('The number of strings inside the XLSX exceeds the allowed limit.', 'kashida-color-library');
+        case 'security_xlsx_parse':
+            return __('The XLSX file could not be read.', 'kashida-color-library');
+        case 'security_extract':
+            return __('The data file could not be safely extracted.', 'kashida-color-library');
+        case 'security_zip_data':
+            return __('No safe CSV or XLSX file was found inside the ZIP.', 'kashida-color-library');
+        case 'security_data_size':
+            return __('The data file inside the ZIP exceeds the allowed size.', 'kashida-color-library');
+        case 'security_temp':
+            return __('The ZIP file could not be safely prepared.', 'kashida-color-library');
+        case 'security_no_colors':
+            return __('No valid colors were found.', 'kashida-color-library');
+        case 'search':
+            return __('Search', 'kashida-color-library');
+        case 'selected':
+            return __('Selected', 'kashida-color-library');
+        case 'selected_count':
+            return __('Selected color', 'kashida-color-library');
+        case 'selected_count_plural':
+            return __('Selected colors', 'kashida-color-library');
+        case 'show_selected':
+            return __('Show Selected', 'kashida-color-library');
+        case 'search_placeholder':
+            return __('Search by color name or code…', 'kashida-color-library');
+        case 'all_attributes':
+            return __('All Attributes', 'kashida-color-library');
+        case 'similar':
+            return __('Similar Colors', 'kashida-color-library');
+        case 'empty':
+            return __('Select some colors first.', 'kashida-color-library');
+        case 'print':
+            return __('Print', 'kashida-color-library');
+        case 'share':
+            return __('Share', 'kashida-color-library');
+        case 'no_results':
+            return __('No matching results.', 'kashida-color-library');
+        case 'close':
+            return __('Close', 'kashida-color-library');
+        case 'selected_colors':
+            return __('Selected Colors', 'kashida-color-library');
+        case 'similar_to':
+            return __('Similar colors to', 'kashida-color-library');
+        case 'color_wheel':
+            return __('Color Wheel', 'kashida-color-library');
+        case 'color_palette':
+            return __('Color Palette', 'kashida-color-library');
+        case 'choose_color':
+            return __('Choose a Color', 'kashida-color-library');
+        case 'find_nearest':
+            return __('Find Nearest', 'kashida-color-library');
+        case 'clear_color':
+            return __('Clear Color', 'kashida-color-library');
+        case 'nearest_results':
+            return __('Nearest Colors', 'kashida-color-library');
+        case 'nearest_hint':
+            return __('Choose a color from the wheel to display the nearest colors in the same color family.', 'kashida-color-library');
+        case 'no_nearest':
+            return __('No nearby colors were found in this color family.', 'kashida-color-library');
+        case 'copy_color':
+            return __('Copy Color', 'kashida-color-library');
+        case 'group_required':
+            return __('Please select a group.', 'kashida-color-library');
+        case 'slug_url':
+            return __('Slug URL', 'kashida-color-library');
+        case 'attribute_values_inline':
+            return __('attribute: any value you choose. attribute_label: optional label for the attribute, such as Surface, Material, or Finish.', 'kashida-color-library');
+        case 'hex':
+            return __('HEX', 'kashida-color-library');
+        case 'shortcode_generator':
+            return __('Shortcode Generator', 'kashida-color-library');
+        case 'shortcode_generator_intro':
+            return __('Generate a responsive shortcode for one or more color groups.', 'kashida-color-library');
+        case 'select_groups':
+            return __('Select Color Groups', 'kashida-color-library');
+        case 'desktop_columns':
+            return __('Desktop Columns', 'kashida-color-library');
+        case 'tablet_columns':
+            return __('Tablet Columns', 'kashida-color-library');
+        case 'mobile_columns':
+            return __('Mobile Columns', 'kashida-color-library');
+        case 'generated_shortcode':
+            return __('Generated Shortcode', 'kashida-color-library');
+        case 'copy_shortcode':
+            return __('Copy Shortcode', 'kashida-color-library');
+        case 'shortcode_copied':
+            return __('Shortcode copied.', 'kashida-color-library');
+        case 'responsive_columns':
+            return __('Responsive Columns', 'kashida-color-library');
+        case 'choose_groups_hint':
+            return __('Choose one or more groups. Their colors will appear together in the selected order.', 'kashida-color-library');
+        case 'view_on_site':
+            return __('View on Site', 'kashida-color-library');
+        case 'open_group':
+            return __('Open Group', 'kashida-color-library');
+        case 'group_page_intro':
+            return __('Browse this color collection on the website.', 'kashida-color-library');
+        case 'no_groups_selected':
+            return __('Please select at least one color group.', 'kashida-color-library');
+        case 'show_group_title':
+            return __('Show Group Title', 'kashida-color-library');
+        case 'single_group_page':
+            return __('Color Group Page', 'kashida-color-library');
+        case 'front_page_not_found':
+            return __('Color group page not found.', 'kashida-color-library');
+        case 'group_url':
+            return __('Group URL', 'kashida-color-library');
+        case 'sort':
+            return __('Sort', 'kashida-color-library');
+        case 'sort_name_asc':
+            return __('Name A–Z', 'kashida-color-library');
+        case 'sort_name_desc':
+            return __('Name Z–A', 'kashida-color-library');
+        case 'sort_code_asc':
+            return __('Code A–Z', 'kashida-color-library');
+        case 'sort_attribute':
+            return __('Attribute', 'kashida-color-library');
+        case 'sort_hex':
+            return __('HEX', 'kashida-color-library');
+        case 'copy_hex':
+            return __('Copy HEX', 'kashida-color-library');
+        case 'copy_rgb':
+            return __('Copy RGB', 'kashida-color-library');
+        case 'copied_value':
+            return __('Copied', 'kashida-color-library');
+        case 'rgb':
+            return __('RGB', 'kashida-color-library');
+        case 'hsl':
+            return __('HSL', 'kashida-color-library');
+        case 'show_name':
+            return __('Show Color Name', 'kashida-color-library');
+        case 'show_code':
+            return __('Show Color Code', 'kashida-color-library');
+        case 'show_hex':
+            return __('Show HEX', 'kashida-color-library');
+        case 'show_rgb':
+            return __('Show RGB', 'kashida-color-library');
+        case 'show_hsl':
+            return __('Show HSL', 'kashida-color-library');
+        case 'show_attribute':
+            return __('Show Attribute', 'kashida-color-library');
+        case 'show_image':
+            return __('Show Sample Image', 'kashida-color-library');
+        case 'display_options':
+            return __('Display Options', 'kashida-color-library');
+        case 'responsive_columns_group':
+            return __('Group Display Columns', 'kashida-color-library');
+        case 'export':
+            return __('Export', 'kashida-color-library');
+        case 'export_csv':
+            return __('Export CSV', 'kashida-color-library');
+        case 'export_xlsx':
+            return __('Export XLSX', 'kashida-color-library');
+        case 'duplicate':
+            return __('Duplicate', 'kashida-color-library');
+        case 'duplicate_group':
+            return __('Duplicate Group', 'kashida-color-library');
+        case 'duplicate_created':
+            return __('Group duplicated as a draft.', 'kashida-color-library');
+        case 'import_preview':
+            return __('Preview Import', 'kashida-color-library');
+        case 'import_preview_title':
+            return __('Import Preview', 'kashida-color-library');
+        case 'import_preview_intro':
+            return __('Review the file before importing it.', 'kashida-color-library');
+        case 'valid_colors':
+            return __('Valid colors', 'kashida-color-library');
+        case 'duplicate_rows':
+            return __('Duplicate rows', 'kashida-color-library');
+        case 'existing_codes':
+            return __('Existing codes', 'kashida-color-library');
+        case 'import_mode':
+            return __('Import Mode', 'kashida-color-library');
+        case 'replace_all':
+            return __('Replace all existing colors', 'kashida-color-library');
+        case 'append_skip':
+            return __('Append and skip existing codes', 'kashida-color-library');
+        case 'append_update':
+            return __('Append and update existing codes', 'kashida-color-library');
+        case 'preview':
+            return __('Preview', 'kashida-color-library');
+        case 'confirm_import':
+            return __('Confirm Import', 'kashida-color-library');
+        case 'import_preview_failed':
+            return __('Unable to preview the import.', 'kashida-color-library');
+        case 'no_file':
+            return __('Please choose a file first.', 'kashida-color-library');
+        case 'show_hex_default':
+            return __('Show HEX by default', 'kashida-color-library');
+        case 'group_columns_help':
+            return __('Set the default responsive columns for this group. Shortcode values override these defaults.', 'kashida-color-library');
+        case 'display_options_help':
+            return __('Choose which color information appears on the website for this group.', 'kashida-color-library');
+        case 'help_display':
+            return __('6. Display, Search, Sort, and Export', 'kashida-color-library');
+        case 'help_display_intro':
+            return __('Each group can define its responsive columns and choose which color fields are shown. Website visitors can search and sort colors, and administrators can export a group as CSV or XLSX.', 'kashida-color-library');
+        case 'help_export':
+            return __('Export a group from the group editor using Export CSV or Export XLSX. The exported columns are compatible with the import template.', 'kashida-color-library');
+        case 'help_import_preview':
+            return __('Choose Preview Import first. The plugin validates the file and reports valid rows, duplicates, and codes already present in the group before you confirm the import.', 'kashida-color-library');
+        case 'help_duplicate_modes':
+            return __('Replace all removes the current color list. Append and skip keeps existing codes unchanged. Append and update replaces matching codes and adds new ones.', 'kashida-color-library');
+        case 'help_copy_values':
+            return __('Click HEX or RGB on a color card to copy the value. RGB and HSL are calculated automatically from HEX.', 'kashida-color-library');
+        case 'help_shortcodes_columns':
+            return __('A group stores default Desktop, Tablet, and Mobile columns. Shortcode attributes desktop, tablet, and mobile override the group defaults when provided.', 'kashida-color-library');
+        case 'help_search_extended':
+            return __('Search also matches RGB, HSL, and Attribute values.', 'kashida-color-library');
+        case 'help_sort_extended':
+            return __('Sort by name, code, attribute, or HEX.', 'kashida-color-library');
+        case 'help_import_preview_title':
+            return __('9. Import Preview and Duplicate Handling', 'kashida-color-library');
+        case 'help_polylang_title':
+            return __('10. Translation with Polylang', 'kashida-color-library');
+        case 'help_common_errors_title':
+            return __('11. Common Errors', 'kashida-color-library');
+        case 'collection_listing':
+            return __('Collection Listing', 'kashida-color-library');
+        case 'collection_listing_intro':
+            return __('Display your published color groups as a responsive collection list.', 'kashida-color-library');
+        case 'collection_shape':
+            return __('Collection Shape', 'kashida-color-library');
+        case 'shape_rectangle':
+            return __('Rectangle', 'kashida-color-library');
+        case 'shape_square':
+            return __('Square', 'kashida-color-library');
+        case 'shape_circle':
+            return __('Circle', 'kashida-color-library');
+        case 'shape_compact':
+            return __('Compact', 'kashida-color-library');
+        case 'shape_help':
+            return __('Choose how each collection card is shaped in the Collection Listing shortcode. Compact uses a dense horizontal card layout.', 'kashida-color-library');
+        case 'collection_options':
+            return __('Collection Options', 'kashida-color-library');
+        case 'color_shape':
+            return __('Color Display Shape', 'kashida-color-library');
+        case 'color_shape_help':
+            return __('Choose the default shape for color cards in this group. The Shortcode can override it.', 'kashida-color-library');
+        case 'group_shortcode_generator':
+            return __('Group Shortcode Generator', 'kashida-color-library');
+        case 'group_shortcode_generator_help':
+            return __('Generate a shortcode for this group and choose the color shape and responsive columns.', 'kashida-color-library');
+        case 'show_count':
+            return __('Show Color Count', 'kashida-color-library');
+        case 'show_description':
+            return __('Show Description', 'kashida-color-library');
+        case 'show_featured_image':
+            return __('Show Featured Image', 'kashida-color-library');
+        case 'collection_shortcode':
+            return __('Collection Shortcode', 'kashida-color-library');
+        case 'published':
+            return __('Published', 'kashida-color-library');
+        case 'draft':
+            return __('Draft', 'kashida-color-library');
+        case 'status':
+            return __('Status', 'kashida-color-library');
+        case 'colors_count':
+            // translators: %s is the number of colors in the collection.
+            return __('%s colors', 'kashida-color-library');
+        case 'view_collection':
+            return __('View Collection', 'kashida-color-library');
+        case 'collection_required':
+            return __('No published color groups are available.', 'kashida-color-library');
+        case 'help_collections_title':
+            return __('2.5. Collection Listing', 'kashida-color-library');
+        case 'help_collections_intro':
+            return __('Use the Collection Listing shortcode to display published color groups. Draft groups are not shown on the public collection listing. Each collection can optionally use its featured image as a cover at the top of the card.', 'kashida-color-library');
+        case 'help_collection_shortcode':
+            return __('Collection Shortcode', 'kashida-color-library');
+        case 'help_group_shape':
+            return __('A group can use Rectangle, Square, Circle, or Compact color cards. The group setting is the default; the Shortcode can override it with shape="rectangle", shape="square", shape="circle", or shape="compact".', 'kashida-color-library');
+        case 'help_status':
+            return __('Group status follows the standard WordPress Draft/Published workflow. Only published groups are publicly accessible and included in Collection Listing.', 'kashida-color-library');
+        case 'help_collection_shape':
+            return __('The Collection Listing shortcode supports rectangle, square, circle, and compact card shapes.', 'kashida-color-library');
+        case 'help_page_title':
+            return __('Group Page', 'kashida-color-library');
+        case 'help_table_text':
+            return __('Text', 'kashida-color-library');
+        case 'help_table_color_name':
+            return __('Color Name', 'kashida-color-library');
+        case 'help_table_commercial_code':
+            return __('Commercial Color Code', 'kashida-color-library');
+        case 'help_table_color_value':
+            return __('Color Value', 'kashida-color-library');
+        case 'help_table_optional_attribute':
+            return __('Optional value for the group attribute', 'kashida-color-library');
+        case 'help_table_attribute_label':
+            return __('Optional label for the attribute; the first non-empty value is used for the group', 'kashida-color-library');
+        case 'help_table_sample_image':
+            return __('Sample image; can be matched from ZIP', 'kashida-color-library');
+        case 'help_table_image_type':
+            return __('Image URL / Filename', 'kashida-color-library');
+        case 'help_required':
+            return __('Required', 'kashida-color-library');
+        case 'help_group_defaults':
+            return __('Group defaults', 'kashida-color-library');
+        case 'help_true':
+            return __('true', 'kashida-color-library');
+        case 'help_show_group_title':
+            return __('Show group title.', 'kashida-color-library');
+        case 'help_show_search':
+            return __('Show search and color-family search.', 'kashida-color-library');
+        case 'help_show_filter':
+            return __('Show the group attribute filter when configured.', 'kashida-color-library');
+        case 'help_show_sort':
+            return __('Show sorting controls.', 'kashida-color-library');
+        case 'help_show_similar':
+            return __('Show similar colors.', 'kashida-color-library');
+        case 'help_one_group_or_many':
+            return __('One group code or comma-separated group codes.', 'kashida-color-library');
+        case 'help_responsive_columns':
+            return __('Responsive columns. Explicit shortcode values override group settings.', 'kashida-color-library');
+        case 'help_color_card_shape':
+            return __('Color card shape: rectangle, square, circle, or compact.', 'kashida-color-library');
+        case 'help_show_color_name':
+            return __('Show color name.', 'kashida-color-library');
+        case 'help_show_color_code':
+            return __('Show color code.', 'kashida-color-library');
+        case 'help_show_copy_hex':
+            return __('Show and copy HEX.', 'kashida-color-library');
+        case 'help_show_copy_rgb':
+            return __('Show and copy RGB calculated from HEX.', 'kashida-color-library');
+        case 'help_show_hsl':
+            return __('Show HSL calculated from HEX.', 'kashida-color-library');
+        case 'help_show_attribute_value':
+            return __('Show the group attribute value.', 'kashida-color-library');
+        case 'help_show_image_overlay':
+            return __('Show the sample image overlay.', 'kashida-color-library');
+        case 'help_page_intro':
+            return __('The public group page uses the color shape, responsive columns, display options, attribute filter, search, and sorting settings.', 'kashida-color-library');
+        default:
+            return $source;
+    }
+}
+
 function kashida_colors_showcase_t($key,$default=''){
     $strings = kashida_colors_showcase_translation_strings();
     $source = $strings[$key] ?? $default;
+
+    // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External WPML API hook; its name must remain unchanged for compatibility.
+    if (has_filter('wpml_translate_single_string')) {
+        $wpml_translated = apply_filters(
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External WPML API hook; its name must remain unchanged for compatibility.
+            'wpml_translate_single_string',
+            $source,
+            'Kashida Color Library',
+            'kashida_colors_showcase_' . $key
+        );
+        if (is_string($wpml_translated) && $wpml_translated !== $source) {
+            return $wpml_translated;
+        }
+    }
+
     if (function_exists('pll__')) {
         $translated = pll__($source);
         if ($translated !== $source) { return $translated; }
     }
+
+    // Fall back to the active WordPress locale and the plugin's PO/MO catalog.
+    $gettext_translated = kashida_colors_showcase_gettext_string($key, $source);
+    if ($gettext_translated !== $source) {
+        return $gettext_translated;
+    }
     if ($key === 'menu_name') {
-        return _x('Kashida Color Library', 'kcs_menu_name', 'kashida-color-library');
+        return _x('Color Library', 'kcs_menu_name', 'kashida-color-library');
     }
     switch ($key) {
         case 'groups_name':
@@ -1135,6 +2186,8 @@ function kashida_colors_showcase_t($key,$default=''){
             return $default !== '' ? $default : $source;
     }
 }
+
+
 function kashida_colors_showcase_group_code($post_id){
     $post_id=absint($post_id);
     if(!$post_id) return '';
@@ -1152,10 +2205,9 @@ function kashida_colors_showcase_find_group($value){
     $value=trim((string)$value);
     if($value==='') return null;
     $slug=sanitize_title($value);
-    $post=get_page_by_path($slug,OBJECT,'kashida_color_group');
-    if($post) return $post;
-    $q=new WP_Query(['post_type'=>'kashida_color_group','post_status'=>'any','posts_per_page'=>1,'fields'=>'all','meta_query'=>[['key'=>'_kashida_colors_showcase_group_code','value'=>$value,'compare'=>'=']]]);
-    return $q->have_posts() ? $q->posts[0] : null;
+    // Group codes are mirrored to the post slug during save and migration,
+    // so resolve by the canonical slug without an additional postmeta query.
+    return get_page_by_path($slug, OBJECT, 'kashida_color_group') ?: null;
 }
 function kashida_colors_showcase_migrate_group_identities(){
     if(!is_admin() || get_option('kashida_colors_showcase_group_identity_version')===KASHIDA_COLORS_SHOWCASE_VERSION) return;
@@ -1226,7 +2278,7 @@ add_action('manage_kashida_color_group_posts_custom_column',function($column,$po
         echo '<code style="direction:ltr;display:inline-block;user-select:all">'.esc_html(kashida_colors_showcase_group_code($post_id)).'</code>';
     }
     if($column==='kashida_colors_showcase_shortcode'){
-        $short='[paint_colors group="'.kashida_colors_showcase_group_code($post_id).'"]';
+        $short='[kashida_colors_showcase group="'.kashida_colors_showcase_group_code($post_id).'"]';
         echo '<span style="display:inline-flex;align-items:center;gap:6px;direction:ltr"><code class="kcs-admin-shortcode-code" style="user-select:all">'.esc_html($short).'</code><button type="button" class="button button-small kcs-copy-admin-shortcode" data-shortcode="'.esc_attr($short).'">'.esc_html(kashida_colors_showcase_t('copy','Copy')).'</button></span>';
     }
     if($column==='kcs_view'){
@@ -1234,45 +2286,44 @@ add_action('manage_kashida_color_group_posts_custom_column',function($column,$po
         echo '<a class="button" href="'.esc_url($url).'" target="_blank" rel="noopener noreferrer">'.esc_html(kashida_colors_showcase_t('view_on_site','View on Site')).'</a>';
     }
 },10,2);
-add_action('admin_footer-edit.php',function(){
+add_action('admin_print_footer_scripts-edit.php',function(){
     $screen=get_current_screen(); if(!$screen || $screen->post_type!=='kashida_color_group') return;
-    ?><script>(function(){function fallbackCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-9999px';ta.style.left='-9999px';document.body.appendChild(ta);ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}window.kashidaColorsShowcaseCopyText=function(text){text=String(text||'');if(!text)return Promise.resolve(false);if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'&&window.isSecureContext){return navigator.clipboard.writeText(text).then(function(){return true;}).catch(function(){return fallbackCopy(text);});}return Promise.resolve(fallbackCopy(text));};document.querySelectorAll('.kcs-copy-admin-shortcode').forEach(function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-shortcode')||'';var done=function(){var old=b.textContent;b.textContent='<?php echo esc_js(kashida_colors_showcase_t('copied','Copied')); ?>';setTimeout(function(){b.textContent=old},1200)};window.kashidaColorsShowcaseCopyText(s).then(done);});});})();</script><?php
+    ?><?php ob_start(); ?>(function(){function fallbackCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-9999px';ta.style.left='-9999px';document.body.appendChild(ta);ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}window.kashidaColorsShowcaseCopyText=function(text){text=String(text||'');if(!text)return Promise.resolve(false);if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'&&window.isSecureContext){return navigator.clipboard.writeText(text).then(function(){return true;}).catch(function(){return fallbackCopy(text);});}return Promise.resolve(fallbackCopy(text));};document.querySelectorAll('.kcs-copy-admin-shortcode').forEach(function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-shortcode')||'';var done=function(){var old=b.textContent;b.textContent='<?php echo esc_js(kashida_colors_showcase_t('copied','Copied')); ?>';setTimeout(function(){b.textContent=old},1200)};window.kashidaColorsShowcaseCopyText(s).then(done);});});})();<?php wp_add_inline_script('kcs-admin-inline', ob_get_clean()); ?><?php
 });
 
 add_action('admin_menu',function(){
+    // The plugin heading is also the direct link to its first page (Color Groups).
     add_submenu_page(
-        'edit.php?post_type=kashida_color_group',
-        kashida_colors_showcase_t('help','Help'),
-        kashida_colors_showcase_t('help','Help'),
+        'kashida-dashboard',
+        kashida_colors_showcase_t('menu_name','Color Library'),
+        kashida_colors_showcase_t('menu_name','Color Library'),
         'edit_posts',
-        'kashida-colors-help',
-        'kashida_colors_showcase_help_page'
+        'edit.php?post_type=kashida_color_group'
     );
-});
-
-add_action('admin_menu',function(){
     add_submenu_page(
-        'edit.php?post_type=kashida_color_group',
+        'kashida-dashboard',
+        kashida_colors_showcase_t('add_new_item','Add New Group'),
+        kashida_colors_showcase_t('add_new','Add Group'),
+        'edit_posts',
+        'post-new.php?post_type=kashida_color_group'
+    );
+    add_submenu_page(
+        'kashida-dashboard',
         kashida_colors_showcase_t('settings_title','Kashida Color Library — Settings'),
         kashida_colors_showcase_t('settings','Settings'),
         'manage_options',
         'kashida-colors-settings',
         'kashida_colors_showcase_settings_page'
     );
-});
-
-add_action('admin_menu',function(){
-    global $submenu;
-    $parent='edit.php?post_type=kashida_color_group';
-    if(empty($submenu[$parent]) || !is_array($submenu[$parent])) return;
-    $desired=[$parent,'post-new.php?post_type=kashida_color_group','kashida-colors-settings','kashida-colors-help'];
-    $map=[];
-    foreach($submenu[$parent] as $item){if(isset($item[2]))$map[$item[2]]=$item;}
-    $ordered=[];
-    foreach($desired as $slug){if(isset($map[$slug])){$ordered[]=$map[$slug];unset($map[$slug]);}}
-    foreach($map as $item)$ordered[]=$item;
-    $submenu[$parent]=$ordered;
-},99);
+    add_submenu_page(
+        'kashida-dashboard',
+        kashida_colors_showcase_t('help','Help'),
+        kashida_colors_showcase_t('help','Help'),
+        'edit_posts',
+        'kashida-colors-help',
+        'kashida_colors_showcase_help_page'
+    );
+},20);
 
 
 function kashida_colors_showcase_settings_page(){
@@ -1281,13 +2332,12 @@ function kashida_colors_showcase_settings_page(){
     $default_desktop=6; $default_tablet=4; $default_mobile=2;
     ?>
     <div class="wrap kcs-settings-page" dir="<?php echo is_rtl()?'rtl':'ltr'; ?>">
-      <style>
-      .kcs-settings-page{max-width:1180px;margin:22px 20px 40px 0}.kcs-settings-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#111827 0%,#273449 55%,#3b4758 100%);color:#fff;border-radius:18px;padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 14px 40px rgba(15,23,42,.16)}.kcs-settings-hero:after{content:'';position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06);right:-60px;top:-90px}.kcs-settings-brand{display:flex;align-items:center;gap:18px;position:relative;z-index:1}.kcs-settings-logo{width:62px;height:62px;object-fit:contain;background:#fff;border-radius:14px;padding:8px}.kcs-settings-hero h1{color:#fff;margin:0 0 6px;font-size:27px}.kcs-settings-hero p{margin:0;color:#dbe3ee;max-width:700px;font-size:13px;line-height:1.8}.kcs-settings-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.75fr);gap:18px;margin-top:18px}.kcs-settings-card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:22px;box-shadow:0 3px 14px rgba(15,23,42,.04)}.kcs-settings-card h2{margin:0 0 7px;font-size:18px;color:#111827}.kcs-settings-card .kcs-card-intro{margin:0 0 18px;color:#64748b;font-size:13px;line-height:1.75}.kcs-shortcode-controls{display:grid;gap:16px}.kcs-generator-options{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:11px}.kcs-generator-options .kcs-field-label{width:100%;margin-bottom:0}.kcs-generator-options label{font-size:12px;color:#374151}.kcs-field-label{font-weight:700;color:#1f2937;font-size:13px;margin-bottom:7px;display:block}.kcs-groups-select{width:100%;min-height:170px;border:1px solid #d1d5db;border-radius:10px;padding:7px;background:#fff}.kcs-columns-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.kcs-column-field{background:#f8fafc;border:1px solid #e5e7eb;border-radius:11px;padding:12px}.kcs-column-field input{width:100%;margin-top:7px}.kcs-shortcode-output{position:relative;background:#0f172a;color:#e2e8f0;border-radius:11px;padding:15px 48px 15px 15px;direction:ltr;text-align:left;font-family:Consolas,Monaco,monospace;font-size:12px;line-height:1.7;word-break:break-all;min-height:50px}.kcs-shortcode-copy{position:absolute;right:8px;top:8px;border:0;background:#fff;color:#111827;border-radius:7px;padding:7px 10px;cursor:pointer}.kcs-settings-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kcs-settings-meta>div{background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;padding:12px}.kcs-settings-meta strong{display:block;margin-bottom:4px;color:#111827;font-size:12px}.kcs-settings-meta span{color:#475569;font-size:12px}.kcs-settings-footer{margin:24px 0 0;padding-top:18px;border-top:1px solid #e5e7eb;color:#64748b;font-size:12px;text-align:center}.kcs-settings-footer a{color:#334155;text-decoration:none;font-weight:700}.kcs-settings-footer img{height:24px;width:auto;vertical-align:middle;margin-right:7px}.kcs-settings-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 11px;color:#e5e7eb;font-size:11px;position:relative;z-index:1}.kcs-settings-help-link{margin-top:15px;display:inline-flex;align-items:center;gap:6px}.kcs-settings-note{margin-top:12px;padding:11px 13px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;color:#1e40af;font-size:12px;line-height:1.7}.kcs-settings-page .button-primary{border-radius:8px}.kcs-settings-page .description{color:#64748b;font-size:12px}@media(max-width:900px){.kcs-settings-grid{grid-template-columns:1fr}}@media(max-width:650px){.kcs-columns-grid,.kcs-settings-meta{grid-template-columns:1fr}.kcs-settings-hero{padding:24px;align-items:flex-start}.kcs-settings-badge{display:none}}
-      </style>
-      <div class="kcs-settings-hero">
-        <div class="kcs-settings-brand"><img class="kcs-settings-logo" src="<?php echo esc_url(KASHIDA_COLORS_SHOWCASE_URL.'assets/kashida-mark.svg'); ?>" alt="Kashida" width="62" height="62"><div><h1><?php echo esc_html(kashida_colors_showcase_t('settings_title','Kashida Color Library — Settings')); ?></h1><p><?php echo esc_html(kashida_colors_showcase_t('settings_intro','Manage your color display shortcodes and plugin information.')); ?></p></div></div>
-        <span class="kcs-settings-badge">Kashida Color Library <?php echo esc_html(KASHIDA_COLORS_SHOWCASE_VERSION); ?></span>
-      </div>
+      
+      <header class="kcs-unified-header">
+        <div class="kcs-unified-identity"><img src="<?php echo esc_url(KASHIDA_COLORS_SHOWCASE_URL.'assets/plugin-icon.png'); ?>" alt=""><h1><?php echo esc_html__('Kashida Color Library','kashida-color-library'); ?></h1></div>
+        <a class="kcs-unified-kashida-logo" href="https://kashida.ly/" target="_blank" rel="noopener noreferrer"><img src="<?php echo esc_url(KASHIDA_COLORS_SHOWCASE_URL.'assets/kashida-logo.svg'); ?>" alt="Kashida Media Services"></a>
+      </header>
+      <section class="kcs-unified-info"><div class="kcs-unified-meta"><span class="kcs-settings-badge">v<?php echo esc_html(KASHIDA_COLORS_SHOWCASE_VERSION); ?></span><p><?php echo esc_html(kashida_colors_showcase_t('settings_intro','Manage your color display shortcodes and plugin information.')); ?></p></div></section>
       <div class="kcs-settings-grid">
         <div class="kcs-settings-card">
           <h2><?php echo esc_html(kashida_colors_showcase_t('shortcode_generator','Shortcode Generator')); ?></h2>
@@ -1302,37 +2352,89 @@ function kashida_colors_showcase_settings_page(){
         <div class="kcs-settings-card">
           <h2><?php echo esc_html(kashida_colors_showcase_t('plugin_info','Plugin Information')); ?></h2>
           <div class="kcs-settings-meta"><div><strong><?php echo esc_html(kashida_colors_showcase_t('plugin_name_label','Plugin Name')); ?></strong><span>Kashida Color Library</span></div><div><strong><?php echo esc_html(kashida_colors_showcase_t('version','Version')); ?></strong><span><?php echo esc_html(KASHIDA_COLORS_SHOWCASE_VERSION); ?></span></div><div><strong><?php echo esc_html(kashida_colors_showcase_t('author','Author')); ?></strong><span>Kashida Media Services by Mrwan elGobee</span></div><div><strong><?php echo esc_html(kashida_colors_showcase_t('website','Website')); ?></strong><span><a href="https://kashida.ly/" target="_blank" rel="noopener noreferrer">kashida.ly</a></span></div></div>
-          <a class="button button-primary kcs-settings-help-link" href="<?php echo esc_url(add_query_arg(['page'=>'kashida-colors-help'],admin_url('edit.php?post_type=kashida_color_group'))); ?>"><?php echo esc_html(kashida_colors_showcase_t('settings_help','Open Help')); ?></a>
+          <a class="button button-primary kcs-settings-help-link" href="<?php echo esc_url(admin_url('admin.php?page=kashida-colors-help')); ?>"><?php echo esc_html(kashida_colors_showcase_t('settings_help','Open Help')); ?></a>
         </div>
       </div>
-      <div class="kcs-settings-footer"><img src="<?php echo esc_url(KASHIDA_COLORS_SHOWCASE_URL.'assets/kashida-mark.svg'); ?>" alt="Kashida" width="24" height="24"><a href="https://kashida.ly/" target="_blank" rel="noopener noreferrer">Kashida Media Services by Mrwan elGobee</a></div>
-      <script>(function(){var s=document.getElementById('kcs-shortcode-groups'),d=document.getElementById('kcs-cols-desktop'),t=document.getElementById('kcs-cols-tablet'),m=document.getElementById('kcs-cols-mobile'),shape=document.getElementById('kcs-collection-shape'),cover=document.getElementById('kcs-collection-cover'),desc=document.getElementById('kcs-collection-description'),count=document.getElementById('kcs-collection-count'),out=document.getElementById('kcs-generated-shortcode'),valueEl=document.getElementById('kcs-generated-shortcode-value'),copy=document.getElementById('kcs-copy-shortcode');if(!s||!d||!t||!m||!shape||!cover||!desc||!count||!out||!valueEl||!copy)return;function fallbackCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-9999px';ta.style.left='-9999px';document.body.appendChild(ta);ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}function copyText(text){text=String(text||'');if(!text)return Promise.resolve(false);if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'&&window.isSecureContext){return navigator.clipboard.writeText(text).then(function(){return true;}).catch(function(){return fallbackCopy(text);});}return Promise.resolve(fallbackCopy(text));}function build(){var vals=[].slice.call(s.selectedOptions).map(function(o){return o.value}).filter(Boolean);var code='[kashida_collections';if(vals.length)code+=' groups="'+vals.join(',')+'"';code+=' desktop="'+Math.max(1,parseInt(d.value||5,10))+'" tablet="'+Math.max(1,parseInt(t.value||3,10))+'" mobile="'+Math.max(1,parseInt(m.value||2,10))+'" shape="'+(shape.value||'rectangle')+'"';if(!cover.checked)code+=' show_image="false"';if(desc.checked)code+=' show_description="true"';if(!count.checked)code+=' show_count="false"';code+=']';valueEl.textContent=code;out.dataset.value=code;}function boot(){[s,d,t,m,shape,cover,desc,count].forEach(function(x){x.addEventListener('change',build);x.addEventListener('input',build)});copy.addEventListener('click',function(){var v=out.dataset.value||valueEl.textContent||'';copyText(v).then(function(){var old=copy.textContent;copy.textContent='<?php echo esc_js(kashida_colors_showcase_t('shortcode_copied','Shortcode copied.')); ?>';setTimeout(function(){copy.textContent=old},1400);});});build();}boot();})();</script>
+      <footer class="kcs-unified-footer"><img src="<?php echo esc_url(KASHIDA_COLORS_SHOWCASE_URL.'assets/kashida-mark.svg'); ?>" alt="Kashida"><a href="https://kashida.ly/" target="_blank" rel="noopener noreferrer"><strong>Kashida Media Services</strong></a><span>by</span><a href="https://www.behance.net/Mrwan_elgobee" target="_blank" rel="noopener noreferrer">Mrwan elGobee</a></footer>
+      <?php ob_start(); ?>(function(){var s=document.getElementById('kcs-shortcode-groups'),d=document.getElementById('kcs-cols-desktop'),t=document.getElementById('kcs-cols-tablet'),m=document.getElementById('kcs-cols-mobile'),shape=document.getElementById('kcs-collection-shape'),cover=document.getElementById('kcs-collection-cover'),desc=document.getElementById('kcs-collection-description'),count=document.getElementById('kcs-collection-count'),out=document.getElementById('kcs-generated-shortcode'),valueEl=document.getElementById('kcs-generated-shortcode-value'),copy=document.getElementById('kcs-copy-shortcode');if(!s||!d||!t||!m||!shape||!cover||!desc||!count||!out||!valueEl||!copy)return;function fallbackCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-9999px';ta.style.left='-9999px';document.body.appendChild(ta);ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}function copyText(text){text=String(text||'');if(!text)return Promise.resolve(false);if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'&&window.isSecureContext){return navigator.clipboard.writeText(text).then(function(){return true;}).catch(function(){return fallbackCopy(text);});}return Promise.resolve(fallbackCopy(text));}function build(){var vals=[].slice.call(s.selectedOptions).map(function(o){return o.value}).filter(Boolean);var code='[kashida_collections';if(vals.length)code+=' groups="'+vals.join(',')+'"';code+=' desktop="'+Math.max(1,parseInt(d.value||5,10))+'" tablet="'+Math.max(1,parseInt(t.value||3,10))+'" mobile="'+Math.max(1,parseInt(m.value||2,10))+'" shape="'+(shape.value||'rectangle')+'"';if(!cover.checked)code+=' show_image="false"';if(desc.checked)code+=' show_description="true"';if(!count.checked)code+=' show_count="false"';code+=']';valueEl.textContent=code;out.dataset.value=code;}function boot(){[s,d,t,m,shape,cover,desc,count].forEach(function(x){x.addEventListener('change',build);x.addEventListener('input',build)});copy.addEventListener('click',function(){var v=out.dataset.value||valueEl.textContent||'';copyText(v).then(function(){var old=copy.textContent;copy.textContent='<?php echo esc_js(kashida_colors_showcase_t('shortcode_copied','Shortcode copied.')); ?>';setTimeout(function(){copy.textContent=old},1400);});});build();}boot();})();<?php wp_add_inline_script('kcs-admin-inline', ob_get_clean()); ?>
     </div>
     <?php
 }
 
-add_action('admin_menu',function(){
-    add_submenu_page(
-        'edit.php?post_type=kashida_color_group',
-        kashida_colors_showcase_t('settings_title','Kashida Color Library — Settings'),
-        kashida_colors_showcase_t('settings','Settings'),
-        'manage_options',
-        'kashida-colors-settings',
-        'kashida_colors_showcase_settings_page'
-    );
-});
 
 
+
+
+function kashida_colors_showcase_render_plugin_promo(){
+    $cache_key = 'kashida_wporg_author_plugins_color_library_v1';
+    $plugins = get_transient($cache_key);
+    if ( false === $plugins ) {
+        $api_url = add_query_arg(array(
+            'action' => 'query_plugins',
+            'request' => array(
+                'author' => 'mrwanbg',
+                'per_page' => 100,
+                'page' => 1,
+                'fields' => array('icons' => true, 'short_description' => false, 'description' => false),
+            ),
+        ), 'https://api.wordpress.org/plugins/info/1.2/');
+        $response = wp_remote_get($api_url, array('timeout' => 5, 'redirection' => 2, 'headers' => array('Accept' => 'application/json'), 'user-agent' => 'Kashida Plugin Promo; ' . home_url('/')));
+        if ( ! is_wp_error($response) && 200 === (int) wp_remote_retrieve_response_code($response) ) {
+            $data = json_decode(wp_remote_retrieve_body($response), true);
+            $fresh = array();
+            if ( is_array($data) && ! empty($data['plugins']) && is_array($data['plugins']) ) {
+                foreach ( $data['plugins'] as $item ) {
+                    if ( ! is_array($item) || empty($item['slug']) || empty($item['name']) ) continue;
+                    $slug = sanitize_title((string) $item['slug']);
+                    if ( ! $slug || 'kashida-color-library' === $slug ) continue;
+                    $icons = isset($item['icons']) && is_array($item['icons']) ? $item['icons'] : array();
+                    $icon = '';
+                    foreach ( array('2x', '1x', 'svg', 'default') as $size ) {
+                        if ( ! empty($icons[$size]) && is_string($icons[$size]) ) {
+                            $icon = esc_url_raw($icons[$size], array('https', 'http'));
+                            if ( $icon ) break;
+                        }
+                    }
+                    $fresh[$slug] = array('slug'=>$slug, 'name'=>sanitize_text_field((string)$item['name']), 'icon_url'=>$icon);
+                }
+            }
+            if ( ! empty($fresh) ) {
+                $plugins = array_values($fresh);
+                set_transient($cache_key, $plugins, DAY_IN_SECONDS);
+                set_transient($cache_key . '_stale', $plugins, 30 * DAY_IN_SECONDS);
+            }
+        }
+        if ( false === $plugins || ! is_array($plugins) ) $plugins = get_transient($cache_key . '_stale');
+    }
+    if ( ! is_array($plugins) || empty($plugins) ) return;
+    $plugins = array_values(array_filter($plugins, static function($item) {
+        return is_array($item) && ! empty($item['slug']) && 'kashida-color-library' !== sanitize_title((string)$item['slug']);
+    }));
+    if ( empty($plugins) ) return;
+    echo '<section class="kcs-plugin-promo" aria-label="' . esc_attr__('More from Kashida','kashida-color-library') . '">';
+    echo '<div class="kcs-plugin-promo-head"><span>' . esc_html__('Explore our plugins','kashida-color-library') . '</span><strong>' . esc_html__('More from Kashida','kashida-color-library') . '</strong></div><div class="kcs-plugin-promo-list">';
+    foreach ( $plugins as $plugin ) {
+        $slug = sanitize_title((string)$plugin['slug']);
+        $name = isset($plugin['name']) ? sanitize_text_field((string)$plugin['name']) : $slug;
+        $icon = ! empty($plugin['icon_url']) ? esc_url((string)$plugin['icon_url']) : '';
+        echo '<a class="kcs-plugin-promo-item" href="' . esc_url('https://wordpress.org/plugins/'.$slug.'/') . '" target="_blank" rel="noopener noreferrer">';
+        if ($icon) echo '<img src="' . esc_url($icon) . '" alt="" loading="lazy" decoding="async">';
+        else echo '<span class="dashicons dashicons-admin-plugins" aria-hidden="true"></span>';
+        echo '<span>' . esc_html($name) . '</span></a>';
+    }
+    echo '</div></section>';
+}
 
 function kashida_colors_showcase_help_page(){
     if(!current_user_can('edit_posts')) return;
-    $examples=['[kashida_collections]','[kashida_collections groups="KCS-0001,KCS-0002" desktop="4" tablet="2" mobile="1" shape="rectangle"]','[kashida_collections desktop="5" tablet="3" mobile="2" shape="square"]','[kashida_collections desktop="4" tablet="2" mobile="2" shape="circle"]','[kashida_collections desktop="5" tablet="3" mobile="2" shape="compact"]','[paint_colors group="KCS-0001" shape="rectangle"]','[paint_colors group="KCS-0001" shape="circle"]','[paint_colors group="KCS-0001" shape="compact"]','[paint_colors groups="KCS-0001,KCS-0002" desktop="6" tablet="4" mobile="2"]','[paint_colors group="KCS-0001" search="false" filter="false" sort="false"]','[paint_colors group="KCS-0001" show_code="false" show_hex="true" show_rgb="true" show_hsl="true"]','[paint_colors group="KCS-0001" similar="false"]','[paint_colors group="KCS-0001" desktop="5" tablet="3" mobile="2" show_image="false" sort="true"]'];
-    ?><div class="wrap kcs-help-page" dir="rtl">
-    <style>
-    .kcs-help-page{max-width:1180px}.kcs-admin-brand-footer{display:flex;align-items:center;justify-content:center;gap:7px;margin:22px 20px 10px;padding-top:12px;border-top:1px solid #e2e8f0;color:#64748b;font-size:12px}.kcs-admin-brand-footer img{width:92px;height:24px;object-fit:contain}.kcs-admin-brand-footer a{color:#475569;text-decoration:none;font-weight:600}.kcs-help-hero{background:linear-gradient(135deg,#111827,#334155);color:#fff;border-radius:14px;padding:28px 30px;margin:20px 0}.kcs-help-hero h1{color:#fff;margin:0 0 8px;font-size:27px}.kcs-help-hero p{margin:0;color:#e5e7eb;font-size:14px;line-height:1.9}.kcs-help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}.kcs-help-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.04)}.kcs-help-card h2{margin:0 0 12px;font-size:18px;color:#111827}.kcs-help-card h3{font-size:14px;margin:18px 0 8px;color:#374151}.kcs-help-card p,.kcs-help-card li{font-size:13px;line-height:1.9;color:#4b5563}.kcs-help-card ul,.kcs-help-card ol{margin:8px 20px 0 0}.kcs-help-code{display:block;direction:ltr;text-align:left;background:#0f172a;color:#e2e8f0;border-radius:8px;padding:12px 14px;margin:8px 0;overflow:auto;font-family:Consolas,Monaco,monospace;font-size:12px;white-space:pre-wrap}.kcs-help-table{width:100%;border-collapse:collapse;margin-top:12px;background:#fff}.kcs-help-table th,.kcs-help-table td{border:1px solid #e5e7eb;padding:10px;text-align:right;vertical-align:top;font-size:12px;line-height:1.7}.kcs-help-table th{background:#f8fafc;color:#111827}.kcs-help-table code{direction:ltr;display:inline-block;background:#f1f5f9;padding:2px 5px;border-radius:4px}.kcs-help-note{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:9px;padding:12px 14px;font-size:12px;line-height:1.8;margin-top:12px}.kcs-help-ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:9px;padding:12px 14px;font-size:12px;line-height:1.8;margin-top:12px}.kcs-help-downloads{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.kcs-help-downloads a{display:inline-flex;align-items:center;gap:6px}.kcs-help-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.kcs-help-meta div{background:#f8fafc;border:1px solid #e5e7eb;padding:9px 10px;border-radius:8px;font-size:12px}.kcs-help-meta strong{display:block;color:#111827;margin-bottom:3px}.kcs-help-meta span{color:#4b5563}@media(max-width:800px){.kcs-help-grid,.kcs-help-meta{grid-template-columns:1fr}}
-    </style>
-    <div class="kcs-help-card" style="margin-top:20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap"><div style="width:52px;height:52px;border-radius:10px;background:#fff;border:1px solid #e5e7eb;display:flex;align-items:center;justify-content:center"><img src="<?php echo esc_url(KASHIDA_COLORS_SHOWCASE_URL.'assets/kashida-mark.svg'); ?>" alt="Kashida" width="42" height="42" style="display:block;object-fit:contain"></div><div><h2 style="margin:0 0 6px"><?php echo esc_html(kashida_colors_showcase_t('plugin_info','Plugin Information')); ?></h2><div class="kcs-help-meta"><div><strong><?php echo esc_html(kashida_colors_showcase_t('plugin_name_label','Plugin Name')); ?></strong><span>Kashida Color Library</span></div><div><strong><?php echo esc_html(kashida_colors_showcase_t('version','Version')); ?></strong><span><?php echo esc_html(KASHIDA_COLORS_SHOWCASE_VERSION); ?></span></div><div><strong><?php echo esc_html(kashida_colors_showcase_t('author','Author')); ?></strong><span>Kashida Media Services by Mrwan elGobee</span></div><div><strong><?php echo esc_html(kashida_colors_showcase_t('website','Website')); ?></strong><span><a href="https://kashida.ly/" target="_blank" rel="noopener noreferrer">https://kashida.ly/</a></span></div></div></div></div>
-    <div class="kcs-help-hero"><h1><?php echo esc_html(kashida_colors_showcase_t('help_title','Kashida Color Library Help')); ?></h1><p><?php echo esc_html(kashida_colors_showcase_t('help_intro','Guide to managing color groups, entering and importing color data, defining a custom attribute for each group, preparing the color table, and using the Shortcode to display colors on your website.')); ?></p></div>
+    $examples=['[kashida_collections]','[kashida_collections groups="KCS-0001,KCS-0002" desktop="4" tablet="2" mobile="1" shape="rectangle"]','[kashida_collections desktop="5" tablet="3" mobile="2" shape="square"]','[kashida_collections desktop="4" tablet="2" mobile="2" shape="circle"]','[kashida_collections desktop="5" tablet="3" mobile="2" shape="compact"]','[kashida_colors_showcase group="KCS-0001" shape="rectangle"]','[kashida_colors_showcase group="KCS-0001" shape="circle"]','[kashida_colors_showcase group="KCS-0001" shape="compact"]','[kashida_colors_showcase groups="KCS-0001,KCS-0002" desktop="6" tablet="4" mobile="2"]','[kashida_colors_showcase group="KCS-0001" search="false" filter="false" sort="false"]','[kashida_colors_showcase group="KCS-0001" show_code="false" show_hex="true" show_rgb="true" show_hsl="true"]','[kashida_colors_showcase group="KCS-0001" similar="false"]','[kashida_colors_showcase group="KCS-0001" desktop="5" tablet="3" mobile="2" show_image="false" sort="true"]'];
+    ?><div class="wrap kcs-help-page" dir="<?php echo is_rtl()?'rtl':'ltr'; ?>">
+    
+    <header class="kcs-unified-header">
+      <div class="kcs-unified-identity"><img src="<?php echo esc_url(KASHIDA_COLORS_SHOWCASE_URL.'assets/plugin-icon.png'); ?>" alt=""><h1><?php echo esc_html__('Kashida Color Library','kashida-color-library'); ?></h1></div>
+      <a class="kcs-unified-kashida-logo" href="https://kashida.ly/" target="_blank" rel="noopener noreferrer"><img src="<?php echo esc_url(KASHIDA_COLORS_SHOWCASE_URL.'assets/kashida-logo.svg'); ?>" alt="Kashida Media Services"></a>
+    </header>
+    <section class="kcs-unified-info"><div class="kcs-unified-meta"><span class="kcs-help-badge">v<?php echo esc_html(KASHIDA_COLORS_SHOWCASE_VERSION); ?></span><p><?php echo esc_html(kashida_colors_showcase_t('help_intro','Guide to managing color groups, entering and importing color data, defining a custom attribute for each group, preparing the color table, and using the Shortcode to display colors on your website.')); ?></p></div></section>
     <div class="kcs-help-card" style="margin-bottom:16px"><h2><?php echo esc_html(kashida_colors_showcase_t('help_collections_title','2.5. Collection Listing')); ?></h2><p><?php echo esc_html(kashida_colors_showcase_t('help_collections_intro','Use the Collection Listing shortcode to display published color groups. Draft groups are not shown on the public collection listing. Each collection can optionally use its featured image as a cover at the top of the card.')); ?></p><code class="kcs-help-code">[kashida_collections]</code><p><?php echo esc_html(kashida_colors_showcase_t('help_status','Group status follows the standard WordPress Draft/Published workflow. Only published groups are publicly accessible and included in Collection Listing.')); ?></p><p><?php echo esc_html(kashida_colors_showcase_t('help_collection_shape','The Collection Listing shortcode supports rectangle, square, circle, and compact card shapes using shape="rectangle", shape="square", shape="circle", or shape="compact".')); ?></p><code class="kcs-help-code">[kashida_collections desktop="5" tablet="3" mobile="2" shape="square"]</code></div>
 
     <div class="kcs-help-grid">
@@ -1353,13 +2455,228 @@ Warm Gray | A-003 | #8A8178 | Brushed | Surface | Warm Gray.png</div><div class=
     <div class="kcs-help-grid"><div class="kcs-help-card"><h2><?php echo esc_html(kashida_colors_showcase_t('help_color_search','7. Find a Nearby Color')); ?></h2><p><?php echo esc_html(kashida_colors_showcase_t('help_color_search_intro','When search is enabled, the color wheel is displayed. Choose a color from the wheel and click Find Nearest. The plugin displays the nearest colors in the same color family, ordered by proximity.')); ?></p><div class="kcs-help-ok"><?php echo esc_html(kashida_colors_showcase_t('help_color_search_note','The color-wheel search is independent of text search. Clear the selected color to return to all results.')); ?></div></div><div class="kcs-help-card"><h2><?php echo esc_html(kashida_colors_showcase_t('help_front_features','8. Display Features')); ?></h2><ul><li><?php echo esc_html(kashida_colors_showcase_t('help_feature_1','Search by name, code, or HEX.')); ?></li><li><?php echo esc_html(kashida_colors_showcase_t('help_search_extended','Search also matches RGB, HSL, and Attribute values.')); ?></li><li><?php echo esc_html(kashida_colors_showcase_t('help_sort_extended','Sort by name, code, attribute, or HEX.')); ?></li><li><?php echo esc_html(kashida_colors_showcase_t('help_feature_2','Filter by the group attribute when an attribute is configured.')); ?></li><li><?php echo esc_html(kashida_colors_showcase_t('help_feature_3','Similar colors.')); ?></li><li><?php echo esc_html(kashida_colors_showcase_t('help_feature_4','Select multiple colors, then copy, print, or share them.')); ?></li></ul></div></div>
     <div class="kcs-help-grid"><div class="kcs-help-card"><h2><?php echo esc_html(kashida_colors_showcase_t('help_import_preview_title','9. Import Preview and Duplicate Handling')); ?></h2><p><?php echo esc_html(kashida_colors_showcase_t('help_import_preview','Choose Preview Import first. The plugin validates the file and reports valid rows, duplicates, and codes already present in the group before you confirm the import.')); ?></p><p><?php echo esc_html(kashida_colors_showcase_t('help_duplicate_modes','Replace all removes the current color list. Append and skip keeps existing codes unchanged. Append and update replaces matching codes and adds new ones.')); ?></p></div><div class="kcs-help-card"><h2><?php echo esc_html(kashida_colors_showcase_t('help_polylang_title','10. Translation with Polylang')); ?></h2><p><?php echo esc_html(kashida_colors_showcase_t('help_translation_intro','All interface strings are prepared for translation with Polylang. You can translate each label, button, field, and message from Languages → String translations.')); ?></p></div></div>
     <div class="kcs-help-card"><h2><?php echo esc_html(kashida_colors_showcase_t('help_common_errors_title','11. Common Errors')); ?></h2><ul><li><?php echo esc_html(kashida_colors_showcase_t('help_error_1','Group not found: make sure you are using the correct group code, such as KCS-0001.')); ?></li><li><?php echo esc_html(kashida_colors_showcase_t('help_error_2','The import contains no valid colors: check name and hex in the file.')); ?></li><li><?php echo esc_html(kashida_colors_showcase_t('help_error_3','ZIP images do not appear: make sure the image filename matches the color name or code and uses a supported extension.')); ?></li><li><?php echo esc_html(kashida_colors_showcase_t('help_error_4','Do not use the group name in the Shortcode; use the group code.')); ?></li></ul></div>
+    <?php kashida_colors_showcase_render_plugin_promo(); ?>
+    <footer class="kcs-unified-footer"><img src="<?php echo esc_url(KASHIDA_COLORS_SHOWCASE_URL.'assets/kashida-mark.svg'); ?>" alt="Kashida"><a href="https://kashida.ly/" target="_blank" rel="noopener noreferrer"><strong>Kashida Media Services</strong></a><span>by</span><a href="https://www.behance.net/Mrwan_elgobee" target="_blank" rel="noopener noreferrer">Mrwan elGobee</a></footer>
     </div><?php
+}
+
+
+/**
+ * Multilingual color-group relationships.
+ *
+ * Each group keeps its own color records and settings. The translation group ID
+ * only connects page-level translations; it never copies or synchronizes colors.
+ */
+function kashida_colors_showcase_get_group_translation_root($post_id) {
+    $post_id = absint($post_id);
+    if (!$post_id) return 0;
+    $root = absint(get_post_meta($post_id, '_kcs_translation_group_id', true));
+    return $root ?: $post_id;
+}
+
+function kashida_colors_showcase_get_group_language_code($post_id) {
+    $post_id = absint($post_id);
+    if (!$post_id) return '';
+
+    if (function_exists('pll_get_post_language')) {
+        $language = pll_get_post_language($post_id, 'slug');
+        if ($language) return sanitize_key($language);
+    }
+
+    // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External WPML API hook; its name must remain unchanged for compatibility.
+    $wpml_language = apply_filters('wpml_element_language_code', null, [
+        'element_id' => $post_id,
+        'element_type' => 'post_kashida_color_group',
+    ]);
+    if ($wpml_language) return sanitize_key($wpml_language);
+
+    $saved = get_post_meta($post_id, '_kcs_group_language', true);
+    return $saved ? sanitize_key($saved) : '';
+}
+
+function kashida_colors_showcase_get_available_group_languages() {
+    $languages = [];
+
+    if (function_exists('pll_languages_list')) {
+        $slugs = pll_languages_list(['fields' => 'slug']);
+        $names = pll_languages_list(['fields' => 'name']);
+        foreach ((array) $slugs as $index => $slug) {
+            $name = isset($names[$index]) ? (string) $names[$index] : $slug;
+            $languages[sanitize_key($slug)] = $name . ' (' . $slug . ')';
+        }
+    }
+
+    if (!$languages) {
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External WPML API hook; its name must remain unchanged for compatibility.
+        $wpml_languages = apply_filters('wpml_active_languages', null, [
+            'skip_missing' => 0,
+            'orderby' => 'code',
+        ]);
+        if (is_array($wpml_languages)) {
+            foreach ($wpml_languages as $code => $details) {
+                $label = !empty($details['translated_name']) ? $details['translated_name'] : (!empty($details['native_name']) ? $details['native_name'] : $code);
+                $languages[sanitize_key($code)] = $label . ' (' . $code . ')';
+            }
+        }
+    }
+
+    if (!$languages) {
+        $languages = [
+            'ar' => 'العربية (ar)',
+            'en' => 'English (en)',
+            'fr' => 'Français (fr)',
+            'fr_fr' => 'Français - France (fr_FR)',
+        ];
+    }
+
+    return $languages;
+}
+
+function kashida_colors_showcase_get_group_translation_members($post_id) {
+    $root = kashida_colors_showcase_get_group_translation_root($post_id);
+    if (!$root) return [];
+
+    $ids = get_posts([
+        'post_type' => 'kashida_color_group',
+        'post_status' => ['publish', 'draft', 'pending', 'private', 'future'],
+        'posts_per_page' => -1,
+        'fields' => 'ids',
+        // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Required to locate translated group members by the plugin's translation-group metadata while preserving WP_Query behavior.
+        'meta_query' => [
+            [
+                'key' => '_kcs_translation_group_id',
+                'value' => $root,
+                'compare' => '=',
+            ],
+        ],
+        'no_found_rows' => true,
+    ]);
+
+    $members = [];
+    foreach ($ids as $id) {
+        if (kashida_colors_showcase_get_group_translation_root($id) === $root) {
+            $members[] = absint($id);
+        }
+    }
+    if (!in_array($root, $members, true) && get_post_type($root) === 'kashida_color_group') {
+        $members[] = $root;
+    }
+    return array_values(array_unique($members));
+}
+
+/** Synchronize only translation relationships with installed multilingual plugins. */
+function kashida_colors_showcase_sync_group_translation_plugins($post_id, $root_id, $language) {
+    $post_id = absint($post_id);
+    $root_id = absint($root_id);
+    $language = sanitize_key($language);
+    if (!$post_id || !$root_id || !$language) return;
+
+    if (function_exists('pll_set_post_language')) {
+        pll_set_post_language($post_id, $language);
+        $translations = [];
+        foreach (kashida_colors_showcase_get_group_translation_members($post_id) as $member_id) {
+            $member_language = kashida_colors_showcase_get_group_language_code($member_id);
+            if ($member_language) $translations[$member_language] = $member_id;
+        }
+        $translations[$language] = $post_id;
+        if (function_exists('pll_save_post_translations') && count($translations) > 1) {
+            pll_save_post_translations($translations);
+        }
+    }
+
+    // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External WPML API hook; its name must remain unchanged for compatibility.
+    if (has_filter('wpml_element_trid') && has_action('wpml_set_element_language_details')) {
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External WPML API hook; its name must remain unchanged for compatibility.
+        $trid = apply_filters('wpml_element_trid', null, $root_id, 'post_kashida_color_group');
+        if (!$trid && $post_id !== $root_id) {
+            $root_language = kashida_colors_showcase_get_group_language_code($root_id);
+            if (!$root_language) $root_language = sanitize_key(substr(get_locale(), 0, 2));
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External WPML API hook; its name must remain unchanged for compatibility.
+            do_action('wpml_set_element_language_details', [
+                'element_id' => $root_id,
+                'element_type' => 'post_kashida_color_group',
+                'trid' => false,
+                'language_code' => $root_language,
+                'source_language_code' => null,
+            ]);
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External WPML API hook; its name must remain unchanged for compatibility.
+            $trid = apply_filters('wpml_element_trid', null, $root_id, 'post_kashida_color_group');
+        }
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External WPML API hook; its name must remain unchanged for compatibility.
+        do_action('wpml_set_element_language_details', [
+            'element_id' => $post_id,
+            'element_type' => 'post_kashida_color_group',
+            'trid' => $trid ? $trid : false,
+            'language_code' => $language,
+            'source_language_code' => ($post_id === $root_id) ? null : kashida_colors_showcase_get_group_language_code($root_id),
+        ]);
+    }
+}
+
+function kashida_colors_showcase_render_group_translations_metabox($post) {
+    $root = kashida_colors_showcase_get_group_translation_root($post->ID);
+    $stored_root = absint(get_post_meta($post->ID, '_kcs_translation_group_id', true));
+    $language = kashida_colors_showcase_get_group_language_code($post->ID);
+    if (!$language) $language = sanitize_key(substr(get_locale(), 0, 2));
+
+    $groups = get_posts([
+        'post_type' => 'kashida_color_group',
+        'post_status' => ['publish', 'draft', 'pending', 'private', 'future'],
+        'posts_per_page' => 300,
+        'orderby' => 'title',
+        'order' => 'ASC',
+        'no_found_rows' => true,
+    ]);
+    $languages = kashida_colors_showcase_get_available_group_languages();
+    ?>
+    <div class="kcs-translation-settings">
+        <p><?php echo esc_html__('Connect this page to translations of the same color group. Color records remain completely independent for every language.', 'kashida-color-library'); ?></p>
+        <p>
+            <label for="kcs-translation-root"><strong><?php echo esc_html__('Translation group', 'kashida-color-library'); ?></strong></label>
+            <select name="kcs_translation_root" id="kcs-translation-root" style="width:100%;margin-top:5px">
+                <option value="0"><?php echo esc_html__('This is an independent / original group', 'kashida-color-library'); ?></option>
+                <?php $seen_translation_roots = []; foreach ($groups as $group) :
+                    if ((int) $group->ID === (int) $post->ID) continue;
+                    $group_root = kashida_colors_showcase_get_group_translation_root($group->ID);
+                    if ($group_root === $post->ID || isset($seen_translation_roots[$group_root])) continue;
+                    $seen_translation_roots[$group_root] = true;
+                    $root_post = get_post($group_root);
+                    $option_label = $root_post ? get_the_title($root_post) : get_the_title($group);
+                    // translators: %d is the numeric ID of the translated color group.
+                    $option_label .= ' — ' . sprintf(esc_html__('Group #%d', 'kashida-color-library'), $group_root);
+                    ?>
+                    <option value="<?php echo esc_attr($group_root); ?>" <?php selected($stored_root && $stored_root !== $post->ID ? $stored_root : 0, $group_root); ?>>
+                        <?php echo esc_html($option_label); ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+            <span class="description"><?php echo esc_html__('Choose an existing group to make this page one of its translations. Select independent/original for a separate group.', 'kashida-color-library'); ?></span>
+        </p>
+        <p>
+            <label for="kcs-group-language"><strong><?php echo esc_html__('Page language', 'kashida-color-library'); ?></strong></label>
+            <select name="kcs_group_language" id="kcs-group-language" style="width:100%;margin-top:5px">
+                <option value=""><?php echo esc_html__('Use the language assigned by the multilingual plugin', 'kashida-color-library'); ?></option>
+                <?php foreach ($languages as $code => $label) : ?>
+                    <option value="<?php echo esc_attr($code); ?>" <?php selected($language, $code); ?>><?php echo esc_html($label); ?></option>
+                <?php endforeach; ?>
+            </select>
+            <span class="description"><?php echo esc_html__('Used for language switching when no multilingual plugin provides the language automatically.', 'kashida-color-library'); ?></span>
+        </p>
+        <p class="description">
+            <?php echo esc_html__('Important: linking translations does not copy, synchronize, or overwrite colors, color codes, attributes, imports, or display settings.', 'kashida-color-library'); ?>
+        </p>
+        <?php if ($stored_root) : ?>
+            <p><strong><?php echo esc_html__('Translation set ID:', 'kashida-color-library'); ?></strong> <code><?php echo esc_html((string) $root); ?></code></p>
+        <?php endif; ?>
+    </div>
+    <?php
 }
 
 add_action('add_meta_boxes',function(){
     add_meta_box('kashida_colors_showcase_colors_metabox',kashida_colors_showcase_t('colors_group_box','Color Group Colors'),'kashida_colors_showcase_colors_metabox_cb','kashida_color_group','normal','high');
     add_meta_box('kashida_colors_showcase_group_settings',kashida_colors_showcase_t('group_settings_box','Group Settings'),'kashida_colors_showcase_group_settings_cb','kashida_color_group','side','default');
     add_meta_box('kashida_colors_showcase_excel_import',kashida_colors_showcase_t('import_colors_box','Import Colors'),'kashida_colors_showcase_excel_import_cb','kashida_color_group','side','default');
+    add_meta_box('kcs_group_translations',esc_html__('Group Translations','kashida-color-library'),'kashida_colors_showcase_render_group_translations_metabox','kashida_color_group','side','default');
 });
 
 function kashida_colors_showcase_group_settings_cb($post){
@@ -1368,7 +2685,7 @@ function kashida_colors_showcase_group_settings_cb($post){
     $code=kashida_colors_showcase_group_code($post->ID);
     $slug=sanitize_title($code);
     $display=kashida_colors_showcase_group_display_config($post->ID);
-    $short='[paint_colors group="'.$code.'"]';
+    $short='[kashida_colors_showcase group="'.$code.'"]';
     $attribute_label=get_post_meta($post->ID,'_kashida_colors_showcase_attribute_label',true);
     $options=get_post_meta($post->ID,'_kashida_colors_showcase_attribute_options',true); if(!is_array($options))$options=[];
     ?>
@@ -1376,12 +2693,12 @@ function kashida_colors_showcase_group_settings_cb($post){
     <hr style="margin:14px 0">
     <p><label style="font-weight:600;display:block;margin-bottom:6px"><?php echo esc_html(kashida_colors_showcase_t('attribute_name_label','Attribute Name')); ?></label><input type="text" name="kcs_attribute_label" value="<?php echo esc_attr($attribute_label); ?>" placeholder="<?php echo esc_attr(kashida_colors_showcase_t('attribute_placeholder','e.g. Surface, Material, Texture')); ?>" style="width:100%"><span style="display:block;color:#777;font-size:11px;line-height:1.6;margin-top:5px"><?php echo esc_html(kashida_colors_showcase_t('attribute_options_help','Define the values you want to offer when entering colors. You can add or remove options at any time.')); ?></span></p>
     <div><label style="font-weight:600;display:block;margin-bottom:6px"><?php echo esc_html(kashida_colors_showcase_t('attribute_options','Attribute Options')); ?></label><div id="kcs-attribute-options"> <?php foreach($options as $opt): ?><div class="kcs-attribute-option" style="display:flex;gap:6px;margin-bottom:6px"><input type="text" name="kcs_attribute_options[]" value="<?php echo esc_attr($opt); ?>" placeholder="<?php echo esc_attr(kashida_colors_showcase_t('attribute_value_placeholder','e.g. Matte, Gloss, Cotton')); ?>" style="flex:1"><button type="button" class="button kcs-remove-attribute-option">×</button></div><?php endforeach; ?></div><button type="button" class="button" id="kcs-add-attribute-option">+ <?php echo esc_html(kashida_colors_showcase_t('add_option','Add Option')); ?></button></div>
-    <script>(function(){var box=document.getElementById('kcs-attribute-options'),add=document.getElementById('kcs-add-attribute-option');if(!box||!add)return;add.addEventListener('click',function(){var d=document.createElement('div');d.className='kcs-attribute-option';d.style.cssText='display:flex;gap:6px;margin-bottom:6px';d.innerHTML='<input type="text" name="kcs_attribute_options[]" placeholder="<?php echo esc_js(kashida_colors_showcase_t('attribute_value_placeholder','e.g. Matte, Gloss, Cotton')); ?>" style="flex:1"><button type="button" class="button kcs-remove-attribute-option">×</button>';box.appendChild(d);});box.addEventListener('click',function(e){if(e.target.classList.contains('kcs-remove-attribute-option'))e.target.parentElement.remove();});})();</script>
+    <?php ob_start(); ?>(function(){var box=document.getElementById('kcs-attribute-options'),add=document.getElementById('kcs-add-attribute-option');if(!box||!add)return;add.addEventListener('click',function(){var d=document.createElement('div');d.className='kcs-attribute-option';d.style.cssText='display:flex;gap:6px;margin-bottom:6px';d.innerHTML='<input type="text" name="kcs_attribute_options[]" placeholder="<?php echo esc_js(kashida_colors_showcase_t('attribute_value_placeholder','e.g. Matte, Gloss, Cotton')); ?>" style="flex:1"><button type="button" class="button kcs-remove-attribute-option">×</button>';box.appendChild(d);});box.addEventListener('click',function(e){if(e.target.classList.contains('kcs-remove-attribute-option'))e.target.parentElement.remove();});})();<?php wp_add_inline_script('kcs-admin-inline', ob_get_clean()); ?>
     <hr style="margin:14px 0">
     <div><label style="font-weight:600;display:block;margin-bottom:6px"><?php echo esc_html(kashida_colors_showcase_t('responsive_columns_group','Group Display Columns')); ?></label><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><label style="font-size:11px"><?php echo esc_html(kashida_colors_showcase_t('desktop_columns','Desktop Columns')); ?><input type="number" min="1" max="12" name="kcs_desktop_columns" value="<?php echo esc_attr($display['desktop']); ?>" style="width:100%"></label><label style="font-size:11px"><?php echo esc_html(kashida_colors_showcase_t('tablet_columns','Tablet Columns')); ?><input type="number" min="1" max="8" name="kcs_tablet_columns" value="<?php echo esc_attr($display['tablet']); ?>" style="width:100%"></label><label style="font-size:11px"><?php echo esc_html(kashida_colors_showcase_t('mobile_columns','Mobile Columns')); ?><input type="number" min="1" max="6" name="kcs_mobile_columns" value="<?php echo esc_attr($display['mobile']); ?>" style="width:100%"></label></div><span style="display:block;color:#777;font-size:11px;line-height:1.6;margin-top:5px"><?php echo esc_html(kashida_colors_showcase_t('group_columns_help','Set the default responsive columns for this group. Shortcode values override these defaults.')); ?></span></div>
     <div style="margin-top:12px"><label style="font-weight:600;display:block;margin-bottom:6px"><?php echo esc_html(kashida_colors_showcase_t('color_shape','Color Display Shape')); ?></label><select name="kcs_color_shape" id="kcs-color-shape" style="width:100%"><option value="rectangle" <?php selected($display['shape'],'rectangle'); ?>><?php echo esc_html(kashida_colors_showcase_t('shape_rectangle','Rectangle')); ?></option><option value="square" <?php selected($display['shape'],'square'); ?>><?php echo esc_html(kashida_colors_showcase_t('shape_square','Square')); ?></option><option value="circle" <?php selected($display['shape'],'circle'); ?>><?php echo esc_html(kashida_colors_showcase_t('shape_circle','Circle')); ?></option><option value="compact" <?php selected($display['shape'],'compact'); ?>><?php echo esc_html(kashida_colors_showcase_t('shape_compact','Compact')); ?></option></select><span style="display:block;color:#777;font-size:11px;line-height:1.6;margin-top:5px"><?php echo esc_html(kashida_colors_showcase_t('color_shape_help','Choose the default shape for color cards in this group. The Shortcode can override it.')); ?></span></div>
     <div style="margin-top:14px;padding:12px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px"><strong style="display:block;margin-bottom:8px"><?php echo esc_html(kashida_colors_showcase_t('group_shortcode_generator','Group Shortcode Generator')); ?></strong><span style="display:block;color:#64748b;font-size:11px;line-height:1.6;margin-bottom:9px"><?php echo esc_html(kashida_colors_showcase_t('group_shortcode_generator_help','Generate a shortcode for this group and choose the color shape and responsive columns.')); ?></span><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><label style="font-size:11px"><?php echo esc_html(kashida_colors_showcase_t('desktop_columns','Desktop Columns')); ?><input id="kcs-group-short-desktop" type="number" min="1" max="12" value="<?php echo esc_attr($display['desktop']); ?>" style="width:100%"></label><label style="font-size:11px"><?php echo esc_html(kashida_colors_showcase_t('tablet_columns','Tablet Columns')); ?><input id="kcs-group-short-tablet" type="number" min="1" max="8" value="<?php echo esc_attr($display['tablet']); ?>" style="width:100%"></label><label style="font-size:11px"><?php echo esc_html(kashida_colors_showcase_t('mobile_columns','Mobile Columns')); ?><input id="kcs-group-short-mobile" type="number" min="1" max="6" value="<?php echo esc_attr($display['mobile']); ?>" style="width:100%"></label></div><label style="display:block;font-size:11px;margin-top:9px"><?php echo esc_html(kashida_colors_showcase_t('collection_shape','Color Shape')); ?><select id="kcs-group-short-shape" style="width:100%;margin-top:4px"><option value="rectangle" <?php selected($display['shape'],'rectangle'); ?>><?php echo esc_html(kashida_colors_showcase_t('shape_rectangle','Rectangle')); ?></option><option value="square" <?php selected($display['shape'],'square'); ?>><?php echo esc_html(kashida_colors_showcase_t('shape_square','Square')); ?></option><option value="circle" <?php selected($display['shape'],'circle'); ?>><?php echo esc_html(kashida_colors_showcase_t('shape_circle','Circle')); ?></option><option value="compact" <?php selected($display['shape'],'compact'); ?>><?php echo esc_html(kashida_colors_showcase_t('shape_compact','Compact')); ?></option></select></label><div style="margin-top:9px;padding:8px;background:#fff;border:1px solid #e5e7eb;border-radius:6px"><code id="kcs-group-generated-shortcode" style="display:block;word-break:break-word;direction:ltr"></code><button type="button" class="button" id="kcs-copy-group-shortcode" style="margin-top:7px"><?php echo esc_html(kashida_colors_showcase_t('copy_shortcode','Copy Shortcode')); ?></button></div></div>
-    <script>(function(){var d=document.getElementById('kcs-group-short-desktop'),t=document.getElementById('kcs-group-short-tablet'),m=document.getElementById('kcs-group-short-mobile'),sh=document.getElementById('kcs-group-short-shape'),out=document.getElementById('kcs-group-generated-shortcode'),copy=document.getElementById('kcs-copy-group-shortcode');if(!d||!t||!m||!sh||!out)return;var code=<?php echo wp_json_encode($code); ?>;function fallbackCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-9999px';ta.style.left='-9999px';document.body.appendChild(ta);ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}function copyText(text){text=String(text||'');if(!text)return Promise.resolve(false);if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'&&window.isSecureContext){return navigator.clipboard.writeText(text).then(function(){return true;}).catch(function(){return fallbackCopy(text);});}return Promise.resolve(fallbackCopy(text));}function build(){var v='[paint_colors group="'+code+'" shape="'+(sh.value||'rectangle')+'" desktop="'+Math.max(1,parseInt(d.value||6,10))+'" tablet="'+Math.max(1,parseInt(t.value||4,10))+'" mobile="'+Math.max(1,parseInt(m.value||2,10))+'"]';out.textContent=v;out.dataset.value=v;}[d,t,m,sh].forEach(function(x){x.addEventListener('input',build);x.addEventListener('change',build)});if(copy){copy.addEventListener('click',function(){var v=out.dataset.value||out.textContent||'';copyText(v).then(function(){var old=copy.textContent;copy.textContent='<?php echo esc_js(kashida_colors_showcase_t('shortcode_copied','Shortcode copied.')); ?>';setTimeout(function(){copy.textContent=old},1400);});});}build();})();</script>
+    <?php ob_start(); ?>(function(){var d=document.getElementById('kcs-group-short-desktop'),t=document.getElementById('kcs-group-short-tablet'),m=document.getElementById('kcs-group-short-mobile'),sh=document.getElementById('kcs-group-short-shape'),out=document.getElementById('kcs-group-generated-shortcode'),copy=document.getElementById('kcs-copy-group-shortcode');if(!d||!t||!m||!sh||!out)return;var code=<?php echo wp_json_encode($code); ?>;function fallbackCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-9999px';ta.style.left='-9999px';document.body.appendChild(ta);ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}function copyText(text){text=String(text||'');if(!text)return Promise.resolve(false);if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'&&window.isSecureContext){return navigator.clipboard.writeText(text).then(function(){return true;}).catch(function(){return fallbackCopy(text);});}return Promise.resolve(fallbackCopy(text));}function build(){var v='[kashida_colors_showcase group="'+code+'" shape="'+(sh.value||'rectangle')+'" desktop="'+Math.max(1,parseInt(d.value||6,10))+'" tablet="'+Math.max(1,parseInt(t.value||4,10))+'" mobile="'+Math.max(1,parseInt(m.value||2,10))+'"]';out.textContent=v;out.dataset.value=v;}[d,t,m,sh].forEach(function(x){x.addEventListener('input',build);x.addEventListener('change',build)});if(copy){copy.addEventListener('click',function(){var v=out.dataset.value||out.textContent||'';copyText(v).then(function(){var old=copy.textContent;copy.textContent='<?php echo esc_js(kashida_colors_showcase_t('shortcode_copied','Shortcode copied.')); ?>';setTimeout(function(){copy.textContent=old},1400);});});}build();})();<?php wp_add_inline_script('kcs-admin-inline', ob_get_clean()); ?>
     <div style="margin-top:12px"><label style="font-weight:600;display:block;margin-bottom:6px"><?php echo esc_html(kashida_colors_showcase_t('display_options','Display Options')); ?></label><div style="display:grid;gap:5px;font-size:12px"><label><input type="checkbox" name="kcs_show_name" value="1" <?php checked($display['show_name'],'1'); ?>> <?php echo esc_html(kashida_colors_showcase_t('show_name','Show Color Name')); ?></label><label><input type="checkbox" name="kcs_show_code" value="1" <?php checked($display['show_code'],'1'); ?>> <?php echo esc_html(kashida_colors_showcase_t('show_code','Show Color Code')); ?></label><label><input type="checkbox" name="kcs_show_hex" value="1" <?php checked($display['show_hex'],'1'); ?>> <?php echo esc_html(kashida_colors_showcase_t('show_hex','Show HEX')); ?></label><label><input type="checkbox" name="kcs_show_rgb" value="1" <?php checked($display['show_rgb'],'1'); ?>> <?php echo esc_html(kashida_colors_showcase_t('show_rgb','Show RGB')); ?></label><label><input type="checkbox" name="kcs_show_hsl" value="1" <?php checked($display['show_hsl'],'1'); ?>> <?php echo esc_html(kashida_colors_showcase_t('show_hsl','Show HSL')); ?></label><label><input type="checkbox" name="kcs_show_attribute" value="1" <?php checked($display['show_attribute'],'1'); ?>> <?php echo esc_html(kashida_colors_showcase_t('show_attribute','Show Attribute')); ?></label><label><input type="checkbox" name="kcs_show_image" value="1" <?php checked($display['show_image'],'1'); ?>> <?php echo esc_html(kashida_colors_showcase_t('show_image','Show Sample Image')); ?></label></div><span style="display:block;color:#777;font-size:11px;line-height:1.6;margin-top:5px"><?php echo esc_html(kashida_colors_showcase_t('display_options_help','Choose which color information appears on the website for this group.')); ?></span></div>
     <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px"><a class="button" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=kashida_colors_showcase_export_group&format=csv&post_id='.$post->ID),'kashida_colors_showcase_export_group_'.$post->ID)); ?>"><?php echo esc_html(kashida_colors_showcase_t('export_csv','Export CSV')); ?></a><a class="button" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=kashida_colors_showcase_export_group&format=xlsx&post_id='.$post->ID),'kashida_colors_showcase_export_group_'.$post->ID)); ?>"><?php echo esc_html(kashida_colors_showcase_t('export_xlsx','Export XLSX')); ?></a></div>
     <p style="margin-top:14px;padding:10px;background:#f0f4f8;border-radius:6px;font-size:12px;color:#555"><strong><?php echo esc_html(kashida_colors_showcase_t('group_code','Group Code')); ?>:</strong><br><code style="user-select:all;direction:ltr;display:inline-block"><?php echo esc_html($code); ?></code><br><span style="font-size:11px;color:#777"><?php echo esc_html(kashida_colors_showcase_t('group_code_fixed','This code is fixed and does not change when the group name changes.')); ?></span></p>
@@ -1402,10 +2719,10 @@ function kashida_colors_showcase_excel_import_cb($post){
     <div style="display:flex;gap:7px;margin-top:10px"><button type="button" id="kcs-preview-import-btn" class="button" style="flex:1;display:none"><?php echo esc_html(kashida_colors_showcase_t('preview','Preview')); ?></button><button type="button" id="kcs-import-btn" class="button button-primary" style="flex:1;display:none"><?php echo esc_html(kashida_colors_showcase_t('import_colors','Import Colors')); ?></button></div>
     <div id="kcs-import-preview" style="display:none;margin-top:10px;padding:10px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:7px;font-size:12px;line-height:1.8"></div>
     <div id="kcs-import-result" style="margin-top:8px;font-size:12px;display:none"></div>
-    <script>(function(){var f=document.getElementById('kcs-import-file'),pb=document.getElementById('kcs-preview-import-btn'),ib=document.getElementById('kcs-import-btn'),z=document.getElementById('kcs-import-zone'),l=document.getElementById('kcs-import-filename'),r=document.getElementById('kcs-import-result'),pv=document.getElementById('kcs-import-preview'),mode=document.getElementById('kcs-import-mode'),previewData=null;if(!f)return;function selected(){return f.files&&f.files[0]}
+    <?php ob_start(); ?>(function(){var f=document.getElementById('kcs-import-file'),pb=document.getElementById('kcs-preview-import-btn'),ib=document.getElementById('kcs-import-btn'),z=document.getElementById('kcs-import-zone'),l=document.getElementById('kcs-import-filename'),r=document.getElementById('kcs-import-result'),pv=document.getElementById('kcs-import-preview'),mode=document.getElementById('kcs-import-mode'),previewData=null;if(!f)return;function selected(){return f.files&&f.files[0]}
     f.addEventListener('change',function(){if(selected()){l.textContent=selected().name;pb.style.display='block';ib.style.display='none';pv.style.display='none'}});z.addEventListener('dragover',function(e){e.preventDefault();z.style.borderColor='#3b82f6'});z.addEventListener('drop',function(e){e.preventDefault();if(e.dataTransfer.files[0]){f.files=e.dataTransfer.files;l.textContent=f.files[0].name;pb.style.display='block';ib.style.display='none';pv.style.display='none'}});
     pb.addEventListener('click',function(){if(!selected())return;pb.disabled=true;pb.textContent='<?php echo esc_js(kashida_colors_showcase_t('importing','Importing…')); ?>';var fd=new FormData();fd.append('action','kashida_colors_showcase_preview_import');fd.append('nonce','<?php echo esc_js(wp_create_nonce('kashida_colors_showcase_ajax_import')); ?>');fd.append('post_id','<?php echo (int)$post->ID; ?>');fd.append('kcs_excel_file',selected());fetch(ajaxurl,{method:'POST',body:fd}).then(function(x){return x.json()}).then(function(d){if(!d.success){throw new Error(d.data||'<?php echo esc_js(kashida_colors_showcase_t('import_preview_failed','Unable to preview the import.')); ?>')}previewData=d.data;pv.style.display='block';pv.innerHTML='<strong><?php echo esc_js(kashida_colors_showcase_t('import_preview_title','Import Preview')); ?></strong><br><?php echo esc_js(kashida_colors_showcase_t('valid_colors','Valid colors')); ?>: <b>'+d.data.count+'</b><br><?php echo esc_js(kashida_colors_showcase_t('duplicate_rows','Duplicate rows')); ?>: <b>'+d.data.duplicates+'</b><br><?php echo esc_js(kashida_colors_showcase_t('existing_codes','Existing codes')); ?>: <b>'+d.data.existing+'</b>'+(d.data.attribute_label?'<br><?php echo esc_js(kashida_colors_showcase_t('attribute_label_text','Attribute Label')); ?>: <b>'+d.data.attribute_label+'</b>':'');ib.style.display='block';pb.disabled=false;pb.textContent='<?php echo esc_js(kashida_colors_showcase_t('preview','Preview')); ?>'}).catch(function(e){pv.style.display='block';pv.style.color='#dc2626';pv.textContent='✗ '+e.message;pb.disabled=false;pb.textContent='<?php echo esc_js(kashida_colors_showcase_t('preview','Preview')); ?>'})});
-    ib.addEventListener('click',function(){if(!selected()||!previewData)return;ib.disabled=true;ib.textContent='<?php echo esc_js(kashida_colors_showcase_t('importing','Importing…')); ?>';var fd=new FormData();fd.append('action','kashida_colors_showcase_import_excel');fd.append('nonce','<?php echo esc_js(wp_create_nonce('kashida_colors_showcase_ajax_import')); ?>');fd.append('post_id','<?php echo (int)$post->ID; ?>');fd.append('duplicate_mode',mode.value);fd.append('kcs_excel_file',selected());fetch(ajaxurl,{method:'POST',body:fd}).then(function(x){return x.json()}).then(function(d){r.style.display='block';if(d.success){r.style.color='#16a34a';r.textContent='✓ <?php echo esc_js(kashida_colors_showcase_t('import_success','Imported')); ?> '+d.data.count+' <?php echo esc_js(kashida_colors_showcase_t('colors_word','colors. The page will refresh…')); ?>';setTimeout(function(){location.reload()},900)}else{r.style.color='#dc2626';r.textContent='✗ '+(d.data||'<?php echo esc_js(kashida_colors_showcase_t('import_failed','Import failed')); ?>')}ib.disabled=false;ib.textContent='<?php echo esc_js(kashida_colors_showcase_t('confirm_import','Confirm Import')); ?>'}).catch(function(e){r.style.display='block';r.style.color='#dc2626';r.textContent='✗ '+e.message;ib.disabled=false;ib.textContent='<?php echo esc_js(kashida_colors_showcase_t('confirm_import','Confirm Import')); ?>'})});})();</script>
+    ib.addEventListener('click',function(){if(!selected()||!previewData)return;ib.disabled=true;ib.textContent='<?php echo esc_js(kashida_colors_showcase_t('importing','Importing…')); ?>';var fd=new FormData();fd.append('action','kashida_colors_showcase_import_excel');fd.append('nonce','<?php echo esc_js(wp_create_nonce('kashida_colors_showcase_ajax_import')); ?>');fd.append('post_id','<?php echo (int)$post->ID; ?>');fd.append('duplicate_mode',mode.value);fd.append('kcs_excel_file',selected());fetch(ajaxurl,{method:'POST',body:fd}).then(function(x){return x.json()}).then(function(d){r.style.display='block';if(d.success){r.style.color='#16a34a';r.textContent='✓ <?php echo esc_js(kashida_colors_showcase_t('import_success','Imported')); ?> '+d.data.count+' <?php echo esc_js(kashida_colors_showcase_t('colors_word','colors. The page will refresh…')); ?>';setTimeout(function(){location.reload()},900)}else{r.style.color='#dc2626';r.textContent='✗ '+(d.data||'<?php echo esc_js(kashida_colors_showcase_t('import_failed','Import failed')); ?>')}ib.disabled=false;ib.textContent='<?php echo esc_js(kashida_colors_showcase_t('confirm_import','Confirm Import')); ?>'}).catch(function(e){r.style.display='block';r.style.color='#dc2626';r.textContent='✗ '+e.message;ib.disabled=false;ib.textContent='<?php echo esc_js(kashida_colors_showcase_t('confirm_import','Confirm Import')); ?>'})});})();<?php wp_add_inline_script('kcs-admin-inline', ob_get_clean()); ?>
     <?php
 }
 
@@ -1515,15 +2832,33 @@ function kashida_colors_showcase_render_color_row($i,$c,$attribute_options=[],$a
 }
 
 function kashida_colors_showcase_admin_color_assets($hook){
-    if(!in_array($hook,['post.php','post-new.php'],true)) return;
-    $screen=get_current_screen();
-    if(!$screen || $screen->post_type!=='kashida_color_group') return;
-    wp_enqueue_style('kashida-colors-showcase-admin-colors',KASHIDA_COLORS_SHOWCASE_URL.'assets/kashida-colors-admin.css',[],KASHIDA_COLORS_SHOWCASE_VERSION);
-    wp_enqueue_script('kashida-colors-showcase-admin-colors',KASHIDA_COLORS_SHOWCASE_URL.'assets/kashida-colors-admin.js',['jquery'],KASHIDA_COLORS_SHOWCASE_VERSION,true);
-    wp_localize_script('kashida-colors-showcase-admin-colors','KashidaColorsShowcaseColorPicker',[
-        'chooseSample'=>kashida_colors_showcase_t('choose_sample','Choose Sample Image'),
-        'select'=>kashida_colors_showcase_t('select','Select'),
-    ]);
+    $screen = get_current_screen();
+    $is_group_editor = in_array($hook, array('post.php', 'post-new.php'), true)
+        && $screen && $screen->post_type === 'kashida_color_group';
+    // Detect plugin admin pages from the trusted hook name instead of reading $_GET.
+    // This value is supplied by WordPress and avoids unnecessary nonce warnings
+    // for a read-only page check that does not process form data.
+    $is_plugin_admin_page = is_string($hook)
+        && (
+            strpos($hook, 'kashida-colors-settings') !== false
+            || strpos($hook, 'kashida-colors-help') !== false
+        );
+
+    if (!$is_group_editor && !$is_plugin_admin_page) {
+        return;
+    }
+
+    $admin_css_path = KASHIDA_COLORS_SHOWCASE_DIR . 'assets/kashida-colors-admin.css';
+    $admin_css_version = file_exists($admin_css_path) ? (string) filemtime($admin_css_path) : KASHIDA_COLORS_SHOWCASE_VERSION;
+    wp_enqueue_style('kashida-colors-showcase-admin-colors', KASHIDA_COLORS_SHOWCASE_URL.'assets/kashida-colors-admin.css', array(), $admin_css_version);
+
+    if ($is_group_editor) {
+        wp_enqueue_script('kashida-colors-showcase-admin-colors', KASHIDA_COLORS_SHOWCASE_URL.'assets/kashida-colors-admin.js', array('jquery'), KASHIDA_COLORS_SHOWCASE_VERSION, true);
+        wp_localize_script('kashida-colors-showcase-admin-colors', 'KashidaColorsShowcaseColorPicker', array(
+            'chooseSample' => kashida_colors_showcase_t('choose_sample', 'Choose Sample Image'),
+            'select' => kashida_colors_showcase_t('select', 'Select'),
+        ));
+    }
 }
 add_action('admin_enqueue_scripts','kashida_colors_showcase_admin_color_assets');
 
@@ -1804,6 +3139,34 @@ function kashida_colors_showcase_save_group_data($post_id){
     kashida_colors_showcase_group_code($post_id);
     if(isset($_POST['kcs_group_nonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['kcs_group_nonce'])),'kcs_save_group') && !(defined('DOING_AUTOSAVE')&&DOING_AUTOSAVE) && current_user_can('edit_post',$post_id)){
         update_post_meta($post_id,'_kashida_colors_showcase_active',isset($_POST['kcs_active'])?'1':'0');
+        // Translation relationships are page-level only; color data is never synchronized.
+        if (isset($_POST['kcs_translation_root'])) {
+            $selected_root = absint(wp_unslash($_POST['kcs_translation_root']));
+            if ($selected_root && ($selected_root === $post_id || get_post_type($selected_root) !== 'kashida_color_group')) {
+                $selected_root = 0;
+            }
+            $root_id = $selected_root ? kashida_colors_showcase_get_group_translation_root($selected_root) : $post_id;
+            update_post_meta($post_id, '_kcs_translation_group_id', $root_id);
+            if (!$selected_root) {
+                // Keep this group as its own root unless another page explicitly joins it.
+                update_post_meta($post_id, '_kcs_translation_group_id', $post_id);
+            }
+            $group_language = isset($_POST['kcs_group_language']) ? sanitize_key(wp_unslash($_POST['kcs_group_language'])) : '';
+            if ($group_language !== '') {
+                update_post_meta($post_id, '_kcs_group_language', $group_language);
+                kashida_colors_showcase_sync_group_translation_plugins($post_id, $root_id, $group_language);
+            } elseif (function_exists('pll_get_post_language')) {
+                $detected_language = pll_get_post_language($post_id, 'slug');
+                if ($detected_language) update_post_meta($post_id, '_kcs_group_language', sanitize_key($detected_language));
+            } else {
+                // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External WPML API hook; its name must remain unchanged for compatibility.
+                $detected_language = apply_filters('wpml_element_language_code', null, [
+                    'element_id' => $post_id,
+                    'element_type' => 'post_kashida_color_group',
+                ]);
+                if ($detected_language) update_post_meta($post_id, '_kcs_group_language', sanitize_key($detected_language));
+            }
+        }
         $display_fields=['desktop_columns'=>['meta'=>'_kashida_colors_showcase_desktop','default'=>6,'max'=>12],'tablet_columns'=>['meta'=>'_kashida_colors_showcase_tablet','default'=>4,'max'=>8],'mobile_columns'=>['meta'=>'_kashida_colors_showcase_mobile','default'=>2,'max'=>6]];
         foreach($display_fields as $field=>$cfg){$v=absint($_POST['kcs_'.$field]??$cfg['default']);$v=max(1,min($cfg['max'],$v));update_post_meta($post_id,$cfg['meta'],(string)$v);}
         foreach(['name','code','hex','rgb','hsl','attribute','image'] as $field){update_post_meta($post_id,'_kashida_colors_showcase_show_'.$field,isset($_POST['kcs_show_'.$field])?'1':'0');}
@@ -1837,18 +3200,208 @@ function kashida_colors_showcase_save_group_data($post_id){
 }
 add_action('save_post_kashida_color_group','kashida_colors_showcase_save_group_data',10,1);
 
+
+/** Render links to available translated group pages without changing their color data. */
+function kashida_colors_showcase_render_group_language_switcher($post_id) {
+    $members = kashida_colors_showcase_get_group_translation_members($post_id);
+    if (count($members) < 2) return '';
+
+    $current_language = kashida_colors_showcase_get_group_language_code($post_id);
+    $links = [];
+    foreach ($members as $member_id) {
+        if ($member_id === absint($post_id) || get_post_status($member_id) !== 'publish') continue;
+        $language = kashida_colors_showcase_get_group_language_code($member_id);
+        $label = $language ? strtoupper($language) : get_the_title($member_id);
+        $links[] = '<a class="kcs-group-language-link" href="' . esc_url(get_permalink($member_id)) . '" hreflang="' . esc_attr($language) . '">' . esc_html($label) . '</a>';
+    }
+    if (!$links) return '';
+
+    $current_label = $current_language ? strtoupper($current_language) : esc_html__('Current language', 'kashida-color-library');
+    return '<nav class="kcs-group-language-switcher" aria-label="' . esc_attr__('Available translations', 'kashida-color-library') . '"><span class="kcs-group-language-current">' . esc_html($current_label) . '</span>' . implode('', $links) . '</nav>';
+}
+
 function kashida_colors_showcase_enqueue_frontend(){
     static $done=false;if($done)return;$done=true;
-    wp_enqueue_style('kashida-colors-showcase-frontend',KASHIDA_COLORS_SHOWCASE_URL.'assets/kashida-colors.css',[],KASHIDA_COLORS_SHOWCASE_VERSION);
+    $frontend_css_path = KASHIDA_COLORS_SHOWCASE_DIR . 'assets/kashida-colors.css';
+    $frontend_css_version = file_exists($frontend_css_path) ? (string) filemtime($frontend_css_path) : KASHIDA_COLORS_SHOWCASE_VERSION;
+    wp_enqueue_style('kashida-colors-showcase-frontend', KASHIDA_COLORS_SHOWCASE_URL . 'assets/kashida-colors.css', [], $frontend_css_version);
     wp_enqueue_script('kashida-colors-showcase-frontend',KASHIDA_COLORS_SHOWCASE_URL.'assets/kashida-colors.js',[],KASHIDA_COLORS_SHOWCASE_VERSION,true);
     wp_localize_script('kashida-colors-showcase-frontend','kashidaColorsShowcaseData',[
         'selectText'=>kashida_colors_showcase_t('select','Select'),'selectedText'=>kashida_colors_showcase_t('selected','Selected'),'selectedCount'=>kashida_colors_showcase_t('selected_count','Selected color'),'selectedCountPlural'=>kashida_colors_showcase_t('selected_count_plural','Selected colors'),'showSelected'=>kashida_colors_showcase_t('show_selected','Show Selected'),'searchPlaceholder'=>kashida_colors_showcase_t('search_placeholder','Search by color name or code…'),'allAttributes'=>kashida_colors_showcase_t('all_attributes','All Attributes'),'attributeLabel'=>kashida_colors_showcase_t('attribute_label','Attribute'),'similar'=>kashida_colors_showcase_t('similar','Similar Colors'),'copied'=>kashida_colors_showcase_t('copied','Copied'),'empty'=>kashida_colors_showcase_t('empty','Select some colors first.'),'print'=>kashida_colors_showcase_t('print','Print'),'share'=>kashida_colors_showcase_t('share','Share'),'copy'=>kashida_colors_showcase_t('copy','Copy'),'noResults'=>kashida_colors_showcase_t('no_results','No matching results.'),'close'=>kashida_colors_showcase_t('close','Close'),'selectedColors'=>kashida_colors_showcase_t('selected_colors','Selected Colors'),'similarTo'=>kashida_colors_showcase_t('similar_to','Similar colors to'),'colorWheel'=>kashida_colors_showcase_t('color_wheel','Color Wheel'),'chooseColor'=>kashida_colors_showcase_t('choose_color','Choose a Color'),'findNearest'=>kashida_colors_showcase_t('find_nearest','Find Nearest'),'clearColor'=>kashida_colors_showcase_t('clear_color','Clear Color'),'nearestResults'=>kashida_colors_showcase_t('nearest_results','Nearest Colors'),'nearestHint'=>kashida_colors_showcase_t('nearest_hint','Choose a color from the wheel to display the nearest colors in the same color family.'),'noNearest'=>kashida_colors_showcase_t('no_nearest','No nearby colors were found in this color family.'),'colorName'=>kashida_colors_showcase_t('color_name','Color Name'),'colorCode'=>kashida_colors_showcase_t('color_code','Color Code')
     ]);
 }
+
+// Enqueue front-end styles before the theme header on standalone group pages.
+add_action('wp_enqueue_scripts', function() {
+    if (is_singular('kashida_color_group')) {
+        kashida_colors_showcase_enqueue_frontend();
+    }
+}, 20);
+
+/** Return true when a color group is public and enabled for the read-only catalog API. */
+function kashida_colors_showcase_api_group_is_available($post_id){
+    $post=get_post($post_id);
+    if(!$post || $post->post_type!=='kashida_color_group' || $post->post_status!=='publish') return false;
+    return get_post_meta($post_id,'_kashida_colors_showcase_active',true)!=='0';
+}
+
+/** Return normalized public color rows, preserving the order stored by the group. */
+function kashida_colors_showcase_api_colors($post_id){
+    $rows=get_post_meta($post_id,'_kashida_colors_showcase_colors',true);
+    if(!is_array($rows)) return [];
+    $colors=[];
+    foreach($rows as $row){
+        if(!is_array($row)) continue;
+        $hex=sanitize_hex_color((string)($row['hex']??''));
+        if(!$hex) continue;
+        if(preg_match('/^#[0-9a-f]{3}$/i',$hex)) $hex='#'.$hex[1].$hex[1].$hex[2].$hex[2].$hex[3].$hex[3];
+        $colors[]=[
+            'name'=>sanitize_text_field((string)($row['name']??'')),
+            'code'=>sanitize_text_field((string)($row['code']??'')),
+            'hex'=>strtoupper($hex),
+            'attribute'=>sanitize_text_field((string)($row['attribute']??'')),
+        ];
+    }
+    return $colors;
+}
+
+/** Read the existing stable group code without creating or updating metadata during a GET request. */
+function kashida_colors_showcase_api_group_code($post_id){
+    $code=get_post_meta($post_id,'_kashida_colors_showcase_group_code',true);
+    return $code?sanitize_text_field((string)$code):'KCS-'.str_pad((string)absint($post_id),4,'0',STR_PAD_LEFT);
+}
+
+/** List published, enabled color groups for the public read-only Visualizer catalog. */
+function kashida_colors_showcase_api_list_groups($request = null){
+    $language = '';
+    if ($request instanceof WP_REST_Request) {
+        $language = sanitize_key((string) $request->get_param('lang'));
+    }
+
+    $query = [
+        'post_type'=>'kashida_color_group',
+        'post_status'=>'publish',
+        'posts_per_page'=>-1,
+        'orderby'=>'title',
+        'order'=>'ASC',
+        'no_found_rows'=>true,
+    ];
+
+    // Apply language filtering in the database query so translated groups
+    // from other languages are never returned to the Visualizer.
+    if ($language !== '') {
+        // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Required to restrict color groups to the selected language without bypassing WP_Query and multilingual integrations.
+        $query['meta_query'] = [
+            [
+                'key' => '_kcs_group_language',
+                'value' => $language,
+                'compare' => '=',
+            ],
+        ];
+    }
+
+    $posts=get_posts($query);
+    $data=[];
+    foreach($posts as $post){
+        if((string)get_post_meta($post->ID,'_kashida_colors_showcase_active',true)==='0'){
+            continue;
+        }
+
+        // Defensively verify the language returned by the translation adapter.
+        if ($language !== '') {
+            $group_language = function_exists('kashida_colors_showcase_get_group_language_code')
+                ? sanitize_key((string) kashida_colors_showcase_get_group_language_code($post->ID))
+                : sanitize_key((string) get_post_meta($post->ID, '_kcs_group_language', true));
+            if ($group_language !== $language) {
+                continue;
+            }
+        }
+
+        $colors=kashida_colors_showcase_api_colors($post->ID);
+        $data[]=[
+            'id'=>(int)$post->ID,
+            'group_code'=>kashida_colors_showcase_api_group_code($post->ID),
+            'title'=>get_the_title($post),
+            'attribute_label'=>sanitize_text_field((string)get_post_meta($post->ID,'_kashida_colors_showcase_attribute_label',true)),
+            'colors_count'=>count($colors),
+        ];
+    }
+    return rest_ensure_response(['success'=>true,'data'=>$data]);
+}
+
+/** Return one page of public colors from a published, enabled color group. */
+function kashida_colors_showcase_api_get_group_colors($request){
+    $group_id=absint($request['group_id']);
+    $requested_language = sanitize_key((string) $request->get_param('lang'));
+    if(!kashida_colors_showcase_api_group_is_available($group_id)){
+        return new WP_Error('kashida_colors_group_unavailable',__('Color group not found.','kashida-color-library'),['status'=>404]);
+    }
+    if ($requested_language !== '') {
+        $group_language = function_exists('kashida_colors_showcase_get_group_language_code')
+            ? sanitize_key((string) kashida_colors_showcase_get_group_language_code($group_id))
+            : sanitize_key((string) get_post_meta($group_id, '_kcs_group_language', true));
+        if ($group_language !== $requested_language) {
+            return new WP_Error('kashida_colors_group_language_mismatch',__('Color group is not available in the current language.','kashida-color-library'),['status'=>404]);
+        }
+    }
+    $page=max(1,absint($request->get_param('page')));
+    $per_page=min(200,max(1,absint($request->get_param('per_page'))));
+    $search=sanitize_text_field((string)$request->get_param('search'));
+    $all=kashida_colors_showcase_api_colors($group_id);
+    if($search!==''){
+        $needle=function_exists('mb_strtolower')?mb_strtolower($search,'UTF-8'):strtolower($search);
+        $all=array_values(array_filter($all,function($color) use ($needle){
+            foreach(['name','code','hex'] as $field){
+                $value=function_exists('mb_strtolower')?mb_strtolower($color[$field],'UTF-8'):strtolower($color[$field]);
+                if(strpos($value,$needle)!==false) return true;
+            }
+            return false;
+        }));
+    }
+    $total=count($all);
+    $total_pages=(int)ceil($total/$per_page);
+    $post=get_post($group_id);
+    $data=[
+        'group'=>[
+            'id'=>(int)$group_id,
+            'group_code'=>kashida_colors_showcase_api_group_code($group_id),
+            'title'=>get_the_title($post),
+            'attribute_label'=>sanitize_text_field((string)get_post_meta($group_id,'_kashida_colors_showcase_attribute_label',true)),
+        ],
+        'colors'=>array_slice($all,($page-1)*$per_page,$per_page),
+        'pagination'=>['page'=>$page,'per_page'=>$per_page,'total'=>$total,'total_pages'=>$total_pages],
+    ];
+    return rest_ensure_response(['success'=>true,'data'=>$data]);
+}
+
+/** Register public GET-only endpoints for the company color catalog. */
+function kashida_colors_showcase_register_catalog_api(){
+    register_rest_route('kashida-colors/v1','/groups',[
+        'methods'=>WP_REST_Server::READABLE,
+        'callback'=>'kashida_colors_showcase_api_list_groups',
+        'permission_callback'=>'__return_true',
+        'args'=>[
+            'lang'=>['sanitize_callback'=>'sanitize_key','validate_callback'=>function($value){return is_scalar($value)&&strlen((string)$value)<=32;}],
+        ],
+    ]);
+    register_rest_route('kashida-colors/v1','/groups/(?P<group_id>\\d+)/colors',[
+        'methods'=>WP_REST_Server::READABLE,
+        'callback'=>'kashida_colors_showcase_api_get_group_colors',
+        'permission_callback'=>'__return_true',
+        'args'=>[
+            'group_id'=>['validate_callback'=>function($value){return is_numeric($value)&&absint($value)>0;}],
+            'page'=>['default'=>1,'sanitize_callback'=>'absint','validate_callback'=>function($value){return is_numeric($value)&&absint($value)>0;}],
+            'per_page'=>['default'=>100,'sanitize_callback'=>'absint','validate_callback'=>function($value){return is_numeric($value)&&absint($value)>0&&absint($value)<=200;}],
+            'search'=>['sanitize_callback'=>'sanitize_text_field','validate_callback'=>function($value){return is_scalar($value)&&strlen((string)$value)<=200;}],
+            'lang'=>['sanitize_callback'=>'sanitize_key','validate_callback'=>function($value){return is_scalar($value)&&strlen((string)$value)<=32;}],
+        ],
+    ]);
+}
+add_action('rest_api_init','kashida_colors_showcase_register_catalog_api');
 function kashida_colors_showcase_render_selection_modal(){static $done=false;if($done)return;$done=true;?><div class="kcs-modal" id="kcs-selection-modal" aria-hidden="true"><div class="kcs-modal-backdrop" data-kcs-close></div><div class="kcs-modal-dialog" role="dialog" aria-modal="true"><div class="kcs-modal-header"><h3 class="kcs-modal-title"><?php echo esc_html(kashida_colors_showcase_t('selected_colors','Selected Colors')); ?></h3><button type="button" class="kcs-modal-close" data-kcs-close aria-label="<?php echo esc_attr(kashida_colors_showcase_t('close','Close')); ?>">×</button></div><div class="kcs-modal-body"><div class="kcs-print-grid" id="kcs-print-grid"></div></div><div class="kcs-modal-actions"><button type="button" class="kcs-action-btn" data-kcs-print><?php echo esc_html(kashida_colors_showcase_t('print','Print')); ?></button><button type="button" class="kcs-action-btn" data-kcs-share><?php echo esc_html(kashida_colors_showcase_t('share','Share')); ?></button></div></div></div><?php }
 
 function kashida_colors_showcase_shortcode($atts){
-    $atts=shortcode_atts(['group'=>'','groups'=>'','columns'=>'','desktop'=>'','tablet'=>'','mobile'=>'','show_name'=>'','show_code'=>'','show_hex'=>'','show_rgb'=>'','show_hsl'=>'','show_attribute'=>'','show_image'=>'','show_finish'=>'','shape'=>'','title'=>'true','search'=>'true','filter'=>'true','similar'=>'true','sort'=>'true'],$atts,'paint_colors');
+    $atts=shortcode_atts(['group'=>'','groups'=>'','columns'=>'','desktop'=>'','tablet'=>'','mobile'=>'','show_name'=>'','show_code'=>'','show_hex'=>'','show_rgb'=>'','show_hsl'=>'','show_attribute'=>'','show_image'=>'','show_finish'=>'','shape'=>'','title'=>'true','search'=>'true','filter'=>'true','similar'=>'true','sort'=>'true'],$atts,'kashida_colors_showcase');
     $requested=$atts['groups']!==''?$atts['groups']:$atts['group']; if($atts['show_attribute']==='') $atts['show_attribute']=$atts['show_finish'];
     if(!$requested) return '<p class="kcs-error">'.esc_html(kashida_colors_showcase_t('group_required','Please select a group.')).'</p>';
     $values=array_filter(array_map('trim',preg_split('/[,|]+/',(string)$requested)));
@@ -1914,6 +3467,10 @@ function kashida_colors_showcase_collections_shortcode($atts){
     <?php endforeach; ?></div></div><?php return ob_get_clean();
 }
 add_shortcode('kashida_collections','kashida_colors_showcase_collections_shortcode');
-add_shortcode('paint_colors','kashida_colors_showcase_shortcode');
 add_shortcode('kashida_colors_showcase','kashida_colors_showcase_shortcode');
 add_action('wp_footer',function(){if(is_admin())return;echo '<div id="kcs-global-toast" class="kcs-toast"></div>';});
+
+
+add_action('admin_menu', function(){
+    remove_submenu_page('kashida-dashboard', 'kashida-dashboard');
+}, 9999);
