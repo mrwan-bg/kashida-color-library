@@ -21,6 +21,6 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           coverage: none
-      - name: Lint plugin PHP files
+      - name: Lint all plugin PHP files
         run: |
-          find kashida-color-library -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+          find . -type f -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
