@@ -873,9 +873,9 @@ function kashida_colors_showcase_register_polylang_strings(){
 }
 add_action('init','kashida_colors_showcase_register_polylang_strings',5);
 /**
- * Translate a catalog entry using literal strings so WordPress can extract it.
+ * Translate a catalog entry through the active WordPress text domain.
  *
- * Keep this switch synchronized with kashida_colors_showcase_translation_strings().
+ * The source string is provided by the canonical translation catalog.
  */
 function kashida_colors_showcase_gettext_string($key, $source) {
     // Translate the catalog value directly instead of maintaining a second,
