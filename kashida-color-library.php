@@ -1780,11 +1780,18 @@ function kashida_colors_showcase_parse_xlsx($path){
         $out=[]; $cell_count=0;
         foreach($row->c as $cell){
             $cell_count++; if($cell_count>KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_COLUMNS){$z->close();return kashida_colors_showcase_import_error('columns',kashida_colors_showcase_t('security_columns','The number of columns exceeds the allowed limit.'));}
-            $ref=(string)$cell['r']; preg_match('/([A-Z]+)(\d+)/',$ref,$m); $col=$m[1]??'A'; $idx=0;
+            $ref=(string)$cell['r'];
+            if(!preg_match('/^([A-Z]{1,3})[1-9][0-9]*$/',$ref,$m)){$z->close();return kashida_colors_showcase_import_error('xlsx_cell_ref',kashida_colors_showcase_t('security_xlsx_parse','The XLSX file could not be read.'));}
+            $col=$m[1]; $idx=0;
             for($i=0;$i<strlen($col);$i++){$idx=$idx*26+(ord($col[$i])-64);}
+            if($idx<1 || $idx>KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_COLUMNS){$z->close();return kashida_colors_showcase_import_error('columns',kashida_colors_showcase_t('security_columns','The number of columns exceeds the allowed limit.'));}
             $v=(string)$cell->v;
             if((string)$cell['t']==='s') $v=$shared[(int)$v]??'';
-            elseif((string)$cell['t']==='inlineStr') $v=(string)$cell->is->t;
+            elseif((string)$cell['t']==='inlineStr'){
+                $v='';
+                if(isset($cell->is->t)) $v=(string)$cell->is->t;
+                else foreach($cell->is->r as $run) $v.=(string)$run->t;
+            }
             if(strlen($v)>KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_CELL_BYTES) $v='';
             $out[$idx-1]=$v;
         }
@@ -1794,13 +1801,18 @@ function kashida_colors_showcase_parse_xlsx($path){
 }
 
 function kashida_colors_showcase_normalize_rows($rows){
-    if(empty($rows) || !is_array($rows)) return [];
-    $head=[]; foreach($rows[0] as $v){$k=sanitize_key(trim((string)$v)); if($k!=='') $head[]=$k;}
-    if(!in_array('name',$head,true) || !in_array('hex',$head,true)) return kashida_colors_showcase_import_error('headers',kashida_colors_showcase_t('security_headers','The table must contain at least the name and hex columns.'));
+    if(empty($rows) || !is_array($rows) || !isset($rows[0]) || !is_array($rows[0])) return [];
+    $head=[];
+    foreach($rows[0] as $index=>$value){
+        $key=sanitize_key(trim((string)$value));
+        if($key!=='') $head[$key]=(int)$index;
+    }
+    if(!isset($head['name']) || !isset($head['hex'])) return kashida_colors_showcase_import_error('headers',kashida_colors_showcase_t('security_headers','The table must contain at least the name and hex columns.'));
     $colors=[];$seen_codes=[];$attribute_label='';
     for($i=1;$i<count($rows);$i++){
         if(count($colors)>=KASHIDA_COLORS_SHOWCASE_IMPORT_MAX_COLORS) return kashida_colors_showcase_import_error('colors_limit',kashida_colors_showcase_t('security_colors_limit','The number of colors exceeds the allowed limit.'));
-        $r=$rows[$i]; $item=[]; foreach($head as $k=>$key) $item[$key]=isset($r[$k])?kashida_colors_showcase_validate_text_cell($r[$k]):'';
+        $r=is_array($rows[$i])?$rows[$i]:[]; $item=[];
+        foreach($head as $key=>$column_index) $item[$key]=isset($r[$column_index])?kashida_colors_showcase_validate_text_cell($r[$column_index]):'';
         if($attribute_label==='' && !empty($item['attribute_label'])) $attribute_label=sanitize_text_field($item['attribute_label']);
         if(empty($item['name'])&&empty($item['code'])&&empty($item['hex'])) continue;
         $name=sanitize_text_field($item['name']??''); $code=sanitize_text_field($item['code']??''); $raw_hex=trim((string)($item['hex']??''));
@@ -1838,7 +1850,22 @@ function kashida_colors_showcase_apply_zip_images($colors,$zip_path){
     unset($c); $z->close(); return $colors;
 }
 
-function kashida_colors_showcase_raw_duplicate_count($rows){if(!is_array($rows)||count($rows)<2)return 0;$head=[];foreach($rows[0] as $v)$head[]=sanitize_key(trim((string)$v));$idx=array_search('code',$head,true);if($idx===false)return 0;$seen=[];$dupes=0;for($i=1,$n=count($rows);$i<$n;$i++){if(!isset($rows[$i][$idx]))continue;$code=strtolower(trim((string)$rows[$i][$idx]));if($code!==''&&isset($seen[$code]))$dupes++;if($code!=='')$seen[$code]=1;}return $dupes;}
+function kashida_colors_showcase_raw_duplicate_count($rows){
+    if(!is_array($rows)||count($rows)<2||!isset($rows[0])||!is_array($rows[0])) return 0;
+    $code_index=null;
+    foreach($rows[0] as $index=>$value){
+        if(sanitize_key(trim((string)$value))==='code'){$code_index=(int)$index;break;}
+    }
+    if($code_index===null) return 0;
+    $seen=[];$duplicates=0;
+    for($i=1,$count=count($rows);$i<$count;$i++){
+        if(!isset($rows[$i][$code_index])) continue;
+        $code=strtolower(trim((string)$rows[$i][$code_index]));
+        if($code!==''&&isset($seen[$code])) $duplicates++;
+        if($code!=='') $seen[$code]=true;
+    }
+    return $duplicates;
+}
 
 add_action('wp_ajax_kashida_colors_showcase_preview_import',function(){
     check_ajax_referer('kashida_colors_showcase_ajax_import','nonce');$post_id=absint(wp_unslash($_POST['post_id']??0));if(!$post_id||get_post_type($post_id)!=='kashida_color_group'||!current_user_can('edit_post',$post_id))wp_send_json_error(kashida_colors_showcase_t('security_group','You are not allowed to edit this group.'));if(empty($_FILES['kcs_excel_file']))wp_send_json_error(kashida_colors_showcase_t('security_no_file','No file was selected.'));
