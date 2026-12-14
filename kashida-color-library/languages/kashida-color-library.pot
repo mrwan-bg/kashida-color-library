@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Kashida Color Library 2.6.1\n"
+"Project-Id-Version: Kashida Color Library 2.6.12\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -932,5 +932,41 @@ msgid "Show the sample image overlay."
 msgstr ""
 
 msgid "The public group page uses the color shape, responsive columns, display options, attribute filter, search, and sorting settings."
+msgstr ""
+
+msgid "Connect this page to translations of the same color group. Color records remain completely independent for every language."
+msgstr ""
+
+msgid "Translation group"
+msgstr ""
+
+msgid "This is an independent / original group"
+msgstr ""
+
+msgid "Group #%d"
+msgstr ""
+
+msgid "Choose an existing group to make this page one of its translations. Select independent/original for a separate group."
+msgstr ""
+
+msgid "Page language"
+msgstr ""
+
+msgid "Use the language assigned by the multilingual plugin"
+msgstr ""
+
+msgid "Used for language switching when no multilingual plugin provides the language automatically."
+msgstr ""
+
+msgid "Important: linking translations does not copy, synchronize, or overwrite colors, color codes, attributes, imports, or display settings."
+msgstr ""
+
+msgid "Translation set ID:"
+msgstr ""
+
+msgid "Available translations"
+msgstr ""
+
+msgid "Current language"
 msgstr ""
 
