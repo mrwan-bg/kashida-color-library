@@ -2,6 +2,21 @@
 
 All notable changes to Kashida Color Library are documented here.
 
+## [2.8.0] - 2026-12-14
+
+### Improved
+- Refined frontend typography, text hierarchy, button styling, and component spacing.
+- Improved circular color-card spacing and rectangular-card copy icon alignment.
+- Strengthened frontend CSS isolation to reduce conflicts with global theme styles.
+- Improved responsive presentation and RTL/LTR behavior.
+- Improved translation handling while preserving WPML and Polylang integration.
+- Refined database query handling and frontend stylesheet cache versioning.
+
+### Compatibility and maintenance
+- Preserved existing catalog data, shortcodes, and core plugin workflows.
+- Kept the Color Library standalone; the public read-only REST API remains optional.
+- Updated release documentation and plugin metadata for version 2.8.0.
+
 ## [2.7.0] - 2026-11-23
 
 ### Added
