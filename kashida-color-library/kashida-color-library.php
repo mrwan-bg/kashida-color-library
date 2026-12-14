@@ -1838,7 +1838,7 @@ function kashida_colors_showcase_parse_xlsx($path){
 }
 
 function kashida_colors_showcase_normalize_rows($rows){
-    if(empty($rows) || !is_array($rows) || !isset($rows[0]) || !is_array($rows[0])) return [];
+    if(empty($rows) || !is_array($rows) || !isset($rows[0]) || !is_array($rows[0])) return kashida_colors_showcase_import_error('headers',kashida_colors_showcase_t('security_headers','The table must contain at least the name and hex columns.'));
     $head=[];
     foreach($rows[0] as $index=>$value){
         $key=sanitize_key(trim((string)$value));
