@@ -1,0 +1,971 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Kashida Color Library 2.8.0\n"
+"Language: ar\n"
+"Language-Team: Arabic\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"X-Domain: kashida-color-library\n"
+
+msgid "Color Groups"
+msgstr "مجموعات الألوان"
+
+msgid "Color Group"
+msgstr "مجموعة ألوان"
+
+msgid "Add Group"
+msgstr "إضافة مجموعة"
+
+msgid "Add New Group"
+msgstr "إضافة مجموعة جديدة"
+
+msgid "Edit Group"
+msgstr "تعديل المجموعة"
+
+msgid "New Group"
+msgstr "مجموعة جديدة"
+
+msgid "View Group"
+msgstr "عرض المجموعة"
+
+msgid "Search Groups"
+msgstr "البحث في المجموعات"
+
+msgid "No groups found"
+msgstr "لم يتم العثور على مجموعات"
+
+msgid "Group Code"
+msgstr "رمز المجموعة"
+
+msgid "Shortcode"
+msgstr "الرمز المختصر"
+
+msgid "View"
+msgstr "عرض"
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "Copied"
+msgstr "تم النسخ"
+
+msgid "Color Group Preview"
+msgstr "معاينة مجموعة الألوان"
+
+msgid "You are not allowed to view this page."
+msgstr "ليس لديك صلاحية لعرض هذه الصفحة."
+
+msgid "Group not found."
+msgstr "لم يتم العثور على المجموعة."
+
+msgid "You are not allowed to view this group."
+msgstr "ليس لديك صلاحية لعرض هذه المجموعة."
+
+msgid "View Group: "
+msgstr "عرض المجموعة: "
+
+msgid "Preview the colors as they will appear on the website."
+msgstr "معاينة الألوان كما ستظهر على الموقع."
+
+msgid "Help"
+msgstr "المساعدة"
+
+msgid "There are no colors in this group yet."
+msgstr "لا توجد ألوان في هذه المجموعة حتى الآن."
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Kashida Color Library — Settings"
+msgstr "إعدادات مكتبة كشيدة للألوان"
+
+msgid "No operational settings are currently required. Use the Help page to manage color groups, imports, and the Shortcode."
+msgstr "لا توجد إعدادات تشغيلية مطلوبة حاليًا. استخدم صفحة المساعدة لإدارة مجموعات الألوان والاستيراد والرموز المختصرة."
+
+msgid "Open Help"
+msgstr "فتح المساعدة"
+
+msgid "Plugin Information"
+msgstr "معلومات الإضافة"
+
+msgid "Kashida Color Library"
+msgstr "مكتبة كشيدة للألوان"
+
+msgid "Plugin Name"
+msgstr "اسم الإضافة"
+
+msgid "Version"
+msgstr "الإصدار"
+
+msgid "Author"
+msgstr "المؤلف"
+
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+msgid "Kashida Color Library Help"
+msgstr "مساعدة مكتبة كشيدة للألوان"
+
+msgid "Guide to managing color groups, entering and importing color data, defining a custom attribute for each group, preparing the color table, and using the Shortcode to display colors on your website."
+msgstr "دليل لإدارة مجموعات الألوان وإدخال بياناتها واستيرادها، وتحديد سمة مخصصة لكل مجموعة، وتجهيز جدول الألوان، واستخدام الرمز المختصر لعرض الألوان على موقعك."
+
+msgid "1. Create a Group"
+msgstr "1. إنشاء مجموعة"
+
+msgid "Open Kashida Color Library → Add Group."
+msgstr "افتح مكتبة كشيدة للألوان ← إضافة مجموعة."
+
+msgid "Enter the group name and optionally add a description and featured image."
+msgstr "أدخل اسم المجموعة، ويمكنك إضافة وصف وصورة مميزة اختياريًا."
+
+msgid "Save the group; a fixed code such as KCS-0001 will be generated automatically."
+msgstr "احفظ المجموعة؛ وسيُنشأ رمز ثابت مثل KCS-0001 تلقائيًا."
+
+msgid "The group code does not depend on the group name and does not change when the name changes. It is used in the Shortcode and URL."
+msgstr "لا يعتمد رمز المجموعة على اسمها ولا يتغير عند تعديل الاسم. ويُستخدم في الرمز المختصر والرابط."
+
+msgid "2. Add Colors Manually"
+msgstr "2. إضافة الألوان يدويًا"
+
+msgid "Open the required group."
+msgstr "افتح المجموعة المطلوبة."
+
+msgid "In the Color Group box, click Add New Color."
+msgstr "في مربع مجموعة الألوان، انقر على إضافة لون جديد."
+
+msgid "Enter the color name, code, HEX value, optional attribute value, and sample image if needed."
+msgstr "أدخل اسم اللون ورمزه وقيمة HEX وقيمة السمة الاختيارية وصورة العينة عند الحاجة."
+
+msgid "Save the group."
+msgstr "احفظ المجموعة."
+
+msgid "3. Import Colors and Supporting Files"
+msgstr "3. استيراد الألوان والملفات المرفقة"
+
+msgid "Colors can be imported from CSV or XLSX, and ZIP can be used when sample images need to be included with the data file."
+msgstr "يمكن استيراد الألوان من CSV أو XLSX، واستخدام ZIP عند الحاجة إلى تضمين صور العينات مع ملف البيانات."
+
+msgid "Column"
+msgstr "العمود"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "Description"
+msgstr "الوصف"
+
+msgid "Example"
+msgstr "مثال"
+
+msgid "Attribute values"
+msgstr "قيم السمة"
+
+msgid "When using ZIP, place a CSV or XLSX file inside the archive. PNG/JPG/WebP/GIF images can be placed at the same level. The plugin matches image names to the color name or color code."
+msgstr "عند استخدام ZIP، ضع ملف CSV أو XLSX داخل الأرشيف. ويمكن وضع صور PNG/JPG/WebP/GIF في المستوى نفسه. تطابق الإضافة أسماء الصور مع اسم اللون أو رمزه."
+
+msgid "Download CSV Template"
+msgstr "تنزيل قالب CSV"
+
+msgid "Download XLSX Template"
+msgstr "تنزيل قالب XLSX"
+
+msgid "Download ZIP Template with Images"
+msgstr "تنزيل قالب ZIP مع الصور"
+
+msgid "4. Prepare the Color Table"
+msgstr "4. تجهيز جدول الألوان"
+
+msgid "The first row must contain column headers, and each following row represents one color. Do not merge cells or add extra headings above the first row."
+msgstr "يجب أن يحتوي الصف الأول على عناوين الأعمدة، ويمثل كل صف تالٍ لونًا واحدًا. لا تدمج الخلايا ولا تضف عناوين فوق الصف الأول."
+
+msgid "In CSV, use commas as the column separator. In XLSX, the first worksheet is used. HEX values must be valid, and sample_image may be left empty when no image is available."
+msgstr "في CSV، استخدم الفواصل للفصل بين الأعمدة. وفي XLSX، تُستخدم ورقة العمل الأولى. يجب أن تكون قيم HEX صحيحة، ويمكن ترك sample_image فارغًا عند عدم توفر صورة."
+
+msgid "5. Shortcode"
+msgstr "5. الرمز المختصر"
+
+msgid "Copy the Shortcode from the Shortcode column in the groups table or from the group settings, then paste it into a page or post."
+msgstr "انسخ الرمز المختصر من عمود Shortcode في جدول المجموعات أو من إعدادات المجموعة، ثم ألصقه في صفحة أو تدوينة."
+
+msgid "Shortcode Options"
+msgstr "خيارات الرمز المختصر"
+
+msgid "Attribute"
+msgstr "السمة"
+
+msgid "Default Value"
+msgstr "القيمة الافتراضية"
+
+msgid "Function"
+msgstr "الوظيفة"
+
+msgid "6. Find a Nearby Color"
+msgstr "6. العثور على لون قريب"
+
+msgid "When search is enabled, the color wheel is displayed. Choose a color from the wheel and click Find Nearest. The plugin displays the nearest colors in the same color family, ordered by proximity."
+msgstr "عند تفعيل البحث، تظهر عجلة الألوان. اختر لونًا من العجلة وانقر على «العثور على الأقرب». ستعرض الإضافة أقرب الألوان من العائلة اللونية نفسها مرتبة حسب درجة التقارب."
+
+msgid "The color-wheel search is independent of text search. Clear the selected color to return to all results."
+msgstr "البحث باستخدام عجلة الألوان مستقل عن البحث النصي. امسح اللون المحدد للعودة إلى جميع النتائج."
+
+msgid "7. Display Features"
+msgstr "7. ميزات العرض"
+
+msgid "Search by name, code, or HEX."
+msgstr "البحث بالاسم أو الرمز أو HEX."
+
+msgid "Filter by the group attribute when an attribute is configured."
+msgstr "التصفية حسب سمة المجموعة عند إعداد سمة."
+
+msgid "Similar colors."
+msgstr "الألوان المتشابهة."
+
+msgid "Select multiple colors, then copy, print, or share them."
+msgstr "حدد عدة ألوان، ثم انسخها أو اطبعها أو شاركها."
+
+msgid "8. Translation with Polylang"
+msgstr "8. الترجمة باستخدام Polylang"
+
+msgid "All interface strings are prepared for translation with Polylang. You can translate each label, button, field, and message from Languages → String translations."
+msgstr "نصوص الواجهة مهيأة للترجمة باستخدام Polylang. يمكنك ترجمة كل تسمية وزر وحقل ورسالة من اللغات ← ترجمة السلاسل النصية."
+
+msgid "9. Common Errors"
+msgstr "9. الأخطاء الشائعة"
+
+msgid "Group not found: make sure you are using the correct group code, such as KCS-0001."
+msgstr "لم يتم العثور على المجموعة: تأكد من استخدام رمز المجموعة الصحيح، مثل KCS-0001."
+
+msgid "The import contains no valid colors: check name and hex in the file."
+msgstr "لا يحتوي الاستيراد على ألوان صالحة: تحقق من حقلي name وhex في الملف."
+
+msgid "ZIP images do not appear: make sure the image filename matches the color name or code and uses a supported extension."
+msgstr "صور ZIP لا تظهر: تأكد من أن اسم ملف الصورة يطابق اسم اللون أو رمزه وأن امتداده مدعوم."
+
+msgid "Do not use the group name in the Shortcode; use the group code."
+msgstr "لا تستخدم اسم المجموعة في الرمز المختصر؛ استخدم رمز المجموعة."
+
+msgid "Activate Group"
+msgstr "تفعيل المجموعة"
+
+msgid "This code is fixed and does not change when the group name changes."
+msgstr "هذا الرمز ثابت ولا يتغير عند تغيير اسم المجموعة."
+
+msgid "CSV or XLSX. Columns: name, code, hex, attribute, attribute_label, sample_image."
+msgstr "CSV أو XLSX. الأعمدة: name, code, hex, attribute, attribute_label, sample_image."
+
+msgid "sample_image: optional image URL. A filename can also be matched when importing ZIP."
+msgstr "sample_image: رابط صورة اختياري. ويمكن أيضًا مطابقة اسم الملف عند استيراد ZIP."
+
+msgid "Choose CSV, XLSX, or ZIP"
+msgstr "اختر CSV أو XLSX أو ZIP"
+
+msgid "Import Colors"
+msgstr "استيراد الألوان"
+
+msgid "Importing…"
+msgstr "جارٍ الاستيراد…"
+
+msgid "Imported"
+msgstr "تم الاستيراد"
+
+msgid "colors. The page will refresh…"
+msgstr "لونًا. سيتم تحديث الصفحة…"
+
+msgid "Import failed"
+msgstr "فشل الاستيراد"
+
+msgid "Color"
+msgstr "اللون"
+
+msgid "Color Name"
+msgstr "اسم اللون"
+
+msgid "Color Code"
+msgstr "رمز اللون"
+
+msgid "Attribute Name"
+msgstr "اسم السمة"
+
+msgid "Attribute Options"
+msgstr "خيارات السمة"
+
+msgid "Define the values you want to offer when entering colors. You can add or remove options at any time."
+msgstr "حدد القيم التي تريد إتاحتها عند إدخال الألوان. يمكنك إضافة الخيارات أو إزالتها في أي وقت."
+
+msgid "For example, use Surface with Gloss, Satin, and Matte; Material with Cotton, Linen, and Silk; or Texture with Smooth and Brushed. The feature is not limited to paint or finishing types."
+msgstr "على سبيل المثال، استخدم «السطح» مع لامع ونصف لامع ومطفي؛ أو «الخامة» مع القطن والكتان والحرير؛ أو «الملمس» مع ناعم وممشط. لا تقتصر الميزة على الدهانات أو أنواع التشطيب."
+
+msgid "No Attribute"
+msgstr "بدون سمة"
+
+msgid "Add Option"
+msgstr "إضافة خيار"
+
+msgid "Remove"
+msgstr "إزالة"
+
+msgid "e.g. Surface, Material, Texture"
+msgstr "مثال: السطح، الخامة، الملمس"
+
+msgid "e.g. Matte, Gloss, Cotton"
+msgstr "مثال: مطفي، لامع، قطن"
+
+msgid "Attribute Label"
+msgstr "تسمية السمة"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Upload Sample Image"
+msgstr "رفع صورة عينة"
+
+msgid "Remove Image"
+msgstr "إزالة الصورة"
+
+msgid "Choose Sample Image"
+msgstr "اختيار صورة عينة"
+
+msgid "Select"
+msgstr "تحديد"
+
+msgid "Add New Color"
+msgstr "إضافة لون جديد"
+
+msgid "Color Group Colors"
+msgstr "ألوان مجموعة الألوان"
+
+msgid "Group Settings"
+msgstr "إعدادات المجموعة"
+
+msgid "10. Security and Import Limits"
+msgstr "10. الأمان وحدود الاستيراد"
+
+msgid "Imports are secured with permission and file validation. Current limits: CSV up to 5MB, XLSX up to 10MB, ZIP up to 25MB, up to 10,000 colors, image validation, unsafe ZIP path protection, and abnormal compression-ratio protection."
+msgstr "تخضع عمليات الاستيراد للتحقق من الصلاحيات والملفات. الحدود الحالية: CSV حتى 5 ميجابايت، وXLSX حتى 10 ميجابايت، وZIP حتى 25 ميجابايت، وبحد أقصى 10,000 لون، مع التحقق من الصور ومسارات ZIP ونسب الضغط غير الطبيعية."
+
+msgid "Import requires permission to edit the group itself."
+msgstr "يتطلب الاستيراد صلاحية تعديل المجموعة نفسها."
+
+msgid "Unsupported extensions and files whose content does not match their extension are rejected."
+msgstr "تُرفض الامتدادات غير المدعومة والملفات التي لا يتطابق محتواها مع امتدادها."
+
+msgid "ZIP files are checked for unsafe paths, oversized files, and abnormal compression ratios."
+msgstr "يتم فحص ملفات ZIP بحثًا عن المسارات غير الآمنة والملفات كبيرة الحجم ونسب الضغط غير الطبيعية."
+
+msgid "Image files are validated to ensure they are real supported images."
+msgstr "يتم التحقق من أن الملفات صور حقيقية وذات تنسيق مدعوم."
+
+msgid "Color data is sanitized and validated before saving."
+msgstr "تُنقّى بيانات الألوان ويُتحقق من صحتها قبل الحفظ."
+
+msgid "You are not allowed to perform this import."
+msgstr "ليس لديك صلاحية لتنفيذ عملية الاستيراد هذه."
+
+msgid "You are not allowed to edit this group."
+msgstr "ليس لديك صلاحية لتعديل هذه المجموعة."
+
+msgid "No file was selected."
+msgstr "لم يتم اختيار ملف."
+
+msgid "The import file is invalid."
+msgstr "ملف الاستيراد غير صالح."
+
+msgid "The import file upload failed."
+msgstr "فشل رفع ملف الاستيراد."
+
+msgid "The import file source is invalid."
+msgstr "مصدر ملف الاستيراد غير صالح."
+
+msgid "Only CSV, XLSX, or ZIP files are supported."
+msgstr "الملفات المدعومة هي CSV وXLSX وZIP فقط."
+
+msgid "The import file exceeds the allowed size."
+msgstr "يتجاوز ملف الاستيراد الحجم المسموح به."
+
+msgid "The file type does not match its extension."
+msgstr "نوع الملف لا يتطابق مع امتداده."
+
+msgid "ZipArchive is not available on the server."
+msgstr "امتداد ZipArchive غير متاح على الخادم."
+
+msgid "The ZIP file could not be opened."
+msgstr "تعذر فتح ملف ZIP."
+
+msgid "The ZIP contains an unsafe file path."
+msgstr "يحتوي ZIP على مسار ملف غير آمن."
+
+msgid "The uncompressed ZIP size exceeds the allowed limit."
+msgstr "يتجاوز الحجم بعد فك ضغط ZIP الحد المسموح."
+
+msgid "The ZIP was rejected because of an abnormal compression ratio."
+msgstr "تم رفض ZIP بسبب نسبة ضغط غير طبيعية."
+
+msgid "The number of files inside the ZIP exceeds the allowed limit."
+msgstr "يتجاوز عدد الملفات داخل ZIP الحد المسموح."
+
+msgid "A file inside the ZIP exceeds the allowed size."
+msgstr "يتجاوز أحد الملفات داخل ZIP الحجم المسموح."
+
+msgid "The table must contain at least the name and hex columns."
+msgstr "يجب أن يحتوي الجدول على الأقل على العمودين name وhex."
+
+msgid "The number of rows exceeds the allowed limit."
+msgstr "يتجاوز عدد الصفوف الحد المسموح."
+
+msgid "The number of columns exceeds the allowed limit."
+msgstr "يتجاوز عدد الأعمدة الحد المسموح."
+
+msgid "A cell is larger than the allowed size."
+msgstr "يتجاوز حجم إحدى الخلايا الحد المسموح."
+
+msgid "The number of colors exceeds the allowed limit."
+msgstr "يتجاوز عدد الألوان الحد المسموح."
+
+msgid "The number of images inside the ZIP exceeds the allowed limit."
+msgstr "يتجاوز عدد الصور داخل ZIP الحد المسموح."
+
+msgid "A file inside the ZIP is not a supported image."
+msgstr "أحد الملفات داخل ZIP ليس صورة مدعومة."
+
+msgid "An image inside the ZIP exceeds the allowed size."
+msgstr "تتجاوز إحدى الصور داخل ZIP الحجم المسموح."
+
+msgid "A ZIP image could not be read."
+msgstr "تعذرت قراءة صورة داخل ZIP."
+
+msgid "The image type could not be verified."
+msgstr "تعذر التحقق من نوع الصورة."
+
+msgid "The first worksheet could not be found."
+msgstr "تعذر العثور على ورقة العمل الأولى."
+
+msgid "The XLSX worksheet exceeds the allowed size."
+msgstr "يتجاوز حجم ورقة عمل XLSX الحد المسموح."
+
+msgid "The number of strings inside the XLSX exceeds the allowed limit."
+msgstr "يتجاوز عدد النصوص داخل XLSX الحد المسموح."
+
+msgid "The XLSX file could not be read."
+msgstr "تعذرت قراءة ملف XLSX."
+
+msgid "The data file could not be safely extracted."
+msgstr "تعذر استخراج ملف البيانات بأمان."
+
+msgid "No safe CSV or XLSX file was found inside the ZIP."
+msgstr "لم يتم العثور داخل ZIP على ملف CSV أو XLSX آمن."
+
+msgid "The data file inside the ZIP exceeds the allowed size."
+msgstr "يتجاوز ملف البيانات داخل ZIP الحجم المسموح."
+
+msgid "The ZIP file could not be safely prepared."
+msgstr "تعذر تجهيز ملف ZIP بأمان."
+
+msgid "No valid colors were found."
+msgstr "لم يتم العثور على ألوان صالحة."
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Unable to open CSV."
+msgstr "تعذر فتح CSV."
+
+msgid "Invalid group."
+msgstr "المجموعة غير صالحة."
+
+msgid "Selected"
+msgstr "محدد"
+
+msgid "Selected color"
+msgstr "اللون المحدد"
+
+msgid "Selected colors"
+msgstr "الألوان المحددة"
+
+msgid "Show Selected"
+msgstr "عرض المحدد"
+
+msgid "Search by color name or code…"
+msgstr "ابحث باسم اللون أو رمزه…"
+
+msgid "All Attributes"
+msgstr "كل السمات"
+
+msgid "Similar Colors"
+msgstr "الألوان المتشابهة"
+
+msgid "Select some colors first."
+msgstr "حدد بعض الألوان أولًا."
+
+msgid "Print"
+msgstr "طباعة"
+
+msgid "Share"
+msgstr "مشاركة"
+
+msgid "No matching results."
+msgstr "لا توجد نتائج مطابقة."
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Selected Colors"
+msgstr "الألوان المحددة"
+
+msgid "Similar colors to"
+msgstr "ألوان مشابهة لـ"
+
+msgid "Color Wheel"
+msgstr "عجلة الألوان"
+
+msgid "Color Palette"
+msgstr "لوحة الألوان"
+
+msgid "Choose a Color"
+msgstr "اختر لونًا"
+
+msgid "Find Nearest"
+msgstr "العثور على الأقرب"
+
+msgid "Clear Color"
+msgstr "مسح اللون"
+
+msgid "Nearest Colors"
+msgstr "الألوان الأقرب"
+
+msgid "Choose a color from the wheel to display the nearest colors in the same color family."
+msgstr "اختر لونًا من العجلة لعرض أقرب الألوان من العائلة اللونية نفسها."
+
+msgid "No nearby colors were found in this color family."
+msgstr "لم يتم العثور على ألوان قريبة ضمن هذه العائلة اللونية."
+
+msgid "Copy Color"
+msgstr "نسخ اللون"
+
+msgid "Please select a group."
+msgstr "يرجى اختيار مجموعة."
+
+msgid "Slug URL"
+msgstr "رابط Slug"
+
+msgid "attribute: any value you choose. attribute_label: optional label for the attribute, such as Surface, Material, or Finish."
+msgstr "attribute: أي قيمة تختارها. attribute_label: تسمية اختيارية للسمة مثل السطح أو الخامة أو التشطيب."
+
+msgid "HEX"
+msgstr "HEX"
+
+msgid "Shortcode Generator"
+msgstr "منشئ الرمز المختصر"
+
+msgid "Generate a responsive shortcode for one or more color groups."
+msgstr "أنشئ رمزًا مختصرًا متجاوبًا لمجموعة ألوان واحدة أو أكثر."
+
+msgid "Select Color Groups"
+msgstr "اختر مجموعات الألوان"
+
+msgid "Desktop Columns"
+msgstr "أعمدة سطح المكتب"
+
+msgid "Tablet Columns"
+msgstr "أعمدة الجهاز اللوحي"
+
+msgid "Mobile Columns"
+msgstr "أعمدة الهاتف"
+
+msgid "Generated Shortcode"
+msgstr "الرمز المختصر المُنشأ"
+
+msgid "Copy Shortcode"
+msgstr "نسخ الرمز المختصر"
+
+msgid "Shortcode copied."
+msgstr "تم نسخ الرمز المختصر."
+
+msgid "Responsive Columns"
+msgstr "الأعمدة المتجاوبة"
+
+msgid "Choose one or more groups. Their colors will appear together in the selected order."
+msgstr "اختر مجموعة واحدة أو أكثر. ستظهر ألوانها معًا حسب الترتيب المحدد."
+
+msgid "View on Site"
+msgstr "عرض على الموقع"
+
+msgid "Open Group"
+msgstr "فتح المجموعة"
+
+msgid "Browse this color collection on the website."
+msgstr "تصفح مجموعة الألوان هذه على الموقع."
+
+msgid "Please select at least one color group."
+msgstr "يرجى اختيار مجموعة ألوان واحدة على الأقل."
+
+msgid "Show Group Title"
+msgstr "إظهار عنوان المجموعة"
+
+msgid "Color Group Page"
+msgstr "صفحة مجموعة الألوان"
+
+msgid "Color group page not found."
+msgstr "لم يتم العثور على صفحة مجموعة الألوان."
+
+msgid "Group URL"
+msgstr "رابط المجموعة"
+
+msgid "Sort"
+msgstr "ترتيب"
+
+msgid "Name A–Z"
+msgstr "الاسم من أ إلى ي"
+
+msgid "Name Z–A"
+msgstr "الاسم من ي إلى أ"
+
+msgid "Code A–Z"
+msgstr "الرمز تصاعديًا"
+
+msgid "Copy HEX"
+msgstr "نسخ HEX"
+
+msgid "Copy RGB"
+msgstr "نسخ RGB"
+
+msgid "RGB"
+msgstr "RGB"
+
+msgid "HSL"
+msgstr "HSL"
+
+msgid "Show Color Name"
+msgstr "إظهار اسم اللون"
+
+msgid "Show Color Code"
+msgstr "إظهار رمز اللون"
+
+msgid "Show HEX"
+msgstr "إظهار HEX"
+
+msgid "Show RGB"
+msgstr "إظهار RGB"
+
+msgid "Show HSL"
+msgstr "إظهار HSL"
+
+msgid "Show Attribute"
+msgstr "إظهار السمة"
+
+msgid "Show Sample Image"
+msgstr "إظهار صورة العينة"
+
+msgid "Display Options"
+msgstr "خيارات العرض"
+
+msgid "Group Display Columns"
+msgstr "أعمدة عرض المجموعة"
+
+msgid "Export"
+msgstr "تصدير"
+
+msgid "Export CSV"
+msgstr "تصدير CSV"
+
+msgid "Export XLSX"
+msgstr "تصدير XLSX"
+
+msgid "Duplicate"
+msgstr "نسخ"
+
+msgid "Duplicate Group"
+msgstr "نسخ المجموعة"
+
+msgid "Group duplicated as a draft."
+msgstr "تم نسخ المجموعة كمسودة."
+
+msgid "Preview Import"
+msgstr "معاينة الاستيراد"
+
+msgid "Import Preview"
+msgstr "معاينة الاستيراد"
+
+msgid "Review the file before importing it."
+msgstr "راجع الملف قبل استيراده."
+
+msgid "Valid colors"
+msgstr "الألوان الصالحة"
+
+msgid "Duplicate rows"
+msgstr "الصفوف المكررة"
+
+msgid "Existing codes"
+msgstr "الرموز الموجودة"
+
+msgid "Import Mode"
+msgstr "وضع الاستيراد"
+
+msgid "Replace all existing colors"
+msgstr "استبدال جميع الألوان الحالية"
+
+msgid "Append and skip existing codes"
+msgstr "إضافة الألوان وتجاهل الرموز الموجودة"
+
+msgid "Append and update existing codes"
+msgstr "إضافة الألوان وتحديث الرموز الموجودة"
+
+msgid "Preview"
+msgstr "معاينة"
+
+msgid "Confirm Import"
+msgstr "تأكيد الاستيراد"
+
+msgid "Unable to preview the import."
+msgstr "تعذرت معاينة الاستيراد."
+
+msgid "Please choose a file first."
+msgstr "يرجى اختيار ملف أولًا."
+
+msgid "Show HEX by default"
+msgstr "إظهار HEX افتراضيًا"
+
+msgid "Set the default responsive columns for this group. Shortcode values override these defaults."
+msgstr "حدد الأعمدة المتجاوبة الافتراضية لهذه المجموعة. وتتجاوز قيم الرمز المختصر هذه الإعدادات."
+
+msgid "Choose which color information appears on the website for this group."
+msgstr "اختر معلومات الألوان التي ستظهر على الموقع لهذه المجموعة."
+
+msgid "6. Display, Search, Sort, and Export"
+msgstr "6. العرض والبحث والترتيب والتصدير"
+
+msgid "Each group can define its responsive columns and choose which color fields are shown. Website visitors can search and sort colors, and administrators can export a group as CSV or XLSX."
+msgstr "يمكن لكل مجموعة تحديد أعمدتها المتجاوبة واختيار حقول الألوان المعروضة. ويمكن للزوار البحث عن الألوان وترتيبها، كما يمكن للمسؤولين تصدير المجموعة بصيغة CSV أو XLSX."
+
+msgid "Export a group from the group editor using Export CSV or Export XLSX. The exported columns are compatible with the import template."
+msgstr "صدّر المجموعة من محررها باستخدام «تصدير CSV» أو «تصدير XLSX». تتوافق أعمدة الملف المُصدّر مع قالب الاستيراد."
+
+msgid "Choose Preview Import first. The plugin validates the file and reports valid rows, duplicates, and codes already present in the group before you confirm the import."
+msgstr "اختر «معاينة الاستيراد» أولًا. تتحقق الإضافة من الملف وتعرض الصفوف الصالحة والتكرارات والرموز الموجودة مسبقًا في المجموعة قبل تأكيد الاستيراد."
+
+msgid "Replace all removes the current color list. Append and skip keeps existing codes unchanged. Append and update replaces matching codes and adds new ones."
+msgstr "يزيل خيار «استبدال الكل» قائمة الألوان الحالية. ويُبقي خيار «الإضافة والتجاهل» الرموز الموجودة كما هي. أما «الإضافة والتحديث» فيستبدل الرموز المطابقة ويضيف الرموز الجديدة."
+
+msgid "Click HEX or RGB on a color card to copy the value. RGB and HSL are calculated automatically from HEX."
+msgstr "انقر على HEX أو RGB في بطاقة اللون لنسخ القيمة. يتم حساب RGB وHSL تلقائيًا من HEX."
+
+msgid "A group stores default Desktop, Tablet, and Mobile columns. Shortcode attributes desktop, tablet, and mobile override the group defaults when provided."
+msgstr "تحفظ المجموعة إعدادات أعمدة افتراضية لسطح المكتب والجهاز اللوحي والهاتف. وتتجاوز خصائص desktop وtablet وmobile في الرمز المختصر هذه الإعدادات عند تحديدها."
+
+msgid "Search also matches RGB, HSL, and Attribute values."
+msgstr "يشمل البحث أيضًا قيم RGB وHSL والسمة."
+
+msgid "Sort by name, code, attribute, or HEX."
+msgstr "رتّب حسب الاسم أو الرمز أو السمة أو HEX."
+
+msgid "9. Import Preview and Duplicate Handling"
+msgstr "9. معاينة الاستيراد ومعالجة التكرارات"
+
+msgid "10. Translation with Polylang"
+msgstr "10. الترجمة باستخدام Polylang"
+
+msgid "11. Common Errors"
+msgstr "11. الأخطاء الشائعة"
+
+msgid "Collection Listing"
+msgstr "قائمة المجموعات"
+
+msgid "Display your published color groups as a responsive collection list."
+msgstr "اعرض مجموعات الألوان المنشورة في قائمة متجاوبة."
+
+msgid "Collection Shape"
+msgstr "شكل بطاقة المجموعة"
+
+msgid "Rectangle"
+msgstr "مستطيل"
+
+msgid "Square"
+msgstr "مربع"
+
+msgid "Circle"
+msgstr "دائرة"
+
+msgid "Compact"
+msgstr "مضغوط"
+
+msgid "Choose how each collection card is shaped in the Collection Listing shortcode. Compact uses a dense horizontal card layout."
+msgstr "اختر شكل بطاقة كل مجموعة في الرمز المختصر لقائمة المجموعات. يستخدم الشكل المضغوط تخطيطًا أفقيًا كثيفًا."
+
+msgid "Collection Options"
+msgstr "خيارات المجموعة"
+
+msgid "Color Display Shape"
+msgstr "شكل عرض اللون"
+
+msgid "Choose the default shape for color cards in this group. The Shortcode can override it."
+msgstr "اختر الشكل الافتراضي لبطاقات الألوان في هذه المجموعة. ويمكن للرمز المختصر تجاوزه."
+
+msgid "Group Shortcode Generator"
+msgstr "منشئ الرمز المختصر للمجموعة"
+
+msgid "Generate a shortcode for this group and choose the color shape and responsive columns."
+msgstr "أنشئ رمزًا مختصرًا لهذه المجموعة واختر شكل الألوان والأعمدة المتجاوبة."
+
+msgid "Show Color Count"
+msgstr "إظهار عدد الألوان"
+
+msgid "Show Description"
+msgstr "إظهار الوصف"
+
+msgid "Show Featured Image"
+msgstr "إظهار الصورة المميزة"
+
+msgid "Collection Shortcode"
+msgstr "الرمز المختصر للمجموعات"
+
+msgid "Published"
+msgstr "منشور"
+
+msgid "Draft"
+msgstr "مسودة"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "%s colors"
+msgstr "%s لونًا"
+
+msgid "View Collection"
+msgstr "عرض المجموعة"
+
+msgid "No published color groups are available."
+msgstr "لا توجد مجموعات ألوان منشورة."
+
+msgid "2.5. Collection Listing"
+msgstr "2.5. قائمة المجموعات"
+
+msgid "Use the Collection Listing shortcode to display published color groups. Draft groups are not shown on the public collection listing. Each collection can optionally use its featured image as a cover at the top of the card."
+msgstr "استخدم الرمز المختصر لقائمة المجموعات لعرض مجموعات الألوان المنشورة. لا تظهر المجموعات المحفوظة كمسودات في القائمة العامة. ويمكن استخدام الصورة المميزة لكل مجموعة كغلاف أعلى البطاقة."
+
+msgid "A group can use Rectangle, Square, Circle, or Compact color cards. The group setting is the default; the Shortcode can override it with shape=\"rectangle\", shape=\"square\", shape=\"circle\", or shape=\"compact\"."
+msgstr "يمكن للمجموعة استخدام بطاقات ألوان مستطيلة أو مربعة أو دائرية أو مضغوطة. يكون إعداد المجموعة هو الافتراضي، ويمكن للرمز المختصر تغييره باستخدام shape=\"rectangle\" أو shape=\"square\" أو shape=\"circle\" أو shape=\"compact\"."
+
+msgid "Group status follows the standard WordPress Draft/Published workflow. Only published groups are publicly accessible and included in Collection Listing."
+msgstr "تتبع حالة المجموعة نظام المسودة/النشر القياسي في ووردبريس. لا يمكن الوصول إلى المجموعات من الموقع العام ولا تظهر في قائمة المجموعات إلا بعد نشرها."
+
+msgid "The Collection Listing shortcode supports rectangle, square, circle, and compact card shapes."
+msgstr "يدعم الرمز المختصر لقائمة المجموعات أشكال البطاقات المستطيلة والمربعة والدائرية والمضغوطة."
+
+msgid "Group Page"
+msgstr "صفحة المجموعة"
+
+msgid "Text"
+msgstr "نص"
+
+msgid "Commercial Color Code"
+msgstr "رمز اللون التجاري"
+
+msgid "Color Value"
+msgstr "قيمة اللون"
+
+msgid "Optional value for the group attribute"
+msgstr "قيمة اختيارية لسمة المجموعة"
+
+msgid "Optional label for the attribute; the first non-empty value is used for the group"
+msgstr "تسمية اختيارية للسمة؛ تُستخدم أول قيمة غير فارغة للمجموعة"
+
+msgid "Sample image; can be matched from ZIP"
+msgstr "صورة عينة؛ يمكن مطابقتها من ملف ZIP"
+
+msgid "Image URL / Filename"
+msgstr "رابط الصورة / اسم الملف"
+
+msgid "Required"
+msgstr "مطلوب"
+
+msgid "Group defaults"
+msgstr "الإعدادات الافتراضية للمجموعة"
+
+msgid "true"
+msgstr "نعم"
+
+msgid "Show group title."
+msgstr "إظهار عنوان المجموعة."
+
+msgid "Show search and color-family search."
+msgstr "إظهار البحث والبحث حسب عائلة اللون."
+
+msgid "Show the group attribute filter when configured."
+msgstr "إظهار مرشح سمة المجموعة عند إعداده."
+
+msgid "Show sorting controls."
+msgstr "إظهار أدوات الترتيب."
+
+msgid "Show similar colors."
+msgstr "إظهار الألوان المتشابهة."
+
+msgid "One group code or comma-separated group codes."
+msgstr "رمز مجموعة واحد أو رموز مجموعات مفصولة بفواصل."
+
+msgid "Responsive columns. Explicit shortcode values override group settings."
+msgstr "الأعمدة المتجاوبة. تتجاوز قيم الرمز المختصر المحددة إعدادات المجموعة."
+
+msgid "Color card shape: rectangle, square, circle, or compact."
+msgstr "شكل بطاقة اللون: مستطيل أو مربع أو دائرة أو مضغوط."
+
+msgid "Show color name."
+msgstr "إظهار اسم اللون."
+
+msgid "Show color code."
+msgstr "إظهار رمز اللون."
+
+msgid "Show and copy HEX."
+msgstr "إظهار HEX ونسخه."
+
+msgid "Show and copy RGB calculated from HEX."
+msgstr "إظهار RGB المحسوب من HEX ونسخه."
+
+msgid "Show HSL calculated from HEX."
+msgstr "إظهار HSL المحسوب من HEX."
+
+msgid "Show the group attribute value."
+msgstr "إظهار قيمة سمة المجموعة."
+
+msgid "Show the sample image overlay."
+msgstr "إظهار صورة العينة المتراكبة."
+
+msgid "The public group page uses the color shape, responsive columns, display options, attribute filter, search, and sorting settings."
+msgstr "تستخدم صفحة المجموعة العامة إعدادات شكل اللون والأعمدة المتجاوبة وخيارات العرض ومرشح السمة والبحث والترتيب."
+
+msgid "Connect this page to translations of the same color group. Color records remain completely independent for every language."
+msgstr "اربط هذه الصفحة بترجمات مجموعة الألوان نفسها. تظل سجلات الألوان مستقلة تماماً لكل لغة."
+
+msgid "Translation group"
+msgstr "مجموعة الترجمة"
+
+msgid "This is an independent / original group"
+msgstr "هذه مجموعة مستقلة / أصلية"
+
+msgid "Group #%d"
+msgstr "المجموعة رقم %d"
+
+msgid "Choose an existing group to make this page one of its translations. Select independent/original for a separate group."
+msgstr "اختر مجموعة موجودة لجعل هذه الصفحة إحدى ترجماتها. اختر مستقل/أصلي لإنشاء مجموعة منفصلة."
+
+msgid "Page language"
+msgstr "لغة الصفحة"
+
+msgid "Use the language assigned by the multilingual plugin"
+msgstr "استخدم اللغة المحددة بواسطة إضافة تعدد اللغات"
+
+msgid "Used for language switching when no multilingual plugin provides the language automatically."
+msgstr "تُستخدم لتبديل اللغة عندما لا توفر إضافة تعدد اللغات اللغة تلقائياً."
+
+msgid "Important: linking translations does not copy, synchronize, or overwrite colors, color codes, attributes, imports, or display settings."
+msgstr "مهم: ربط الترجمات لا ينسخ الألوان أو أكوادها أو السمات أو عمليات الاستيراد أو إعدادات العرض، ولا يزامنها أو يستبدلها."
+
+msgid "Translation set ID:"
+msgstr "معرّف مجموعة الترجمة:"
+
+msgid "Available translations"
+msgstr "الترجمات المتاحة"
+
+msgid "Current language"
+msgstr "اللغة الحالية"
+
