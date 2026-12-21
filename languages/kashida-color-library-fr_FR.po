@@ -1,0 +1,975 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Kashida Color Library 2.8.0\n"
+"Language: fr_FR\n"
+"Language-Team: French\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: kashida-color-library\n"
+
+msgctxt "kcs_menu_name"
+msgid "Color Groups"
+msgstr "Groupes de couleurs"
+
+msgid "Kashida Color Library"
+msgstr "Bibliothèque de couleurs Kashida"
+
+msgid "Color Group"
+msgstr "Groupe de couleurs"
+
+msgid "Add Group"
+msgstr "Ajouter un groupe"
+
+msgid "Add New Group"
+msgstr "Ajouter un nouveau groupe"
+
+msgid "Edit Group"
+msgstr "Modifier le groupe"
+
+msgid "New Group"
+msgstr "Nouveau groupe"
+
+msgid "View Group"
+msgstr "Voir le groupe"
+
+msgid "Search Groups"
+msgstr "Rechercher des groupes"
+
+msgid "No groups found"
+msgstr "Aucun groupe trouvé"
+
+msgid "Group Code"
+msgstr "Code du groupe"
+
+msgid "Shortcode"
+msgstr "Code court"
+
+msgid "View"
+msgstr "Voir"
+
+msgid "Copy"
+msgstr "Copier"
+
+msgid "Copied"
+msgstr "Copié"
+
+msgid "Color Group Preview"
+msgstr "Aperçu du groupe de couleurs"
+
+msgid "You are not allowed to view this page."
+msgstr "Vous n’êtes pas autorisé à consulter cette page."
+
+msgid "Group not found."
+msgstr "Groupe introuvable."
+
+msgid "You are not allowed to view this group."
+msgstr "Vous n’êtes pas autorisé à consulter ce groupe."
+
+msgid "View Group: "
+msgstr "Voir le groupe : "
+
+msgid "Preview the colors as they will appear on the website."
+msgstr "Prévisualisez les couleurs telles qu’elles apparaîtront sur le site."
+
+msgid "Help"
+msgstr "Aide"
+
+msgid "There are no colors in this group yet."
+msgstr "Ce groupe ne contient encore aucune couleur."
+
+msgid "Settings"
+msgstr "Réglages"
+
+msgid "Kashida Color Library — Settings"
+msgstr "Bibliothèque de couleurs Kashida — Réglages"
+
+msgid "No operational settings are currently required. Use the Help page to manage color groups, imports, and the Shortcode."
+msgstr "Aucun réglage opérationnel n’est actuellement nécessaire. Utilisez la page d’aide pour gérer les groupes de couleurs, les imports et le code court."
+
+msgid "Open Help"
+msgstr "Ouvrir l’aide"
+
+msgid "Plugin Information"
+msgstr "Informations sur l’extension"
+
+msgid "Kashida Color Library"
+msgstr "Bibliothèque de couleurs Kashida"
+
+msgid "Plugin Name"
+msgstr "Nom de l’extension"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Author"
+msgstr "Auteur"
+
+msgid "Website"
+msgstr "Site web"
+
+msgid "Kashida Color Library Help"
+msgstr "Aide de la Bibliothèque de couleurs Kashida"
+
+msgid "Guide to managing color groups, entering and importing color data, defining a custom attribute for each group, preparing the color table, and using the Shortcode to display colors on your website."
+msgstr "Guide de gestion des groupes de couleurs, de saisie et d’importation des données, de définition d’un attribut personnalisé pour chaque groupe, de préparation du tableau des couleurs et d’utilisation du code court pour afficher les couleurs sur votre site."
+
+msgid "1. Create a Group"
+msgstr "1. Créer un groupe"
+
+msgid "Open Kashida Color Library → Add Group."
+msgstr "Ouvrez Bibliothèque de couleurs Kashida → Ajouter un groupe."
+
+msgid "Enter the group name and optionally add a description and featured image."
+msgstr "Saisissez le nom du groupe et ajoutez éventuellement une description et une image mise en avant."
+
+msgid "Save the group; a fixed code such as KCS-0001 will be generated automatically."
+msgstr "Enregistrez le groupe ; un code fixe tel que KCS-0001 sera généré automatiquement."
+
+msgid "The group code does not depend on the group name and does not change when the name changes. It is used in the Shortcode and URL."
+msgstr "Le code du groupe est indépendant de son nom et ne change pas lorsque celui-ci est modifié. Il est utilisé dans le code court et l’URL."
+
+msgid "2. Add Colors Manually"
+msgstr "2. Ajouter des couleurs manuellement"
+
+msgid "Open the required group."
+msgstr "Ouvrez le groupe souhaité."
+
+msgid "In the Color Group box, click Add New Color."
+msgstr "Dans le bloc Groupe de couleurs, cliquez sur Ajouter une nouvelle couleur."
+
+msgid "Enter the color name, code, HEX value, optional attribute value, and sample image if needed."
+msgstr "Saisissez le nom et le code de la couleur, sa valeur HEX, éventuellement la valeur de l’attribut et une image d’échantillon."
+
+msgid "Save the group."
+msgstr "Enregistrez le groupe."
+
+msgid "3. Import Colors and Supporting Files"
+msgstr "3. Importer des couleurs et des fichiers associés"
+
+msgid "Colors can be imported from CSV or XLSX, and ZIP can be used when sample images need to be included with the data file."
+msgstr "Les couleurs peuvent être importées depuis un fichier CSV ou XLSX. Un fichier ZIP peut être utilisé lorsque les images d’échantillon doivent accompagner le fichier de données."
+
+msgid "Column"
+msgstr "Colonne"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Example"
+msgstr "Exemple"
+
+msgid "Attribute values"
+msgstr "Valeurs des attributs"
+
+msgid "When using ZIP, place a CSV or XLSX file inside the archive. PNG/JPG/WebP/GIF images can be placed at the same level. The plugin matches image names to the color name or color code."
+msgstr "Avec un fichier ZIP, placez un fichier CSV ou XLSX dans l’archive. Les images PNG/JPG/WebP/GIF peuvent être placées au même niveau. L’extension associe les noms des images au nom ou au code de la couleur."
+
+msgid "Download CSV Template"
+msgstr "Télécharger le modèle CSV"
+
+msgid "Download XLSX Template"
+msgstr "Télécharger le modèle XLSX"
+
+msgid "Download ZIP Template with Images"
+msgstr "Télécharger le modèle ZIP avec images"
+
+msgid "4. Prepare the Color Table"
+msgstr "4. Préparer le tableau des couleurs"
+
+msgid "The first row must contain column headers, and each following row represents one color. Do not merge cells or add extra headings above the first row."
+msgstr "La première ligne doit contenir les en-têtes de colonnes et chaque ligne suivante doit représenter une couleur. Ne fusionnez pas les cellules et n’ajoutez pas de titres au-dessus de la première ligne."
+
+msgid "In CSV, use commas as the column separator. In XLSX, the first worksheet is used. HEX values must be valid, and sample_image may be left empty when no image is available."
+msgstr "Dans un fichier CSV, utilisez des virgules comme séparateurs de colonnes. Dans un fichier XLSX, la première feuille est utilisée. Les valeurs HEX doivent être valides ; le champ sample_image peut rester vide si aucune image n’est disponible."
+
+msgid "5. Shortcode"
+msgstr "5. Code court"
+
+msgid "Copy the Shortcode from the Shortcode column in the groups table or from the group settings, then paste it into a page or post."
+msgstr "Copiez le code court depuis la colonne correspondante du tableau des groupes ou depuis les réglages du groupe, puis collez-le dans une page ou un article."
+
+msgid "Shortcode Options"
+msgstr "Options du code court"
+
+msgid "Attribute"
+msgstr "Attribut"
+
+msgid "Default Value"
+msgstr "Valeur par défaut"
+
+msgid "Function"
+msgstr "Fonction"
+
+msgid "6. Find a Nearby Color"
+msgstr "6. Trouver une couleur proche"
+
+msgid "When search is enabled, the color wheel is displayed. Choose a color from the wheel and click Find Nearest. The plugin displays the nearest colors in the same color family, ordered by proximity."
+msgstr "Lorsque la recherche est activée, la roue chromatique s’affiche. Choisissez une couleur sur la roue et cliquez sur Trouver la plus proche. L’extension affiche les couleurs les plus proches de la même famille, classées par proximité."
+
+msgid "The color-wheel search is independent of text search. Clear the selected color to return to all results."
+msgstr "La recherche par roue chromatique est indépendante de la recherche textuelle. Effacez la couleur sélectionnée pour revenir à tous les résultats."
+
+msgid "7. Display Features"
+msgstr "7. Fonctionnalités d’affichage"
+
+msgid "Search by name, code, or HEX."
+msgstr "Rechercher par nom, code ou valeur HEX."
+
+msgid "Filter by the group attribute when an attribute is configured."
+msgstr "Filtrer selon l’attribut du groupe lorsqu’un attribut est configuré."
+
+msgid "Similar colors."
+msgstr "Couleurs similaires."
+
+msgid "Select multiple colors, then copy, print, or share them."
+msgstr "Sélectionnez plusieurs couleurs, puis copiez-les, imprimez-les ou partagez-les."
+
+msgid "8. Translation with Polylang"
+msgstr "8. Traduction avec Polylang"
+
+msgid "All interface strings are prepared for translation with Polylang. You can translate each label, button, field, and message from Languages → String translations."
+msgstr "Toutes les chaînes de l’interface sont compatibles avec Polylang. Vous pouvez traduire chaque libellé, bouton, champ et message depuis Langues → Traductions de chaînes."
+
+msgid "9. Common Errors"
+msgstr "9. Erreurs courantes"
+
+msgid "Group not found: make sure you are using the correct group code, such as KCS-0001."
+msgstr "Groupe introuvable : vérifiez que vous utilisez le bon code de groupe, par exemple KCS-0001."
+
+msgid "The import contains no valid colors: check name and hex in the file."
+msgstr "L’importation ne contient aucune couleur valide : vérifiez les champs name et hex dans le fichier."
+
+msgid "ZIP images do not appear: make sure the image filename matches the color name or code and uses a supported extension."
+msgstr "Les images du ZIP ne s’affichent pas : vérifiez que le nom du fichier image correspond au nom ou au code de la couleur et que son extension est prise en charge."
+
+msgid "Do not use the group name in the Shortcode; use the group code."
+msgstr "N’utilisez pas le nom du groupe dans le code court ; utilisez son code."
+
+msgid "Activate Group"
+msgstr "Activer le groupe"
+
+msgid "This code is fixed and does not change when the group name changes."
+msgstr "Ce code est fixe et ne change pas lorsque le nom du groupe est modifié."
+
+msgid "CSV or XLSX. Columns: name, code, hex, attribute, attribute_label, sample_image."
+msgstr "CSV ou XLSX. Colonnes : name, code, hex, attribute, attribute_label, sample_image."
+
+msgid "sample_image: optional image URL. A filename can also be matched when importing ZIP."
+msgstr "sample_image : URL d’image facultative. Un nom de fichier peut également être associé lors de l’importation d’un ZIP."
+
+msgid "Choose CSV, XLSX, or ZIP"
+msgstr "Choisir un fichier CSV, XLSX ou ZIP"
+
+msgid "Import Colors"
+msgstr "Importer les couleurs"
+
+msgid "Importing…"
+msgstr "Importation…"
+
+msgid "Imported"
+msgstr "Importées"
+
+msgid "colors. The page will refresh…"
+msgstr "couleurs. La page va être actualisée…"
+
+msgid "Import failed"
+msgstr "Échec de l’importation"
+
+msgid "Color"
+msgstr "Couleur"
+
+msgid "Color Name"
+msgstr "Nom de la couleur"
+
+msgid "Color Code"
+msgstr "Code couleur"
+
+msgid "Attribute Name"
+msgstr "Nom de l’attribut"
+
+msgid "Attribute Options"
+msgstr "Options de l’attribut"
+
+msgid "Define the values you want to offer when entering colors. You can add or remove options at any time."
+msgstr "Définissez les valeurs proposées lors de la saisie des couleurs. Vous pouvez ajouter ou supprimer des options à tout moment."
+
+msgid "For example, use Surface with Gloss, Satin, and Matte; Material with Cotton, Linen, and Silk; or Texture with Smooth and Brushed. The feature is not limited to paint or finishing types."
+msgstr "Par exemple, utilisez Surface avec Brillant, Satiné et Mat ; Matière avec Coton, Lin et Soie ; ou Texture avec Lisse et Brossé. Cette fonctionnalité ne se limite pas aux types de peinture ou de finition."
+
+msgid "No Attribute"
+msgstr "Aucun attribut"
+
+msgid "Add Option"
+msgstr "Ajouter une option"
+
+msgid "Remove"
+msgstr "Retirer"
+
+msgid "e.g. Surface, Material, Texture"
+msgstr "ex. : Surface, Matière, Texture"
+
+msgid "e.g. Matte, Gloss, Cotton"
+msgstr "ex. : Mat, Brillant, Coton"
+
+msgid "Attribute Label"
+msgstr "Libellé de l’attribut"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "Upload Sample Image"
+msgstr "Téléverser une image d’échantillon"
+
+msgid "Remove Image"
+msgstr "Supprimer l’image"
+
+msgid "Choose Sample Image"
+msgstr "Choisir une image d’échantillon"
+
+msgid "Select"
+msgstr "Sélectionner"
+
+msgid "Add New Color"
+msgstr "Ajouter une nouvelle couleur"
+
+msgid "Color Group Colors"
+msgstr "Couleurs du groupe"
+
+msgid "Group Settings"
+msgstr "Réglages du groupe"
+
+msgid "10. Security and Import Limits"
+msgstr "10. Sécurité et limites d’importation"
+
+msgid "Imports are secured with permission and file validation. Current limits: CSV up to 5MB, XLSX up to 10MB, ZIP up to 25MB, up to 10,000 colors, image validation, unsafe ZIP path protection, and abnormal compression-ratio protection."
+msgstr "Les importations sont sécurisées par des contrôles d’autorisation et de validation des fichiers. Limites actuelles : CSV jusqu’à 5 Mo, XLSX jusqu’à 10 Mo, ZIP jusqu’à 25 Mo, 10 000 couleurs maximum, validation des images, protection contre les chemins ZIP dangereux et les taux de compression anormaux."
+
+msgid "Import requires permission to edit the group itself."
+msgstr "L’importation nécessite l’autorisation de modifier le groupe lui-même."
+
+msgid "Unsupported extensions and files whose content does not match their extension are rejected."
+msgstr "Les extensions non prises en charge et les fichiers dont le contenu ne correspond pas à leur extension sont rejetés."
+
+msgid "ZIP files are checked for unsafe paths, oversized files, and abnormal compression ratios."
+msgstr "Les fichiers ZIP sont vérifiés afin de détecter les chemins dangereux, les fichiers trop volumineux et les taux de compression anormaux."
+
+msgid "Image files are validated to ensure they are real supported images."
+msgstr "Les fichiers image sont validés pour vérifier qu’il s’agit bien de formats pris en charge."
+
+msgid "Color data is sanitized and validated before saving."
+msgstr "Les données de couleur sont nettoyées et validées avant leur enregistrement."
+
+msgid "You are not allowed to perform this import."
+msgstr "Vous n’êtes pas autorisé à effectuer cette importation."
+
+msgid "You are not allowed to edit this group."
+msgstr "Vous n’êtes pas autorisé à modifier ce groupe."
+
+msgid "No file was selected."
+msgstr "Aucun fichier n’a été sélectionné."
+
+msgid "The import file is invalid."
+msgstr "Le fichier d’importation est invalide."
+
+msgid "The import file upload failed."
+msgstr "Le téléversement du fichier d’importation a échoué."
+
+msgid "The import file source is invalid."
+msgstr "La source du fichier d’importation est invalide."
+
+msgid "Only CSV, XLSX, or ZIP files are supported."
+msgstr "Seuls les fichiers CSV, XLSX ou ZIP sont pris en charge."
+
+msgid "The import file exceeds the allowed size."
+msgstr "Le fichier d’importation dépasse la taille autorisée."
+
+msgid "The file type does not match its extension."
+msgstr "Le type du fichier ne correspond pas à son extension."
+
+msgid "ZipArchive is not available on the server."
+msgstr "ZipArchive n’est pas disponible sur le serveur."
+
+msgid "The ZIP file could not be opened."
+msgstr "Impossible d’ouvrir le fichier ZIP."
+
+msgid "The ZIP contains an unsafe file path."
+msgstr "Le fichier ZIP contient un chemin dangereux."
+
+msgid "The uncompressed ZIP size exceeds the allowed limit."
+msgstr "La taille décompressée du ZIP dépasse la limite autorisée."
+
+msgid "The ZIP was rejected because of an abnormal compression ratio."
+msgstr "Le ZIP a été rejeté en raison d’un taux de compression anormal."
+
+msgid "The number of files inside the ZIP exceeds the allowed limit."
+msgstr "Le nombre de fichiers dans le ZIP dépasse la limite autorisée."
+
+msgid "A file inside the ZIP exceeds the allowed size."
+msgstr "Un fichier contenu dans le ZIP dépasse la taille autorisée."
+
+msgid "The table must contain at least the name and hex columns."
+msgstr "Le tableau doit contenir au minimum les colonnes name et hex."
+
+msgid "The number of rows exceeds the allowed limit."
+msgstr "Le nombre de lignes dépasse la limite autorisée."
+
+msgid "The number of columns exceeds the allowed limit."
+msgstr "Le nombre de colonnes dépasse la limite autorisée."
+
+msgid "A cell is larger than the allowed size."
+msgstr "Une cellule dépasse la taille autorisée."
+
+msgid "The number of colors exceeds the allowed limit."
+msgstr "Le nombre de couleurs dépasse la limite autorisée."
+
+msgid "The number of images inside the ZIP exceeds the allowed limit."
+msgstr "Le nombre d’images dans le ZIP dépasse la limite autorisée."
+
+msgid "A file inside the ZIP is not a supported image."
+msgstr "Un fichier contenu dans le ZIP n’est pas une image prise en charge."
+
+msgid "An image inside the ZIP exceeds the allowed size."
+msgstr "Une image contenue dans le ZIP dépasse la taille autorisée."
+
+msgid "A ZIP image could not be read."
+msgstr "Impossible de lire une image du ZIP."
+
+msgid "The image type could not be verified."
+msgstr "Impossible de vérifier le type de l’image."
+
+msgid "The first worksheet could not be found."
+msgstr "Impossible de trouver la première feuille de calcul."
+
+msgid "The XLSX worksheet exceeds the allowed size."
+msgstr "La feuille de calcul XLSX dépasse la taille autorisée."
+
+msgid "The number of strings inside the XLSX exceeds the allowed limit."
+msgstr "Le nombre de chaînes dans le fichier XLSX dépasse la limite autorisée."
+
+msgid "The XLSX file could not be read."
+msgstr "Impossible de lire le fichier XLSX."
+
+msgid "The data file could not be safely extracted."
+msgstr "Impossible d’extraire le fichier de données en toute sécurité."
+
+msgid "No safe CSV or XLSX file was found inside the ZIP."
+msgstr "Aucun fichier CSV ou XLSX sûr n’a été trouvé dans le ZIP."
+
+msgid "The data file inside the ZIP exceeds the allowed size."
+msgstr "Le fichier de données contenu dans le ZIP dépasse la taille autorisée."
+
+msgid "The ZIP file could not be safely prepared."
+msgstr "Impossible de préparer le fichier ZIP en toute sécurité."
+
+msgid "No valid colors were found."
+msgstr "Aucune couleur valide n’a été trouvée."
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "Unable to open CSV."
+msgstr "Impossible d’ouvrir le fichier CSV."
+
+msgid "Invalid group."
+msgstr "Groupe invalide."
+
+msgid "Selected"
+msgstr "Sélectionné"
+
+msgid "Selected color"
+msgstr "Couleur sélectionnée"
+
+msgid "Selected colors"
+msgstr "Couleurs sélectionnées"
+
+msgid "Show Selected"
+msgstr "Afficher la sélection"
+
+msgid "Search by color name or code…"
+msgstr "Rechercher par nom ou code couleur…"
+
+msgid "All Attributes"
+msgstr "Tous les attributs"
+
+msgid "Similar Colors"
+msgstr "Couleurs similaires"
+
+msgid "Select some colors first."
+msgstr "Sélectionnez d’abord des couleurs."
+
+msgid "Print"
+msgstr "Imprimer"
+
+msgid "Share"
+msgstr "Partager"
+
+msgid "No matching results."
+msgstr "Aucun résultat correspondant."
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Selected Colors"
+msgstr "Couleurs sélectionnées"
+
+msgid "Similar colors to"
+msgstr "Couleurs similaires à"
+
+msgid "Color Wheel"
+msgstr "Roue chromatique"
+
+msgid "Color Palette"
+msgstr "Palette de couleurs"
+
+msgid "Choose a Color"
+msgstr "Choisir une couleur"
+
+msgid "Find Nearest"
+msgstr "Trouver la plus proche"
+
+msgid "Clear Color"
+msgstr "Effacer la couleur"
+
+msgid "Nearest Colors"
+msgstr "Couleurs les plus proches"
+
+msgid "Choose a color from the wheel to display the nearest colors in the same color family."
+msgstr "Choisissez une couleur sur la roue pour afficher les couleurs les plus proches de la même famille."
+
+msgid "No nearby colors were found in this color family."
+msgstr "Aucune couleur proche n’a été trouvée dans cette famille."
+
+msgid "Copy Color"
+msgstr "Copier la couleur"
+
+msgid "Please select a group."
+msgstr "Veuillez sélectionner un groupe."
+
+msgid "Slug URL"
+msgstr "URL du slug"
+
+msgid "attribute: any value you choose. attribute_label: optional label for the attribute, such as Surface, Material, or Finish."
+msgstr "attribute : toute valeur de votre choix. attribute_label : libellé facultatif de l’attribut, par exemple Surface, Matière ou Finition."
+
+msgid "HEX"
+msgstr "HEX"
+
+msgid "Shortcode Generator"
+msgstr "Générateur de code court"
+
+msgid "Generate a responsive shortcode for one or more color groups."
+msgstr "Générez un code court adaptatif pour un ou plusieurs groupes de couleurs."
+
+msgid "Select Color Groups"
+msgstr "Sélectionner les groupes de couleurs"
+
+msgid "Desktop Columns"
+msgstr "Colonnes sur ordinateur"
+
+msgid "Tablet Columns"
+msgstr "Colonnes sur tablette"
+
+msgid "Mobile Columns"
+msgstr "Colonnes sur mobile"
+
+msgid "Generated Shortcode"
+msgstr "Code court généré"
+
+msgid "Copy Shortcode"
+msgstr "Copier le code court"
+
+msgid "Shortcode copied."
+msgstr "Code court copié."
+
+msgid "Responsive Columns"
+msgstr "Colonnes adaptatives"
+
+msgid "Choose one or more groups. Their colors will appear together in the selected order."
+msgstr "Choisissez un ou plusieurs groupes. Leurs couleurs apparaîtront ensemble dans l’ordre sélectionné."
+
+msgid "View on Site"
+msgstr "Voir sur le site"
+
+msgid "Open Group"
+msgstr "Ouvrir le groupe"
+
+msgid "Browse this color collection on the website."
+msgstr "Parcourir cette collection de couleurs sur le site."
+
+msgid "Please select at least one color group."
+msgstr "Veuillez sélectionner au moins un groupe de couleurs."
+
+msgid "Show Group Title"
+msgstr "Afficher le titre du groupe"
+
+msgid "Color Group Page"
+msgstr "Page du groupe de couleurs"
+
+msgid "Color group page not found."
+msgstr "Page du groupe de couleurs introuvable."
+
+msgid "Group URL"
+msgstr "URL du groupe"
+
+msgid "Sort"
+msgstr "Trier"
+
+msgid "Name A–Z"
+msgstr "Nom A–Z"
+
+msgid "Name Z–A"
+msgstr "Nom Z–A"
+
+msgid "Code A–Z"
+msgstr "Code A–Z"
+
+msgid "Copy HEX"
+msgstr "Copier HEX"
+
+msgid "Copy RGB"
+msgstr "Copier RGB"
+
+msgid "RGB"
+msgstr "RGB"
+
+msgid "HSL"
+msgstr "HSL"
+
+msgid "Show Color Name"
+msgstr "Afficher le nom de la couleur"
+
+msgid "Show Color Code"
+msgstr "Afficher le code couleur"
+
+msgid "Show HEX"
+msgstr "Afficher HEX"
+
+msgid "Show RGB"
+msgstr "Afficher RGB"
+
+msgid "Show HSL"
+msgstr "Afficher HSL"
+
+msgid "Show Attribute"
+msgstr "Afficher l’attribut"
+
+msgid "Show Sample Image"
+msgstr "Afficher l’image d’échantillon"
+
+msgid "Display Options"
+msgstr "Options d’affichage"
+
+msgid "Group Display Columns"
+msgstr "Colonnes d’affichage du groupe"
+
+msgid "Export"
+msgstr "Exporter"
+
+msgid "Export CSV"
+msgstr "Exporter en CSV"
+
+msgid "Export XLSX"
+msgstr "Exporter en XLSX"
+
+msgid "Duplicate"
+msgstr "Dupliquer"
+
+msgid "Duplicate Group"
+msgstr "Dupliquer le groupe"
+
+msgid "Group duplicated as a draft."
+msgstr "Le groupe a été dupliqué en tant que brouillon."
+
+msgid "Preview Import"
+msgstr "Prévisualiser l’importation"
+
+msgid "Import Preview"
+msgstr "Aperçu de l’importation"
+
+msgid "Review the file before importing it."
+msgstr "Vérifiez le fichier avant de l’importer."
+
+msgid "Valid colors"
+msgstr "Couleurs valides"
+
+msgid "Duplicate rows"
+msgstr "Lignes en double"
+
+msgid "Existing codes"
+msgstr "Codes existants"
+
+msgid "Import Mode"
+msgstr "Mode d’importation"
+
+msgid "Replace all existing colors"
+msgstr "Remplacer toutes les couleurs existantes"
+
+msgid "Append and skip existing codes"
+msgstr "Ajouter et ignorer les codes existants"
+
+msgid "Append and update existing codes"
+msgstr "Ajouter et mettre à jour les codes existants"
+
+msgid "Preview"
+msgstr "Aperçu"
+
+msgid "Confirm Import"
+msgstr "Confirmer l’importation"
+
+msgid "Unable to preview the import."
+msgstr "Impossible de prévisualiser l’importation."
+
+msgid "Please choose a file first."
+msgstr "Veuillez d’abord choisir un fichier."
+
+msgid "Show HEX by default"
+msgstr "Afficher HEX par défaut"
+
+msgid "Set the default responsive columns for this group. Shortcode values override these defaults."
+msgstr "Définissez les colonnes adaptatives par défaut de ce groupe. Les valeurs du code court remplacent ces paramètres."
+
+msgid "Choose which color information appears on the website for this group."
+msgstr "Choisissez les informations de couleur affichées sur le site pour ce groupe."
+
+msgid "6. Display, Search, Sort, and Export"
+msgstr "6. Affichage, recherche, tri et exportation"
+
+msgid "Each group can define its responsive columns and choose which color fields are shown. Website visitors can search and sort colors, and administrators can export a group as CSV or XLSX."
+msgstr "Chaque groupe peut définir ses colonnes adaptatives et choisir les champs de couleur à afficher. Les visiteurs peuvent rechercher et trier les couleurs, et les administrateurs peuvent exporter un groupe au format CSV ou XLSX."
+
+msgid "Export a group from the group editor using Export CSV or Export XLSX. The exported columns are compatible with the import template."
+msgstr "Exportez un groupe depuis son éditeur à l’aide de Exporter en CSV ou Exporter en XLSX. Les colonnes exportées sont compatibles avec le modèle d’importation."
+
+msgid "Choose Preview Import first. The plugin validates the file and reports valid rows, duplicates, and codes already present in the group before you confirm the import."
+msgstr "Choisissez d’abord Prévisualiser l’importation. L’extension vérifie le fichier et indique les lignes valides, les doublons et les codes déjà présents dans le groupe avant la confirmation."
+
+msgid "Replace all removes the current color list. Append and skip keeps existing codes unchanged. Append and update replaces matching codes and adds new ones."
+msgstr "Remplacer tout supprime la liste actuelle des couleurs. Ajouter et ignorer conserve les codes existants. Ajouter et mettre à jour remplace les codes correspondants et ajoute les nouveaux."
+
+msgid "Click HEX or RGB on a color card to copy the value. RGB and HSL are calculated automatically from HEX."
+msgstr "Cliquez sur HEX ou RGB dans une carte de couleur pour copier la valeur. RGB et HSL sont calculés automatiquement à partir de HEX."
+
+msgid "A group stores default Desktop, Tablet, and Mobile columns. Shortcode attributes desktop, tablet, and mobile override the group defaults when provided."
+msgstr "Un groupe mémorise les colonnes par défaut pour ordinateur, tablette et mobile. Les attributs desktop, tablet et mobile du code court remplacent ces valeurs lorsqu’ils sont renseignés."
+
+msgid "Search also matches RGB, HSL, and Attribute values."
+msgstr "La recherche porte également sur les valeurs RGB, HSL et les attributs."
+
+msgid "Sort by name, code, attribute, or HEX."
+msgstr "Triez par nom, code, attribut ou HEX."
+
+msgid "9. Import Preview and Duplicate Handling"
+msgstr "9. Aperçu de l’importation et gestion des doublons"
+
+msgid "10. Translation with Polylang"
+msgstr "10. Traduction avec Polylang"
+
+msgid "11. Common Errors"
+msgstr "11. Erreurs courantes"
+
+msgid "Collection Listing"
+msgstr "Liste des collections"
+
+msgid "Display your published color groups as a responsive collection list."
+msgstr "Affichez vos groupes de couleurs publiés sous forme de liste de collections adaptative."
+
+msgid "Collection Shape"
+msgstr "Forme de la collection"
+
+msgid "Rectangle"
+msgstr "Rectangle"
+
+msgid "Square"
+msgstr "Carré"
+
+msgid "Circle"
+msgstr "Cercle"
+
+msgid "Compact"
+msgstr "Compact"
+
+msgid "Choose how each collection card is shaped in the Collection Listing shortcode. Compact uses a dense horizontal card layout."
+msgstr "Choisissez la forme de chaque carte dans le code court de liste des collections. Le mode Compact utilise une disposition horizontale dense."
+
+msgid "Collection Options"
+msgstr "Options de la collection"
+
+msgid "Color Display Shape"
+msgstr "Forme d’affichage des couleurs"
+
+msgid "Choose the default shape for color cards in this group. The Shortcode can override it."
+msgstr "Choisissez la forme par défaut des cartes de couleur de ce groupe. Le code court peut la remplacer."
+
+msgid "Group Shortcode Generator"
+msgstr "Générateur de code court du groupe"
+
+msgid "Generate a shortcode for this group and choose the color shape and responsive columns."
+msgstr "Générez un code court pour ce groupe et choisissez la forme des couleurs ainsi que les colonnes adaptatives."
+
+msgid "Show Color Count"
+msgstr "Afficher le nombre de couleurs"
+
+msgid "Show Description"
+msgstr "Afficher la description"
+
+msgid "Show Featured Image"
+msgstr "Afficher l’image mise en avant"
+
+msgid "Collection Shortcode"
+msgstr "Code court de la collection"
+
+msgid "Published"
+msgstr "Publié"
+
+msgid "Draft"
+msgstr "Brouillon"
+
+msgid "Status"
+msgstr "État"
+
+msgid "%s colors"
+msgstr "%s couleurs"
+
+msgid "View Collection"
+msgstr "Voir la collection"
+
+msgid "No published color groups are available."
+msgstr "Aucun groupe de couleurs publié n’est disponible."
+
+msgid "2.5. Collection Listing"
+msgstr "2.5. Liste des collections"
+
+msgid "Use the Collection Listing shortcode to display published color groups. Draft groups are not shown on the public collection listing. Each collection can optionally use its featured image as a cover at the top of the card."
+msgstr "Utilisez le code court Liste des collections pour afficher les groupes de couleurs publiés. Les brouillons ne sont pas affichés dans la liste publique. Chaque collection peut utiliser son image mise en avant comme couverture en haut de la carte."
+
+msgid "A group can use Rectangle, Square, Circle, or Compact color cards. The group setting is the default; the Shortcode can override it with shape=\"rectangle\", shape=\"square\", shape=\"circle\", or shape=\"compact\"."
+msgstr "Un groupe peut utiliser des cartes de couleur Rectangle, Carré, Cercle ou Compact. Le réglage du groupe est utilisé par défaut ; le code court peut le remplacer avec shape=\"rectangle\", shape=\"square\", shape=\"circle\" ou shape=\"compact\"."
+
+msgid "Group status follows the standard WordPress Draft/Published workflow. Only published groups are publicly accessible and included in Collection Listing."
+msgstr "L’état du groupe suit le fonctionnement standard Brouillon/Publié de WordPress. Seuls les groupes publiés sont accessibles au public et inclus dans la liste des collections."
+
+msgid "The Collection Listing shortcode supports rectangle, square, circle, and compact card shapes."
+msgstr "Le code court Liste des collections prend en charge les formes de carte rectangle, carré, cercle et compact."
+
+msgid "Group Page"
+msgstr "Page du groupe"
+
+msgid "Text"
+msgstr "Texte"
+
+msgid "Commercial Color Code"
+msgstr "Code couleur commercial"
+
+msgid "Color Value"
+msgstr "Valeur de la couleur"
+
+msgid "Optional value for the group attribute"
+msgstr "Valeur facultative de l’attribut du groupe"
+
+msgid "Optional label for the attribute; the first non-empty value is used for the group"
+msgstr "Libellé facultatif de l’attribut ; la première valeur non vide est utilisée pour le groupe"
+
+msgid "Sample image; can be matched from ZIP"
+msgstr "Image d’échantillon ; peut être associée depuis un fichier ZIP"
+
+msgid "Image URL / Filename"
+msgstr "URL de l’image / Nom du fichier"
+
+msgid "Required"
+msgstr "Obligatoire"
+
+msgid "Group defaults"
+msgstr "Paramètres par défaut du groupe"
+
+msgid "true"
+msgstr "vrai"
+
+msgid "Show group title."
+msgstr "Afficher le titre du groupe."
+
+msgid "Show search and color-family search."
+msgstr "Afficher la recherche textuelle et la recherche par famille de couleurs."
+
+msgid "Show the group attribute filter when configured."
+msgstr "Afficher le filtre d’attribut du groupe lorsqu’il est configuré."
+
+msgid "Show sorting controls."
+msgstr "Afficher les commandes de tri."
+
+msgid "Show similar colors."
+msgstr "Afficher les couleurs similaires."
+
+msgid "One group code or comma-separated group codes."
+msgstr "Un code de groupe ou plusieurs codes séparés par des virgules."
+
+msgid "Responsive columns. Explicit shortcode values override group settings."
+msgstr "Colonnes adaptatives. Les valeurs explicites du code court remplacent les réglages du groupe."
+
+msgid "Color card shape: rectangle, square, circle, or compact."
+msgstr "Forme des cartes de couleur : rectangle, carré, cercle ou compact."
+
+msgid "Show color name."
+msgstr "Afficher le nom de la couleur."
+
+msgid "Show color code."
+msgstr "Afficher le code couleur."
+
+msgid "Show and copy HEX."
+msgstr "Afficher et copier HEX."
+
+msgid "Show and copy RGB calculated from HEX."
+msgstr "Afficher et copier RGB calculé à partir de HEX."
+
+msgid "Show HSL calculated from HEX."
+msgstr "Afficher HSL calculé à partir de HEX."
+
+msgid "Show the group attribute value."
+msgstr "Afficher la valeur de l’attribut du groupe."
+
+msgid "Show the sample image overlay."
+msgstr "Afficher la superposition de l’image d’échantillon."
+
+msgid "The public group page uses the color shape, responsive columns, display options, attribute filter, search, and sorting settings."
+msgstr "La page publique du groupe utilise les réglages de forme des couleurs, de colonnes adaptatives, d’affichage, de filtre d’attribut, de recherche et de tri."
+
+msgid "Connect this page to translations of the same color group. Color records remain completely independent for every language."
+msgstr "Associez cette page aux traductions du même groupe de couleurs. Les données de couleurs restent entièrement indépendantes pour chaque langue."
+
+msgid "Translation group"
+msgstr "Groupe de traduction"
+
+msgid "This is an independent / original group"
+msgstr "Ce groupe est indépendant / original"
+
+msgid "Group #%d"
+msgstr "Groupe n° %d"
+
+msgid "Choose an existing group to make this page one of its translations. Select independent/original for a separate group."
+msgstr "Choisissez un groupe existant pour faire de cette page l’une de ses traductions. Choisissez indépendant/original pour un groupe distinct."
+
+msgid "Page language"
+msgstr "Langue de la page"
+
+msgid "Use the language assigned by the multilingual plugin"
+msgstr "Utiliser la langue définie par l’extension multilingue"
+
+msgid "Used for language switching when no multilingual plugin provides the language automatically."
+msgstr "Utilisé pour le changement de langue lorsqu’aucune extension multilingue ne fournit automatiquement la langue."
+
+msgid "Important: linking translations does not copy, synchronize, or overwrite colors, color codes, attributes, imports, or display settings."
+msgstr "Important : l’association des traductions ne copie, ne synchronise et ne remplace ni les couleurs, ni leurs codes, ni les attributs, ni les imports, ni les réglages d’affichage."
+
+msgid "Translation set ID:"
+msgstr "ID du groupe de traduction :"
+
+msgid "Available translations"
+msgstr "Traductions disponibles"
+
+msgid "Current language"
+msgstr "Langue actuelle"
+
